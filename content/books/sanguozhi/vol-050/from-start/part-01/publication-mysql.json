@@ -1,0 +1,122 @@
+{
+  "batch_sha256": "f6ce1344b44a0b84b947da7e269cfb94fce511658a44020c2e84b443b5d13228",
+  "stages": [
+    {
+      "stage": "preflight_checked",
+      "at": "2026-12-03T13:16:35.366804+00:00"
+    },
+    {
+      "stage": "drafts_verified_source",
+      "at": "2026-12-03T13:16:35.629773+00:00"
+    },
+    {
+      "stage": "drafts_verified_person",
+      "at": "2026-12-03T13:16:35.630733+00:00"
+    },
+    {
+      "stage": "drafts_verified_event",
+      "at": "2026-12-03T13:16:35.921818+00:00"
+    },
+    {
+      "stage": "drafts_verified_person_relationship",
+      "at": "2026-12-03T13:16:35.922906+00:00"
+    },
+    {
+      "stage": "drafts_verified_person_event",
+      "at": "2026-12-03T13:16:35.923424+00:00"
+    },
+    {
+      "stage": "drafts_verified_fact_claim",
+      "at": "2026-12-03T13:16:36.163536+00:00"
+    },
+    {
+      "stage": "source_texts_verified",
+      "at": "2026-12-03T13:16:36.404496+00:00"
+    },
+    {
+      "stage": "published_source",
+      "at": "2026-12-03T13:16:36.405963+00:00"
+    },
+    {
+      "stage": "published_person",
+      "at": "2026-12-03T13:16:36.406493+00:00"
+    },
+    {
+      "stage": "published_event",
+      "at": "2026-12-03T13:16:36.630033+00:00"
+    },
+    {
+      "stage": "published_person_relationship",
+      "at": "2026-12-03T13:16:36.630806+00:00"
+    },
+    {
+      "stage": "published_person_event",
+      "at": "2026-12-03T13:16:36.631207+00:00"
+    },
+    {
+      "stage": "published_fact_claim",
+      "at": "2026-12-03T13:16:37.012411+00:00"
+    },
+    {
+      "stage": "anonymous_readback_verified",
+      "at": "2026-12-03T13:16:41.075297+00:00"
+    }
+  ],
+  "source_only_evidence": false,
+  "target_fingerprint": "b37538fa559e3a6000b04cf1ad42076202358b5075648a34eb74dd9aa4a4d6dd",
+  "backend": "mysql",
+  "initial_counts": {
+    "source": {
+      "new": 33,
+      "reused": 0
+    },
+    "person": {
+      "new": 0,
+      "reused": 0
+    },
+    "event": {
+      "new": 5,
+      "reused": 17
+    },
+    "person_relationship": {
+      "new": 0,
+      "reused": 0
+    },
+    "person_event": {
+      "new": 0,
+      "reused": 0
+    },
+    "fact_claim": {
+      "new": 26,
+      "reused": 0
+    },
+    "source_text": {
+      "table_exists": true,
+      "new": 12,
+      "reused": 0
+    }
+  },
+  "source_text_visibility": {
+    "015e8830-58e3-512a-8445-76cb647dee98": "visible_verified",
+    "1cbd016a-926f-56b8-b2a6-d422a3c4d480": "visible_verified",
+    "4736db55-b05f-55ee-94b5-03bcb07b36f8": "visible_verified",
+    "8a36848d-55eb-5d6d-b372-dfd256786d6c": "visible_verified",
+    "90f2a109-7db6-5f22-8ae3-08adc8f2c0e9": "visible_verified",
+    "937e9ddf-d4c2-5d13-a3e8-301bb2a305e7": "visible_verified",
+    "960446b0-7af2-5527-ac52-5f5be507cf64": "visible_verified",
+    "a6307f6e-4c9f-562e-a7e1-6b7dd0949060": "visible_verified",
+    "b4d9af5a-25ef-5673-91e5-46582be02972": "visible_verified",
+    "dead2a3d-1aec-5162-b123-9acd159ef221": "visible_verified",
+    "e244e185-dcd3-5786-a35e-799dfe9f242d": "visible_verified",
+    "e3647939-ce43-594c-a7b9-14bbfcf37077": "visible_verified"
+  },
+  "public_counts": {
+    "source": 33,
+    "person": 0,
+    "event": 22,
+    "person_relationship": 0,
+    "person_event": 0,
+    "fact_claim": 26
+  },
+  "verified": true
+}

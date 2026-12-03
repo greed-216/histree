@@ -221,6 +221,36 @@ def cleanup(connection):
     except BaseException:connection.rollback();raise
 
 
+def seed_sources(envfile, env, sources):
+    import pymysql
+    from mysql_content_store import MysqlContentStore
+    store = MysqlContentStore(envfile, writable=True)
+    try:
+        connection_identity(store.connection, env)
+        first = sources[-1]
+        assert store.request('source', method='POST', body=[first])[0]['id'] == first['id']
+        later = sources[-2]
+        duplicate = {**{k:v for k,v in first.items() if k != 'id'}, 'id':first['id']}
+        try:
+            store.request('source', method='POST', body=[later, duplicate])
+        except pymysql.err.IntegrityError:
+            assert not store.request('source', 'id=eq.' + later['id'])
+        else:
+            raise AssertionError('A duplicate in a later insert group must roll back earlier groups')
+        missing = list(reversed(sources[:-1]))
+        inserted = store.request('source', method='POST', body=missing)
+        assert [row['id'] for row in inserted] == [row['id'] for row in missing]
+        selected = 'id=in.(' + ','.join(row['id'] for row in missing) + ')'
+        patched = store.request('source', selected, 'PATCH', {'title':'更新合成来源'})
+        assert [row['id'] for row in patched] == sorted(row['id'] for row in missing)
+        assert all(row['title'] == '更新合成来源' for row in patched)
+        assert store.request('source', 'id=eq.' + first['id'])[0]['title'] == first['title']
+        for row in missing:
+            store.request('source', 'id=eq.' + row['id'], 'PATCH', {'title':row['title']})
+    finally:
+        store.connection.close()
+
+
 def run(env):
     import pymysql
     from mysql_content_store import _preflight as local
@@ -240,9 +270,11 @@ def run(env):
             # Database() reads only this mode-0600 disposable file, never production env.
             # read_env strips only outer quotes; preserve embedded quotes/backslashes literally.
             envfile.write_text('\n'.join(k+'=\"'+v+'\"' for k,v in env.items())+'\n');envfile.chmod(0o600)
+            seeded=True  # All fixture keys have been verified absent.
+            seed_sources(envfile,env,seed.pop('source'));checks+=1
             for table,rows in seed.items():
                 for row in rows:insert(conn,table,row)
-            conn.commit();seeded=True
+            conn.commit()
             readonly=S.Database(root,envfile,writable=False);connection_identity(readonly.connection,env)
             try:
                 cur=json.loads((directory/'curation.json').read_bytes());cur['reused_keys']=[EVENT_KEYS[0]]

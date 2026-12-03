@@ -326,6 +326,17 @@ class SourceTests(unittest.TestCase):
                        dict(text='↑ 太祖年原作二十五。')]:
             self.assertFalse(S.packet_text_matches_snapshot(raw, dict(para, **change)))
         self.assertFalse(S.packet_text_matches_snapshot(raw.replace('年 ', '年\t'), para))
+    def test_sanguozhi_display_spacing_is_only_for_unclaimed_prose(self):
+        para = dict(id='sanguozhi-631314e0fecb-p001196', book_key='sanguozhi',
+                    source_version='631314e0fecb', kind='body', text='葛藟。')
+        raw = '葛 藟。'
+        self.assertTrue(S.packet_text_matches_snapshot(raw, para, unclaimed=True))
+        self.assertFalse(S.packet_text_matches_snapshot(raw, para))
+        for change in [dict(book_key='shiji'), dict(kind='table_row'), dict(source_version='other'),
+                       dict(text='葛藤。'), dict(id='sanguozhi-other-p001196')]:
+            self.assertFalse(S.packet_text_matches_snapshot(raw, dict(para, **change), unclaimed=True))
+        for altered in ['葛\t藟。', '葛\r藟。', '葛藟 。', '葛蒿。']:
+            self.assertFalse(S.packet_text_matches_snapshot(altered, para, unclaimed=True))
     def test_archived_event_revision_supplies_exact_guarded_canonical_fields(self):
         plan_path = self.root/'content/revisions/calendar/plan.json'
         plan_path.parent.mkdir(parents=True)

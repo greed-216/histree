@@ -1,0 +1,2947 @@
+{
+  "batch_key": "sanguozhi-v005-weishu",
+  "claim_namespace": "sanguozhi_v005_weishu",
+  "reused_keys": [
+    "event_sgz_v003_bian_taihuang_death",
+    "event_sgz_v003_caorui_honors_zhen_and_rui",
+    "event_zztj_v068_bian_queen",
+    "event_zztj_v068_bian_xinxianying_heir",
+    "event_zztj_v069_caopi_ritual_advice",
+    "event_zztj_v069_guo_empress",
+    "event_zztj_v069_zhen_furen_death",
+    "event_zztj_v070_mao_empress_yu_dismissed",
+    "event_zztj_v072_caoshu_funeral",
+    "event_zztj_v073_guo_empress_dies",
+    "event_zztj_v073_mao_empress_put_to_death",
+    "event_zztj_v074_caorui_dies_caofang_succeeds",
+    "event_zztj_v074_zhen_empress_caofang",
+    "event_zztj_v076_bian_empress_caomao",
+    "event_zztj_v078_caohuan_bian_empress",
+    "event_zztj_v078_guo_dowager_death",
+    "participation_event_zztj_v068_bian_queen_person_卞氏（曹操妻）",
+    "participation_event_zztj_v069_guo_empress_person_栈潜",
+    "participation_event_zztj_v069_guo_empress_person_郭贵嫔（曹丕妻）",
+    "participation_event_zztj_v069_zhen_furen_death_person_甄夫人（曹丕妻）",
+    "participation_event_zztj_v070_mao_empress_yu_dismissed_person_毛皇后（曹叡妻）",
+    "participation_event_zztj_v072_caoshu_funeral_person_曹淑（平原懿公主）",
+    "participation_event_zztj_v073_guo_empress_dies_person_郭贵嫔（曹丕妻）",
+    "participation_event_zztj_v073_mao_empress_put_to_death_person_毛皇后（曹叡妻）",
+    "participation_event_zztj_v074_zhen_empress_caofang_person_甄后（曹芳妻）",
+    "participation_event_zztj_v078_guo_dowager_death_person_郭夫人（曹叡妻）",
+    "person_卞氏（曹操妻）",
+    "person_卞秉",
+    "person_曹丕",
+    "person_曹叡",
+    "person_曹淑（平原懿公主）",
+    "person_栈潜",
+    "person_毛皇后（曹叡妻）",
+    "person_甄后（曹芳妻）",
+    "person_甄夫人（曹丕妻）",
+    "person_郭夫人（曹叡妻）",
+    "person_郭贵嫔（曹丕妻）",
+    "relationship_person_卞氏（曹操妻）_person_卞秉_姐姐",
+    "relationship_person_卞氏（曹操妻）_person_曹丕_母亲",
+    "relationship_person_甄夫人（曹丕妻）_person_曹叡_母亲"
+  ],
+  "items": [
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_wei_palace_ranks",
+        "title": "曹魏历朝仿汉调整后妃品秩",
+        "description": "魏沿用汉朝的太皇太后、皇太后、皇后名号；曹操开国后定王后以下五等，曹丕、曹叡先后增减夫人以下官号，太和年间恢复夫人并列于淑妃之上。\n\n本传列魏制皇后以下十二等，贵嫔和夫人仅次于皇后；淑妃至良人各有对应的朝官地位、爵级或俸秩。",
+        "time_original": "依本卷叙述先后，确年未载",
+        "start_year": null,
+        "end_year": null,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000408",
+          "field": "description",
+          "text": "魏沿用汉朝的太皇太后、皇太后、皇后名号；曹操开国后定王后以下五等，曹丕、曹叡先后增减夫人以下官号，太和年间恢复夫人并列于淑妃之上。",
+          "quote": "漢制，帝祖母曰太皇太后，帝母曰皇太后，帝妃曰皇后，其餘內官十有四等。魏因漢法，母后之號皆如舊制，自夫人以下，世有增損。太祖建國，始命王后，其下五等：有夫人，有昭儀，有倢伃，有容華，有美人。文帝增貴嬪、淑媛、脩容、順成、良人。明帝增淑妃、昭華、脩儀；除順成官。太和中始復命夫人，登其位於淑妃之上。",
+          "note": "陈寿正文。三代制度沿革合叙，正文只给出个别阶段的年号范围。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000409",
+          "field": "description",
+          "text": "本传列魏制皇后以下十二等，贵嫔和夫人仅次于皇后；淑妃至良人各有对应的朝官地位、爵级或俸秩。",
+          "quote": "自夫人以下爵凡十二等：貴嬪、夫人，位次皇后，爵無所視；淑妃位視相國，爵比諸侯王；淑媛位視御史大夫，爵比縣公；昭儀比縣侯；昭華比鄉侯；脩容比亭侯；脩儀比關內侯；倢伃視中二千石；容華視真二千石；美人視比二千石；良人視千石。",
+          "note": "陈寿正文。本段是制度概述。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "relative",
+        "reason": "本段仅交代先后，缺可明确换算的发生年。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_bian_keeps_staff_together",
+        "title": "卞氏劝曹操留洛亲随等候确讯",
+        "description": "董卓掌权后曹操离洛避难，袁术传来曹操出事的消息。卞氏劝身在洛阳的曹操亲随留下，等候确讯。",
+        "time_original": "依本卷叙述先后，确年未载",
+        "start_year": null,
+        "end_year": null,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+          "field": "description",
+          "text": "董卓掌权后曹操离洛避难，袁术传来曹操出事的消息。卞氏劝身在洛阳的曹操亲随留下，等候确讯。",
+          "quote": "年二十，太祖於譙納后爲妾。後隨太祖至洛。及董卓爲亂，太祖微服東出避難。袁術傳太祖凶問，時太祖左右至洛者皆欲歸，后止之曰：「曹君吉凶未可知，今日還家，明日若在，何靣目復相見也？正使禍至，共死何苦！」遂從后言。太祖聞而善之。建安初，丁夫人廢，遂以后爲繼室。諸子無母者，太祖皆令后養之。",
+          "note": "陈寿正文。传文按事件先后写在董卓之乱中，未具年月。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "relative",
+        "reason": "本段仅交代先后，缺可明确换算的发生年。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v068_bian_xinxianying_heir",
+        "title": "卞夫人不滥赏立嗣辛宪英忧曹丕只知喜",
+        "description": "217年，曹丕立太子，左右劝卞夫人倾财赏赐，她认为只是因长当立，能免教导之过已足，曹操嘉许其喜怒有节。辛毗向女辛宪英说曹丕抱颈称喜，辛宪英认为代君主国应忧惧责任，反喜不足以久。",
+        "start_year": 217,
+        "end_year": 217,
+        "time_original": "《资治通鉴》卷68；公元217年；月日与先后依原文。",
+        "dynasty": "汉",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+          "field": "description",
+          "text": "曹丕被立为太子，长御贺卞氏并建议重赏左右。卞氏回答曹丕因年长而被立，只愿自己免于失教之过；曹操闻言称许。",
+          "quote": "文帝爲太子，左右長御賀后曰：「將軍拜太子，天下莫不歡喜，后當傾府藏賞賜。」后曰：「王自以丕年大，故用爲嗣，我但當以免無教導之過爲幸耳，亦何爲當重賜遺乎！」長御還，具以語太祖。太祖恱曰：「怒不變容，喜不失節，故是最爲難。」",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》建安二十二年（公元217年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "同一行动在既有通鉴批次已发布，资料日期沿用原事件，记载仍分别保存。",
+        "anchor_note": "《后妃传》建安二十二年（公元217年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v068_bian_queen",
+        "title": "卞氏被诏立为魏王后",
+        "description": "219年，诏以曹操夫人卞氏为魏王后。",
+        "start_year": 219,
+        "end_year": 219,
+        "time_original": "《资治通鉴》卷68；公元219年；月日与先后依原文。",
+        "dynasty": "汉",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "description",
+          "text": "建安二十四年，曹操策立卞氏为魏王后。策文称其抚养诸子，有母仪之德。",
+          "quote": "二十四年，拜爲王后，策曰：「夫人卞氏，撫養諸子，有母儀之德。今進位王后，太子諸侯陪位，羣卿上壽，減國內死罪一等。」二十五年，太祖崩，文帝即王位，尊后曰王太后，及踐阼，尊后曰皇太后，稱永壽宮。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》建安二十四年（公元219年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "同一行动在既有通鉴批次已发布，资料日期沿用原事件，记载仍分别保存。",
+        "anchor_note": "《后妃传》建安二十四年（公元219年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_cao_pi_honors_bian",
+        "title": "曹丕先后尊卞氏为王太后和皇太后",
+        "description": "曹丕继位魏王时尊卞氏为王太后；称帝后再尊她为皇太后，所居称永寿宫。",
+        "time_original": "建安二十五年",
+        "start_year": 220,
+        "end_year": 220,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "description",
+          "text": "曹丕继位魏王时尊卞氏为王太后；称帝后再尊她为皇太后，所居称永寿宫。",
+          "quote": "二十四年，拜爲王后，策曰：「夫人卞氏，撫養諸子，有母儀之德。今進位王后，太子諸侯陪位，羣卿上壽，減國內死罪一等。」二十五年，太祖崩，文帝即王位，尊后曰王太后，及踐阼，尊后曰皇太后，稱永壽宮。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》建安二十五年（公元220年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "time_original",
+          "text": "此事系于建安二十五年（公元220年）。",
+          "quote": "二十四年，拜爲王后，策曰：「夫人卞氏，撫養諸子，有母儀之德。今進位王后，太子諸侯陪位，羣卿上壽，減國內死罪一等。」二十五年，太祖崩，文帝即王位，尊后曰王太后，及踐阼，尊后曰皇太后，稱永壽宮。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》建安二十五年（公元220年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "description",
+          "text": "《魏书》记卞太后因国家用度不足，节减御膳并撤去金银器物。",
+          "quote": "后以國用不足，滅損御食",
+          "note": "裴松之注引《魏书》。《魏书》记卞太后因国家用度不足，节减御膳并撤去金银器物。",
+          "time_context": "注文所述语境，保留所引文献独立归属",
+          "source_layer": "annotation",
+          "source_attribution": "裴松之注引《魏书》"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 220,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "建安二十五年见sanguozhi-631314e0fecb-p000412。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_cao_rui_honors_bian",
+        "title": "曹叡尊卞氏为太皇太后",
+        "description": "曹叡即位，尊祖母卞氏为太皇太后。",
+        "time_original": "黄初七年",
+        "start_year": 226,
+        "end_year": 226,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "description",
+          "text": "曹叡即位，尊祖母卞氏为太皇太后。",
+          "quote": "明帝即位，尊太后曰太皇太后。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "time_original",
+          "text": "此事系于黄初七年（公元226年）。",
+          "quote": "明帝即位，尊太后曰太皇太后。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 226,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "黄初七年见sanguozhi-631314e0fecb-p000412。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v069_caopi_ritual_advice",
+        "title": "辛毗劝曹丕不改正朔陈群止追封太后父母",
+        "description": "220年受禅后，曹丕欲改正朔，辛毗认为既称承舜禹之统、夏历得正，不必刻意相反，曹丕采纳。又欲封太后父母，陈群引礼制反对妇人分土命爵，曹丕赞同，停止并著为定制。",
+        "start_year": 220,
+        "end_year": 220,
+        "time_original": "《资治通鉴》卷69；公元220年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000413",
+          "field": "description",
+          "text": "黄初中曹丕考虑追封卞太后父母。陈群上奏反对按汉制给后族妇女分土封爵，曹丕采纳，命将奏议存入台阁。",
+          "quote": "黃初中，文帝欲追封太后父母，尚書陳羣奏曰：「陛下以聖德應運受命，創業革制，當永爲後式。案典籍之文，無婦人分土命爵之制。在禮典，婦因夫爵。秦違古法，漢氏因之，非先王之令典也。」帝曰：「此議是也，其勿施行。以作著詔下藏之臺閣，永爲後式。」至太和四年春，明帝乃追謚太后祖父廣曰開陽恭侯，父遠曰敬侯，祖母周封陽都君及敬侯夫人，皆贈印綬。其年五月，后崩。七月，合葬高陵。",
+          "note": "陈寿正文。本传系于黄初中，既有通鉴事件有更精确的编年，本传证据保持原有精度。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "additional_detail",
+        "reason": "本传系于黄初中，既有通鉴事件有更精确的编年，本传证据保持原有精度。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_caorui_honors_bian_ancestry",
+        "title": "曹叡追封卞太后的先辈",
+        "description": "太和四年，曹叡给卞氏祖父卞广及父卞远追谥，给其祖母周氏并给父亲的夫人追授封号、赠印绶。",
+        "time_original": "太和四年",
+        "start_year": 230,
+        "end_year": 230,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000413",
+          "field": "description",
+          "text": "太和四年，曹叡给卞氏祖父卞广及父卞远追谥，给其祖母周氏并给父亲的夫人追授封号、赠印绶。",
+          "quote": "黃初中，文帝欲追封太后父母，尚書陳羣奏曰：「陛下以聖德應運受命，創業革制，當永爲後式。案典籍之文，無婦人分土命爵之制。在禮典，婦因夫爵。秦違古法，漢氏因之，非先王之令典也。」帝曰：「此議是也，其勿施行。以作著詔下藏之臺閣，永爲後式。」至太和四年春，明帝乃追謚太后祖父廣曰開陽恭侯，父遠曰敬侯，祖母周封陽都君及敬侯夫人，皆贈印綬。其年五月，后崩。七月，合葬高陵。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》太和四年（公元230年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000413",
+          "field": "time_original",
+          "text": "此事系于太和四年（公元230年）。",
+          "quote": "黃初中，文帝欲追封太后父母，尚書陳羣奏曰：「陛下以聖德應運受命，創業革制，當永爲後式。案典籍之文，無婦人分土命爵之制。在禮典，婦因夫爵。秦違古法，漢氏因之，非先王之令典也。」帝曰：「此議是也，其勿施行。以作著詔下藏之臺閣，永爲後式。」至太和四年春，明帝乃追謚太后祖父廣曰開陽恭侯，父遠曰敬侯，祖母周封陽都君及敬侯夫人，皆贈印綬。其年五月，后崩。七月，合葬高陵。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》太和四年（公元230年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 230,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "太和四年见sanguozhi-631314e0fecb-p000413。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v003_bian_taihuang_death",
+        "title": "太皇太后卞氏去世并祔葬高陵",
+        "description": "太皇太后卞氏六月去世，七月祔葬高陵。",
+        "time_original": "太和四年",
+        "start_year": 230,
+        "end_year": 230,
+        "dynasty": "三国",
+        "location_precision": "unknown",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000413",
+          "field": "description",
+          "text": "卞太后于太和四年五月去世，七月与曹操合葬高陵。",
+          "quote": "黃初中，文帝欲追封太后父母，尚書陳羣奏曰：「陛下以聖德應運受命，創業革制，當永爲後式。案典籍之文，無婦人分土命爵之制。在禮典，婦因夫爵。秦違古法，漢氏因之，非先王之令典也。」帝曰：「此議是也，其勿施行。以作著詔下藏之臺閣，永爲後式。」至太和四年春，明帝乃追謚太后祖父廣曰開陽恭侯，父遠曰敬侯，祖母周封陽都君及敬侯夫人，皆贈印綬。其年五月，后崩。七月，合葬高陵。",
+          "note": "陈寿正文。与卷三卞太皇太后崩、葬同事。",
+          "time_context": "《后妃传》太和四年（公元230年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "与卷三卞太皇太后崩、葬同事。",
+        "anchor_note": "《后妃传》太和四年（公元230年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_bian_bing_kaiyang",
+        "title": "卞秉进封开阳侯",
+        "description": "卞太后之弟卞秉于黄初七年由都乡侯进封开阳侯，食邑一千二百户，任昭烈将军；其子卞兰继爵。",
+        "time_original": "黄初七年",
+        "start_year": 226,
+        "end_year": 226,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+          "field": "description",
+          "text": "卞太后之弟卞秉于黄初七年由都乡侯进封开阳侯，食邑一千二百户，任昭烈将军；其子卞兰继爵。",
+          "quote": "初，太后弟秉，以功封都鄉侯，黃初七年進封開陽侯，邑千二百戶，爲昭烈將軍。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+          "field": "time_original",
+          "text": "此事系于黄初七年（公元226年）。",
+          "quote": "初，太后弟秉，以功封都鄉侯，黃初七年進封開陽侯，邑千二百戶，爲昭烈將軍。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+          "field": "time_original",
+          "text": "原书年条为黄初七年。",
+          "quote": "明帝即位，尊后為皇太后",
+          "note": "陈寿正文。卷内定位锚点，此处引用年条而非另录事件。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 226,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "黄初七年见sanguozhi-631314e0fecb-p000427。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v076_bian_empress_caomao",
+        "title": "曹髦立卞后",
+        "description": "255年三月，曹髦立卞氏为皇后。卞氏为武宣卞后弟卞秉曾孙女，未据此猜补中间两代父名。",
+        "start_year": 255,
+        "end_year": 255,
+        "time_original": "《资治通鉴》卷76；公元255年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+          "field": "description",
+          "text": "曹髦皇后是卞兰之子卞隆的女儿。魏在立后后封赏卞隆及其妻，并追封皇后的生母刘氏。",
+          "quote": "又分秉爵，封蘭弟琳爲列侯，官至步兵校尉。蘭子隆女爲高貴鄉公皇后，隆以后父爲光祿大夫，位特進，封睢陽鄉侯，妻王爲顯陽鄉君。追封隆前妻劉爲順陽鄉君，后親母故也。琳女又爲陳留王皇后，時琳已沒，封琳妻劉爲廣陽鄉君。",
+          "note": "陈寿正文。本传在卞氏家族关系中追叙，时间据卷四另核。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "additional_detail",
+        "reason": "本传在卞氏家族关系中追叙，时间据卷四另核。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v078_caohuan_bian_empress",
+        "title": "曹奂立卞皇后",
+        "description": "263年，曹奂立卞氏皇后，为昭烈将军卞秉孙女。与255年曹髦立卞秉曾孙女为后不同，保留两位皇后的独立身份。",
+        "start_year": 263,
+        "end_year": 263,
+        "time_original": "《资治通鉴》卷78；公元263年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+          "field": "description",
+          "text": "曹奂皇后是卞兰弟卞琳的女儿，属于卞氏另一房；立后时其父已去世，魏封其母刘氏为广阳乡君。",
+          "quote": "又分秉爵，封蘭弟琳爲列侯，官至步兵校尉。蘭子隆女爲高貴鄉公皇后，隆以后父爲光祿大夫，位特進，封睢陽鄉侯，妻王爲顯陽鄉君。追封隆前妻劉爲順陽鄉君，后親母故也。琳女又爲陳留王皇后，時琳已沒，封琳妻劉爲廣陽鄉君。",
+          "note": "陈寿正文。本段说明身份及其家属待遇，立后年见卷四。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "additional_detail",
+        "reason": "本段说明身份及其家属待遇，立后年见卷四。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_zhen_proposes_grain_relief",
+        "title": "甄氏劝家人以余粮接济邻里",
+        "description": "战乱又遇饥荒，甄氏家中有余粮。少年甄氏劝母亲用粮接济亲族与邻里，全家听从。",
+        "time_original": "依本卷叙述先后，确年未载",
+        "start_year": null,
+        "end_year": null,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000416",
+          "field": "description",
+          "text": "战乱又遇饥荒，甄氏家中有余粮。少年甄氏劝母亲用粮接济亲族与邻里，全家听从。",
+          "quote": "後天下兵亂，加以饑饉，百姓皆賣金銀珠玉寶物，時后家大有儲谷，頗以買之。后年十餘歲，白母曰：「今世亂而多買寶物，匹夫無罪，懷璧為罪。又左右皆飢乏，不如以穀振給親族鄰里，廣為恩惠也。」舉家稱善，即從后言。",
+          "note": "陈寿正文。本传只给年龄大概和战乱背景，未载确年。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "relative",
+        "reason": "本段仅交代先后，缺可明确换算的发生年。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_caopi_marries_zhen_after_ye",
+        "title": "曹丕在平定冀州后纳甄氏",
+        "description": "甄氏先嫁袁熙。袁熙出镇幽州时她留在邺奉养婆母。曹操平定冀州后，曹丕在邺纳甄氏，后来两人育有曹叡和东乡公主。",
+        "time_original": "依本卷叙述先后，确年未载",
+        "start_year": null,
+        "end_year": null,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000417",
+          "field": "description",
+          "text": "甄氏先嫁袁熙。袁熙出镇幽州时她留在邺奉养婆母。曹操平定冀州后，曹丕在邺纳甄氏，后来两人育有曹叡和东乡公主。",
+          "quote": "建安中，袁紹為中子熙納之。熙出為幽州，后留養姑。及冀州平，文帝納后於鄴，有寵，生明帝及東鄉公主。",
+          "note": "陈寿正文。正文只按平定冀州事件定位，婚姻未标具体日期。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "relative",
+        "reason": "本段仅交代先后，缺可明确换算的发生年。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v069_zhen_furen_death",
+        "title": "甄夫人遭郭贵嫔谗言曹丕赐死",
+        "description": "221年，曹丕宠郭贵嫔，甄夫人留邺不得见，有怨言，被郭贵嫔谮而赐死。原文又回顾甄氏先嫁袁熙、后为曹丕娶而生曹叡，婚育时间不由本年倒推。",
+        "start_year": 221,
+        "end_year": 221,
+        "time_original": "《资治通鉴》卷69；公元221年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000418",
+          "field": "description",
+          "text": "本传说曹丕称帝后，甄氏留在邺，失宠后出怨言，曹丕遣使赐死，葬于邺。裴注所引朝廷著述另有叙述。",
+          "quote": "延康元年正月，文帝即王位，六月，南征，后留鄴。黃初元年十月，帝踐阼。踐阼之後，山陽公奉二女以嬪於魏，郭后、李、陰貴人並愛幸，后愈失意，有怨言。帝大怒，二年六月，遣使賜死，葬於鄴。",
+          "note": "陈寿正文。正文记录为黄初二年六月，由本传的口径描述失宠缘由。",
+          "time_context": "《后妃传》黄初二年（公元221年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000418",
+          "field": "description",
+          "text": "《魏书》叙甄氏三辞受召而病重，在邺去世，与正文所载赐死有别。",
+          "quote": "會后疾遂篤，夏六月丁卯，崩於鄴",
+          "note": "裴松之注引《魏书》。《魏书》叙甄氏三辞受召而病重，在邺去世，与正文所载赐死有别。",
+          "time_context": "注文所述语境，保留所引文献独立归属",
+          "source_layer": "annotation",
+          "source_attribution": "裴松之注引《魏书》"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000418",
+          "field": "description",
+          "text": "裴松之认为曹丕没有立甄氏为皇后并赐死她有明证，批评《魏书》修饰这一经过。",
+          "quote": "文帝之不立甄氏，及加殺害，事有明審",
+          "note": "裴松之按语。裴松之认为曹丕没有立甄氏为皇后并赐死她有明证，批评《魏书》修饰这一经过。",
+          "time_context": "注文所述语境，保留所引文献独立归属",
+          "source_layer": "annotation",
+          "source_attribution": "裴松之按语"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "正文记录为黄初二年六月，由本传的口径描述失宠缘由。",
+        "anchor_note": "《后妃传》黄初二年（公元221年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v003_caorui_honors_zhen_and_rui",
+        "title": "曹叡追谥甄夫人并封弟曹蕤",
+        "description": "即位后，曹叡追谥生母甄夫人为文昭皇后，并封弟曹蕤为阳平王。",
+        "time_original": "黄初七年",
+        "start_year": 226,
+        "end_year": 226,
+        "dynasty": "三国",
+        "location_precision": "unknown",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000419",
+          "field": "description",
+          "text": "曹叡即位后追谥母亲为文昭皇后，派司空王朗持节在陵前以太牢奉告，为她另外设立寝庙。",
+          "quote": "明帝即位，有司奏請追諡，使司空王朗持節奉策以太牢告祠於陵，又別立寢廟。",
+          "note": "陈寿正文。本传补足卷三追谥行动的祭告和寝庙细节。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "本传补足卷三追谥行动的祭告和寝庙细节。",
+        "anchor_note": "《后妃传》黄初七年（公元226年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_zhen_yi_posthumous_marquis",
+        "title": "曹叡追封外祖父甄逸",
+        "description": "太和元年三月，魏追封曹叡外祖父甄逸为侯，谥敬，由嫡孙甄像承袭。",
+        "time_original": "太和元年",
+        "start_year": 227,
+        "end_year": 227,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "description",
+          "text": "太和元年三月，魏追封曹叡外祖父甄逸为侯，谥敬，由嫡孙甄像承袭。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》太和元年（公元227年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "time_original",
+          "text": "此事系于太和元年（公元227年）。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》太和元年（公元227年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 227,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "太和元年见sanguozhi-631314e0fecb-p000420。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_zhen_chaoyang_reburial",
+        "title": "文昭甄后改葬朝阳陵",
+        "description": "甄后原陵地势低下，曹叡命甄像兼太尉持节至邺告祭，十二月改葬朝阳陵。",
+        "time_original": "太和四年",
+        "start_year": 230,
+        "end_year": 230,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "description",
+          "text": "甄后原陵地势低下，曹叡命甄像兼太尉持节至邺告祭，十二月改葬朝阳陵。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。本段四年承太和元年叙时，与青龙以后条目分开。",
+          "time_context": "《后妃传》太和四年（公元230年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "time_original",
+          "text": "此事系于太和四年（公元230年）。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》太和四年（公元230年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 230,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "太和四年见sanguozhi-631314e0fecb-p000420。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_zhen_xiang_campaign",
+        "title": "甄像持节监军拒吴",
+        "description": "青龙二年夏，吴兵进犯扬州，魏令甄像任伏波将军，持节监督诸军东征，回来后复任射声校尉。",
+        "time_original": "青龙二年",
+        "start_year": 234,
+        "end_year": 234,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "description",
+          "text": "青龙二年夏，吴兵进犯扬州，魏令甄像任伏波将军，持节监督诸军东征，回来后复任射声校尉。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》青龙二年（公元234年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "time_original",
+          "text": "此事系于青龙二年（公元234年）。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》青龙二年（公元234年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 234,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "青龙二年见sanguozhi-631314e0fecb-p000420。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_zhen_xiang_death",
+        "title": "甄像去世、甄畅袭爵",
+        "description": "甄像于青龙三年去世，追赠卫将军、改封魏昌县，谥贞，由子甄畅袭爵。",
+        "time_original": "青龙三年",
+        "start_year": 235,
+        "end_year": 235,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "description",
+          "text": "甄像于青龙三年去世，追赠卫将军、改封魏昌县，谥贞，由子甄畅袭爵。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》青龙三年（公元235年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+          "field": "time_original",
+          "text": "此事系于青龙三年（公元235年）。",
+          "quote": "太和元年三月，以中山魏昌之安城鄉戶千，追封逸，諡曰敬侯；適孫像襲爵。四月，初營宗廟，掘地得玉璽，方一寸九分，其文曰「天子羨思慈親」，明帝為之改容，以太牢告廟。又嘗夢見后，於是差次舅氏親疏高下，敘用各有差，賞賜累鉅萬；以像為虎賁中郎將。是月，后母薨，帝制緦服臨喪，百僚陪位。四年十一月，以后舊陵庳下，使像兼太尉，持節詣鄴，昭告后土，十二月，改葬朝陽陵。像還，遷散騎常侍。青龍二年春，追諡后兄儼曰安城鄉穆侯。夏，吳賊寇揚州，以像為伏波將軍，持節監諸將東征，還，復為射聲校尉。三年薨，追贈衛將軍，改封魏昌縣，諡曰貞侯；子暢嗣。又封暢弟溫、韡、艷皆為列侯。四年，改逸、儼本封皆曰魏昌侯，諡因故。封儼世婦劉為東鄉君，又追封逸世婦張為安喜君。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》青龙三年（公元235年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 235,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "青龙三年见sanguozhi-631314e0fecb-p000420。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_zhen_temple_perpetuity",
+        "title": "魏定文昭甄后寝庙世祀不毁",
+        "description": "魏廷议定七庙后，又奏请将文昭甄后的寝庙定为世祭不毁，祭乐与祖庙相同。相关议案与七庙议一同刻在金策上、藏于金匮。",
+        "time_original": "景初元年",
+        "start_year": 237,
+        "end_year": 237,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000421",
+          "field": "description",
+          "text": "魏廷议定七庙后，又奏请将文昭甄后的寝庙定为世祭不毁，祭乐与祖庙相同。相关议案与七庙议一同刻在金策上、藏于金匮。",
+          "quote": "景初元年夏，有司議定七廟。冬，又奏曰：「蓋帝王之興，既有受命之君，又有聖妃協於神靈，然後克昌厥世，以成王業焉。昔高辛氏卜其四妃之子皆有天下，而帝摯、陶唐、商、周代興。週人上推后稷，以配皇天，追述王初，本之姜嫄，特立宮廟，世世享嘗，周禮所謂『奏夷則，歌中呂，舞大濩，以享先妣』者也。詩人頌之曰：『厥初生民，時維姜嫄。』言王化之本，生民所由。又曰：『閟宮有侐，實實枚枚，赫赫姜嫄，其德不回。』詩、禮所稱姬宗之盛，其美如此。大魏期運，繼於有虞，然崇弘帝道，三世彌隆，廟祧之數，實與周同。今武宣皇后、文德皇后各配無窮之祚，至於文昭皇后膺天靈符，誕育明聖，功濟生民，德盈宇宙，開諸後嗣，乃道化之所興也。寢廟特祀，亦姜嫄之閟宮也，而未著不毀之制，懼論功報德之義，萬世或闕焉，非所以昭孝示後世也。文昭廟宜世世享祀奏樂，與祖廟同，永著不毀之典，以播聖善之風。」於是與七廟議並勒金策，藏之金匱。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》景初元年（公元237年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000421",
+          "field": "time_original",
+          "text": "此事系于景初元年（公元237年）。",
+          "quote": "景初元年夏，有司議定七廟。冬，又奏曰：「蓋帝王之興，既有受命之君，又有聖妃協於神靈，然後克昌厥世，以成王業焉。昔高辛氏卜其四妃之子皆有天下，而帝摯、陶唐、商、周代興。週人上推后稷，以配皇天，追述王初，本之姜嫄，特立宮廟，世世享嘗，周禮所謂『奏夷則，歌中呂，舞大濩，以享先妣』者也。詩人頌之曰：『厥初生民，時維姜嫄。』言王化之本，生民所由。又曰：『閟宮有侐，實實枚枚，赫赫姜嫄，其德不回。』詩、禮所稱姬宗之盛，其美如此。大魏期運，繼於有虞，然崇弘帝道，三世彌隆，廟祧之數，實與周同。今武宣皇后、文德皇后各配無窮之祚，至於文昭皇后膺天靈符，誕育明聖，功濟生民，德盈宇宙，開諸後嗣，乃道化之所興也。寢廟特祀，亦姜嫄之閟宮也，而未著不毀之制，懼論功報德之義，萬世或闕焉，非所以昭孝示後世也。文昭廟宜世世享祀奏樂，與祖廟同，永著不毀之典，以播聖善之風。」於是與七廟議並勒金策，藏之金匱。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》景初元年（公元237年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000431",
+          "field": "time_original",
+          "text": "原书年条为景初元年。",
+          "quote": "景初元年，帝遊后園",
+          "note": "陈寿正文。卷内定位锚点，此处引用年条而非另录事件。",
+          "time_context": "《后妃传》景初元年（公元237年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 237,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "景初元年见sanguozhi-631314e0fecb-p000431。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_zhen_chang_death",
+        "title": "甄畅去世、甄绍承爵",
+        "description": "甄畅去世，魏追赠车骑将军，谥恭，其子甄绍承袭。",
+        "time_original": "嘉平三年",
+        "start_year": 251,
+        "end_year": 251,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "description",
+          "text": "甄畅去世，魏追赠车骑将军，谥恭，其子甄绍承袭。",
+          "quote": "帝思念舅氏不已。暢尚幼，景初末，以暢為射聲校尉，加散騎常侍，又特為起大第，車駕親自臨之。又於其后園為像母起觀廟，名其里曰渭陽里，以追思母氏也。嘉平三年正月，暢薨，追贈車騎將軍，諡曰恭侯；子紹嗣。太和六年，明帝愛女淑薨，追封諡淑為平原懿公主，為之立廟。取后亡從孫黃與合葬，追封黃列侯，以夫人郭氏從弟德為之後，承甄氏姓，封德為平原侯，襲公主爵。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》嘉平三年（公元251年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "time_original",
+          "text": "此事系于嘉平三年（公元251年）。",
+          "quote": "帝思念舅氏不已。暢尚幼，景初末，以暢為射聲校尉，加散騎常侍，又特為起大第，車駕親自臨之。又於其后園為像母起觀廟，名其里曰渭陽里，以追思母氏也。嘉平三年正月，暢薨，追贈車騎將軍，諡曰恭侯；子紹嗣。太和六年，明帝愛女淑薨，追封諡淑為平原懿公主，為之立廟。取后亡從孫黃與合葬，追封黃列侯，以夫人郭氏從弟德為之後，承甄氏姓，封德為平原侯，襲公主爵。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》嘉平三年（公元251年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 251,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "嘉平三年见sanguozhi-631314e0fecb-p000422。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v072_caoshu_funeral",
+        "title": "曹叡为幼女曹淑厚葬陈群杨阜谏不纳",
+        "description": "232年，曹叡幼女曹淑未满月去世，追谥平原懿公主、立庙厚葬，并取甄后从孙黄合葬。曹叡欲亲送葬、举宫移许，陈群杨阜认为礼不及幼殇，且重社稷、防不虞，不应举朝费烦，曹叡不纳而东巡。合葬记录不转成普通生前婚姻边。",
+        "start_year": 232,
+        "end_year": 232,
+        "time_original": "《资治通鉴》卷72；公元232年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "description",
+          "text": "曹叡幼女曹淑去世，追封平原懿公主，为之立庙，将甄黄与其合葬。魏又令郭氏从弟郭德继甄黄之后并改姓甄，封平原侯。",
+          "quote": "帝思念舅氏不已。暢尚幼，景初末，以暢為射聲校尉，加散騎常侍，又特為起大第，車駕親自臨之。又於其后園為像母起觀廟，名其里曰渭陽里，以追思母氏也。嘉平三年正月，暢薨，追贈車騎將軍，諡曰恭侯；子紹嗣。太和六年，明帝愛女淑薨，追封諡淑為平原懿公主，為之立廟。取后亡從孫黃與合葬，追封黃列侯，以夫人郭氏從弟德為之後，承甄氏姓，封德為平原侯，襲公主爵。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》太和六年（公元232年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "description",
+          "text": "孙盛质疑给幼女封大邑及由异姓郭德承继的安排。",
+          "quote": "德自異族，援繼非類",
+          "note": "裴松之注引孙盛。孙盛质疑给幼女封大邑及由异姓郭德承继的安排。",
+          "time_context": "注文所述语境，保留所引文献独立归属",
+          "source_layer": "annotation",
+          "source_attribution": "裴松之注引孙盛"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "同一行动在既有通鉴批次已发布，资料日期沿用原事件，记载仍分别保存。",
+        "anchor_note": "《后妃传》太和六年（公元232年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v074_zhen_empress_caofang",
+        "title": "曹芳立甄氏为皇后",
+        "description": "243年四月，曹芳立甄氏皇后；甄氏为文昭皇后兄甄俨孙女，关系只按明确辈分录入，不补父名。",
+        "start_year": 243,
+        "end_year": 243,
+        "time_original": "《资治通鉴》卷74；公元243年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "description",
+          "text": "曹芳的怀甄皇后是文昭甄皇后之兄甄俨的孙女。因曹芳皇后之父已故，立后时魏给其母封号广乐乡君。",
+          "quote": "青龍中，又封后從兄子毅及像弟三人，皆為列侯。毅數上疏陳時政，官至越騎校尉。嘉平中，复封暢子二人為列侯。后兄儼孫女為齊王皇后，后父已沒，封后母為廣樂鄉君。",
+          "note": "陈寿正文。本段用来核对两位甄氏的不同身份，不单独以此确定立后年月。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "additional_detail",
+        "reason": "本段用来核对两位甄氏的不同身份，不单独以此确定立后年月。",
+        "anchor_note": "《后妃传》依本卷叙述先后，确年未载"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v069_guo_empress",
+        "title": "栈潜反对立郭贵嫔曹丕未纳仍立后",
+        "description": "222年，栈潜上疏称立后宜慎重、不可因宠使妾登后，曹丕不从，于庚子立郭氏皇后。疏中门第与治乱观念为当事主张，不作为普遍定律。",
+        "start_year": 222,
+        "end_year": 222,
+        "time_original": "《资治通鉴》卷69；公元222年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000424",
+          "field": "description",
+          "text": "黄初三年，栈潜反对因宠爱册立郭贵嫔，曹丕没有采纳。郭氏立为皇后。本传还记她字女王，曾参与曹丕的立嗣筹划。",
+          "quote": "后少而父永奇之曰：「此乃吾女中王也。」遂以女王為字。早失二親，喪亂流離，沒在銅鞮侯家。太祖為魏公時，得入東宮。后有智數，時時有所獻納。文帝定為嗣，后有謀焉。太子即王位，后為夫人，及踐阼，為貴嬪。甄后之死，由后之寵也。黃初三年，將登后位，文帝欲立為后，中郎棧潛上疏曰：「在昔帝王之治天下，不惟外輔，亦有內助，治亂所由，盛衰從之。故西陵配黃，英娥降媯，並以賢明，流芳上世。桀奔南巢，禍階末喜；紂以砲烙，怡悅妲己。是以聖哲慎立元妃，必取先代世族之家，擇其令淑以統六宮，虔奉宗廟，陰教聿修。易曰：『家道正而天下定。』由內及外，先王之令典也。春秋書宗人釁夏云，無以妾為夫人之禮。齊桓誓命於葵丘，亦曰『無以妾為妻』。今后宮嬖寵，常亞乘輿。若因愛登后，使賤人暴貴，臣恐後世下陵上替，開張非度，亂自上起也。」文帝不從，遂立為皇后。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》黄初三年（公元222年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "同一行动在既有通鉴批次已发布，资料日期沿用原事件，记载仍分别保存。",
+        "anchor_note": "《后妃传》黄初三年（公元222年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_guo_stays_xuchang",
+        "title": "郭皇后留居久雨中的许昌永始台",
+        "description": "曹丕东征时，郭后住在许昌永始台，久雨使城楼多处损坏。有司请移，郭后以当时居所尚无危险为由，没有迁居。",
+        "time_original": "黄初五年",
+        "start_year": 224,
+        "end_year": 224,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000426",
+          "field": "description",
+          "text": "曹丕东征时，郭后住在许昌永始台，久雨使城楼多处损坏。有司请移，郭后以当时居所尚无危险为由，没有迁居。",
+          "quote": "五年，帝東征，后留許昌永始台。時霖雨百餘日，城樓多壞，有司奏請移止。后曰：「昔楚昭王出遊，貞姜留漸台，江水至，使者迎而無符，不去，卒沒。今帝在遠，吾幸未有是患，而便移止，奈何？」群臣莫敢復言。六年，帝東征吳，至廣陵，后留譙宮。時表留宿衛，欲遏水取魚。后曰：「水噹通運漕，又少材木，奴客不在目前，當複私取官竹木作梁遏。今奉車所不足者，豈魚乎？」",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》黄初五年（公元224年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000426",
+          "field": "time_original",
+          "text": "此事系于黄初五年（公元224年）。",
+          "quote": "五年，帝東征，后留許昌永始台。時霖雨百餘日，城樓多壞，有司奏請移止。后曰：「昔楚昭王出遊，貞姜留漸台，江水至，使者迎而無符，不去，卒沒。今帝在遠，吾幸未有是患，而便移止，奈何？」群臣莫敢復言。六年，帝東征吳，至廣陵，后留譙宮。時表留宿衛，欲遏水取魚。后曰：「水噹通運漕，又少材木，奴客不在目前，當複私取官竹木作梁遏。今奉車所不足者，豈魚乎？」",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》黄初五年（公元224年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 224,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "黄初五年见sanguozhi-631314e0fecb-p000426。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_guo_protects_transport_channel",
+        "title": "郭皇后阻郭表截水捕鱼",
+        "description": "曹丕到广陵时，郭后留在谯宫，制止留守的郭表截水捕鱼，以免阻塞漕运和私动官材。",
+        "time_original": "黄初六年",
+        "start_year": 225,
+        "end_year": 225,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000426",
+          "field": "description",
+          "text": "曹丕到广陵时，郭后留在谯宫，制止留守的郭表截水捕鱼，以免阻塞漕运和私动官材。",
+          "quote": "五年，帝東征，后留許昌永始台。時霖雨百餘日，城樓多壞，有司奏請移止。后曰：「昔楚昭王出遊，貞姜留漸台，江水至，使者迎而無符，不去，卒沒。今帝在遠，吾幸未有是患，而便移止，奈何？」群臣莫敢復言。六年，帝東征吳，至廣陵，后留譙宮。時表留宿衛，欲遏水取魚。后曰：「水噹通運漕，又少材木，奴客不在目前，當複私取官竹木作梁遏。今奉車所不足者，豈魚乎？」",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》黄初六年（公元225年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000426",
+          "field": "time_original",
+          "text": "此事系于黄初六年（公元225年）。",
+          "quote": "五年，帝東征，后留許昌永始台。時霖雨百餘日，城樓多壞，有司奏請移止。后曰：「昔楚昭王出遊，貞姜留漸台，江水至，使者迎而無符，不去，卒沒。今帝在遠，吾幸未有是患，而便移止，奈何？」群臣莫敢復言。六年，帝東征吳，至廣陵，后留譙宮。時表留宿衛，欲遏水取魚。后曰：「水噹通運漕，又少材木，奴客不在目前，當複私取官竹木作梁遏。今奉車所不足者，豈魚乎？」",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》黄初六年（公元225年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 225,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "黄初六年见sanguozhi-631314e0fecb-p000426。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_sgz_v005_caorui_honors_wende_guo",
+        "title": "曹叡尊郭女王为皇太后",
+        "description": "曹叡即位，尊曹丕的郭皇后为皇太后，所居称永安宫。",
+        "time_original": "黄初七年",
+        "start_year": 226,
+        "end_year": 226,
+        "dynasty": "三国",
+        "location_precision": "unknown"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+          "field": "description",
+          "text": "曹叡即位，尊曹丕的郭皇后为皇太后，所居称永安宫。",
+          "quote": "明帝即位，尊后為皇太后，稱永安宮。太和四年，詔封表安陽亭侯，又進爵鄉侯，增邑並前五百戶，遷中壘將軍。以表子詳為騎都尉。其年，帝追諡太后父永為安陽鄉敬侯，母董為都鄉君。遷表昭德將軍，加金紫，位特進，表第二子訓為騎都尉。及孟武母卒，欲厚葬，起祠堂，太后止之曰：「自喪亂以來，墳墓無不發掘，皆由厚葬也；首陽陵可以為法。」青龍三年春，后崩於許昌，以終制營陵，三月庚寅，葬首陽陵西。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+          "field": "time_original",
+          "text": "此事系于黄初七年（公元226年）。",
+          "quote": "明帝即位，尊后為皇太后，稱永安宮。太和四年，詔封表安陽亭侯，又進爵鄉侯，增邑並前五百戶，遷中壘將軍。以表子詳為騎都尉。其年，帝追諡太后父永為安陽鄉敬侯，母董為都鄉君。遷表昭德將軍，加金紫，位特進，表第二子訓為騎都尉。及孟武母卒，欲厚葬，起祠堂，太后止之曰：「自喪亂以來，墳墓無不發掘，皆由厚葬也；首陽陵可以為法。」青龍三年春，后崩於許昌，以終制營陵，三月庚寅，葬首陽陵西。",
+          "note": "陈寿正文。年代适用性依据本段的叙述位置和对应年条。",
+          "time_context": "《后妃传》黄初七年（公元226年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "exact",
+        "year": 226,
+        "reason": "从本卷年条及所述行动前后核对纪年。",
+        "anchor_note": "黄初七年见sanguozhi-631314e0fecb-p000427。"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v073_guo_empress_dies",
+        "title": "郭太后去世三月葬文德皇后",
+        "description": "235年正月郭太后去世，三月葬。原书记曹叡屡问甄后死状，郭太后因此忧惧；这一说法按本书记载保留，不另补毒杀经过。",
+        "start_year": 235,
+        "end_year": 235,
+        "time_original": "《资治通鉴》卷73；公元235年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+          "field": "description",
+          "text": "青龙三年，文德郭太后在许昌去世，依其终制营陵，三月庚寅葬于首阳陵西。",
+          "quote": "明帝即位，尊后為皇太后，稱永安宮。太和四年，詔封表安陽亭侯，又進爵鄉侯，增邑並前五百戶，遷中壘將軍。以表子詳為騎都尉。其年，帝追諡太后父永為安陽鄉敬侯，母董為都鄉君。遷表昭德將軍，加金紫，位特進，表第二子訓為騎都尉。及孟武母卒，欲厚葬，起祠堂，太后止之曰：「自喪亂以來，墳墓無不發掘，皆由厚葬也；首陽陵可以為法。」青龍三年春，后崩於許昌，以終制營陵，三月庚寅，葬首陽陵西。",
+          "note": "陈寿正文。正文明记卒地和陵所，裴注所引另说死因不合并入正文。",
+          "time_context": "《后妃传》青龙三年（公元235年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+          "field": "description",
+          "text": "《魏略》称曹叡追痛母亲甄氏之死，郭太后因此忧惧暴崩。",
+          "quote": "故太后以憂暴崩",
+          "note": "裴松之注引《魏略》。《魏略》称曹叡追痛母亲甄氏之死，郭太后因此忧惧暴崩。",
+          "time_context": "注文所述语境，保留所引文献独立归属",
+          "source_layer": "annotation",
+          "source_attribution": "裴松之注引《魏略》"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+          "field": "description",
+          "text": "《汉晋春秋》进一步称曹叡追问生母死状后逼杀郭太后，叙述不同于正文和《魏略》。",
+          "quote": "明帝怒，遂逼殺之",
+          "note": "裴松之注引《汉晋春秋》。《汉晋春秋》进一步称曹叡追问生母死状后逼杀郭太后，叙述不同于正文和《魏略》。",
+          "time_context": "注文所述语境，保留所引文献独立归属",
+          "source_layer": "annotation",
+          "source_attribution": "裴松之注引《汉晋春秋》"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "正文明记卒地和陵所，裴注所引另说死因不合并入正文。",
+        "anchor_note": "《后妃传》青龙三年（公元235年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v070_mao_empress_yu_dismissed",
+        "title": "曹叡立毛氏皇后虞妃不满被黜",
+        "description": "227年十二月，曹叡立贵嫔毛氏为皇后。原先平原王时的虞妃未立后，向慰问的卞太后抱怨曹氏立后失义，后被黜还邺宫。其亡国预言属于怨言，不作事实。",
+        "start_year": 227,
+        "end_year": 227,
+        "time_original": "《资治通鉴》卷70；公元227年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000429",
+          "field": "description",
+          "text": "毛氏在曹叡为平原王时入侍。曹叡即位后先立她为贵嫔，太和元年立为皇后。",
+          "quote": "明悼毛皇后，河內人也。黃初中，以選入東宮，明帝時為平原王，進御有寵，出入與同輿輦。及即帝立，以為貴嬪。太和元年，立為皇后。后父嘉，拜騎都尉，后弟曾，郎中。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》太和元年（公元227年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        },
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000430",
+          "field": "description",
+          "text": "曹叡王妃虞氏未能在曹叡登基后获立为皇后，对曹氏择后方式有所批评，被黜回邺宫。毛后父弟同段另有加官进封。",
+          "quote": "初，明帝為王，始納河內虞氏為妃，帝即位，虞氏不得立為后，太皇后卞太后慰勉焉。虞氏曰：「曹氏自好立賤，未有能以義舉者也。然后職內事，君聽外政，其道相由而成，苟不能以善始，未有能令終者也。殆必由此亡國喪祀矣！」虞氏遂絀還鄴宮。進嘉為奉車都尉，曾騎都尉，寵賜隆渥。頃之，封嘉博平鄉侯，遷光祿大夫，曾駙馬都尉。嘉本典虞車工，卒暴富貴，明帝令朝臣會其家飲宴，其容止舉動甚蚩騃，語輒自謂「侯身」，時人以為笑。",
+          "note": "陈寿正文。本段是同一立后事件的人事后果，时间参照相邻传文。",
+          "time_context": "《后妃传》依本卷叙述先后，确年未载",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "同一行动在既有通鉴批次已发布，资料日期沿用原事件，记载仍分别保存。",
+        "anchor_note": "《后妃传》太和元年（公元227年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v073_mao_empress_put_to_death",
+        "title": "曹叡因宴事泄露杀宫人并赐毛后死",
+        "description": "237年，曹叡宠郭夫人、疏毛皇后，游宴不许邀后又禁泄漏。毛后次日问宴，曹叡因此杀左右十余人，又赐后死，仍加悼谥葬愍陵，并迁毛后弟毛曾为散骑常侍。",
+        "start_year": 237,
+        "end_year": 237,
+        "time_original": "《资治通鉴》卷73；公元237年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000431",
+          "field": "description",
+          "text": "曹叡在后园秘密设宴，毛后次日提起。曹叡以消息外泄为由杀了多名宫人，又赐毛后死；死后仍赐谥并葬愍陵。",
+          "quote": "帝之幸郭元后也，后愛寵日弛。景初元年，帝遊后園，召才人以上曲宴極樂。元后曰「宜延皇后」，帝弗許。乃禁左右，使不得宣。后知之，明日，帝見后，后曰：「昨日遊宴北園，樂乎？」帝以左右洩之，所殺十餘人。賜后死，然猶加諡，葬愍陵。遷曾散騎常侍，後徙為羽林虎賁中郎將、原武典農。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》景初元年（公元237年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "同一行动在既有通鉴批次已发布，资料日期沿用原事件，记载仍分别保存。",
+        "anchor_note": "《后妃传》景初元年（公元237年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v074_caorui_dies_caofang_succeeds",
+        "title": "曹叡托孤后去世曹芳八岁即位罢宫役",
+        "description": "239年正月，司马懿至，曹叡握手托后事，指齐王曹芳为所立嗣子，当日立太子后即去世。八岁的曹芳即位，尊郭后为太后，曹爽司马懿同辅政、各兵三千轮宿，依遗诏停止所有宫室工役。",
+        "start_year": 239,
+        "end_year": 239,
+        "time_original": "《资治通鉴》卷74；公元239年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000433",
+          "field": "description",
+          "text": "郭氏原为曹叡的夫人，在曹叡病重时被立为皇后。曹芳登基后尊为皇太后，所居称永宁宫。",
+          "quote": "明元郭皇后，西平人也，世河右大族。黃初中，本郡反叛，遂沒入宮。明帝即位，甚見愛幸，拜為夫人。叔父立為騎都尉，從父芝為虎賁中郎將。帝疾困，遂立為皇后。齊王即位，尊后為皇太后，稱永寧宮，追封諡太后父滿為西都定侯，以立子建紹其爵。封太后母杜為郃陽君。芝遷散騎常侍、長水校尉，",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "《后妃传》景初三年（公元239年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "同一行动在既有通鉴批次已发布，资料日期沿用原事件，记载仍分别保存。",
+        "anchor_note": "《后妃传》景初三年（公元239年）所述"
+      }
+    },
+    {
+      "group": "events",
+      "row": {
+        "key": "event_zztj_v078_guo_dowager_death",
+        "title": "曹叡郭皇太后去世",
+        "description": "263年十二月，郭皇太后去世。身份为曹叡妻，区别235年已卒曹丕郭后。",
+        "start_year": 263,
+        "end_year": 263,
+        "time_original": "《资治通鉴》卷78；公元263年；月日与先后依原文。",
+        "dynasty": "三国",
+        "location_name": null,
+        "location_lat": null,
+        "location_lng": null,
+        "location_precision": "unknown",
+        "location_modern_name": null,
+        "location_note": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000433",
+          "field": "description",
+          "text": "明元郭太后在曹奂景元四年末去世。本传接记葬在高平陵以西，具体纪年与底本字样另列待考。",
+          "quote": "立，宣德將軍，皆封列侯。建兄德，出養甄氏。德及建俱為鎮護將軍，皆封列侯，並掌宿衛。值三主幼弱，宰輔統政，與奪大事，皆先諮啟於太后而後施行。毌丘儉、鍾會等作亂，咸假其命而以為辭焉。景元四年十二日崩，五年二月，葬高平陵西。",
+          "note": "陈寿正文。年份与魏帝卷四相符，保留本传“十二日”及“五年二月”的原样。",
+          "time_context": "《后妃传》景元四年（公元263年）所述",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "temporal_review": {
+        "decision": "inherited",
+        "comparison": "consistent",
+        "reason": "年份与魏帝卷四相符，保留本传“十二日”及“五年二月”的原样。",
+        "anchor_note": "《后妃传》景元四年（公元263年）所述"
+      }
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_卞氏（曹操妻）",
+        "name": "卞氏（曹操妻）",
+        "aliases": [],
+        "era": "东汉",
+        "birth_year": null,
+        "death_year": null,
+        "description": "曹操继室，生曹丕曹彰曹植曹熊，219年诏为魏王后。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+          "field": "description",
+          "text": "武宣卞皇后是琅邪开阳人、曹丕生母。",
+          "quote": "武宣卞皇后，琅邪開陽人，文帝母也。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_曹丕",
+        "name": "曹丕",
+        "aliases": [],
+        "era": "东汉",
+        "birth_year": null,
+        "death_year": null,
+        "description": "曹操之子，206年留守邺，由崔琰辅导，208年参与田畴封赏议。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+          "field": "description",
+          "text": "曹丕是武宣卞皇后之子。",
+          "quote": "文帝母也",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_卞秉",
+        "name": "卞秉",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "武宣卞皇后之弟，曹髦卞后曾祖。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+          "field": "description",
+          "text": "卞秉为武宣卞皇后之弟。",
+          "quote": "太后弟秉",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_甄夫人（曹丕妻）",
+        "name": "甄夫人（曹丕妻）",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "中山甄氏，原袁熙妻，后曹丕娶而生曹叡，221年失宠遭谮赐死。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000416",
+          "field": "description",
+          "text": "文昭甄皇后是中山无极人、曹叡生母。",
+          "quote": "文昭甄皇后，中山無極人，明帝母",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_曹叡",
+        "name": "曹叡",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "曹丕与甄氏之子，222年立为平原王，底本作睿。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000417",
+          "field": "description",
+          "text": "魏明帝曹叡是曹丕与文昭甄后之子。",
+          "quote": "生明帝及東鄉公主",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_甄后（曹芳妻）",
+        "name": "甄后（曹芳妻）",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "243年立为曹芳皇后，甄俨孙女，不与曹丕甄夫人合并。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "description",
+          "text": "齐王曹芳的甄皇后是文昭甄后兄甄俨的孙女。",
+          "quote": "后兄儼孫女為齊王皇后",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_郭贵嫔（曹丕妻）",
+        "name": "郭贵嫔（曹丕妻）",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "安平人，曹丕贵嫔，221年谮甄夫人，222年立为皇后。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000424",
+          "field": "description",
+          "text": "文德郭皇后是曹丕之妻，父亲以“女王”为她的字。",
+          "quote": "遂以女王為字",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_毛皇后（曹叡妻）",
+        "name": "毛皇后（曹叡妻）",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "河内人，原曹叡贵嫔，227年立为皇后。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000429",
+          "field": "description",
+          "text": "明悼皇后毛氏是河内人，夫为魏明帝曹叡。",
+          "quote": "明悼毛皇后，河內人也",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_郭夫人（曹叡妻）",
+        "name": "郭夫人（曹叡妻）",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "西平人，237年受宠，游宴时曾请曹叡邀毛后。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000433",
+          "field": "description",
+          "text": "明元郭皇后是西平人，曹叡之妻，后来号永宁宫皇太后。",
+          "quote": "明元郭皇后，西平人也",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_bian_keeps_staff_together_person_卞氏（曹操妻）",
+        "person_key": "person_卞氏（曹操妻）",
+        "event_key": "event_sgz_v005_bian_keeps_staff_together",
+        "role": "卞氏劝曹操的亲随等候消息"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+          "field": "role",
+          "text": "卞氏劝曹操的亲随等候消息",
+          "quote": "時太祖左右至洛者皆欲歸，后止之",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v068_bian_queen_person_卞氏（曹操妻）",
+        "person_key": "person_卞氏（曹操妻）",
+        "event_key": "event_zztj_v068_bian_queen",
+        "role": "为王后",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "role",
+          "text": "卞氏以夫人身份进魏王后",
+          "quote": "今進位王后",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_cao_pi_honors_bian_person_卞氏（曹操妻）",
+        "person_key": "person_卞氏（曹操妻）",
+        "event_key": "event_sgz_v005_cao_pi_honors_bian",
+        "role": "卞氏随曹丕继位先受尊王太后，再尊皇太后"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "role",
+          "text": "卞氏随曹丕继位先受尊王太后，再尊皇太后",
+          "quote": "尊后曰王太后，及踐阼，尊后曰皇太后",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_cao_rui_honors_bian_person_卞氏（曹操妻）",
+        "person_key": "person_卞氏（曹操妻）",
+        "event_key": "event_sgz_v005_cao_rui_honors_bian",
+        "role": "卞氏获尊为太皇太后"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+          "field": "role",
+          "text": "卞氏获尊为太皇太后",
+          "quote": "尊太后曰太皇太后",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v003_bian_taihuang_death_person_卞氏（曹操妻）",
+        "person_key": "person_卞氏（曹操妻）",
+        "event_key": "event_sgz_v003_bian_taihuang_death",
+        "role": "卞氏去世后与曹操合葬高陵"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000413",
+          "field": "role",
+          "text": "卞氏去世后与曹操合葬高陵",
+          "quote": "其年五月，后崩。七月，合葬高陵。",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_bian_bing_kaiyang_person_卞秉",
+        "person_key": "person_卞秉",
+        "event_key": "event_sgz_v005_bian_bing_kaiyang",
+        "role": "卞秉由都乡侯进封开阳侯"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+          "field": "role",
+          "text": "卞秉由都乡侯进封开阳侯",
+          "quote": "黃初七年進封開陽侯",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_zhen_proposes_grain_relief_person_甄夫人（曹丕妻）",
+        "person_key": "person_甄夫人（曹丕妻）",
+        "event_key": "event_sgz_v005_zhen_proposes_grain_relief",
+        "role": "甄氏建议将粮食分给亲邻"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000416",
+          "field": "role",
+          "text": "甄氏建议将粮食分给亲邻",
+          "quote": "不如以穀振給親族鄰里",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_caopi_marries_zhen_after_ye_person_曹丕",
+        "person_key": "person_曹丕",
+        "event_key": "event_sgz_v005_caopi_marries_zhen_after_ye",
+        "role": "曹丕于邺纳甄氏"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000417",
+          "field": "role",
+          "text": "曹丕于邺纳甄氏",
+          "quote": "文帝納后於鄴",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_caopi_marries_zhen_after_ye_person_甄夫人（曹丕妻）",
+        "person_key": "person_甄夫人（曹丕妻）",
+        "event_key": "event_sgz_v005_caopi_marries_zhen_after_ye",
+        "role": "甄氏在邺入曹丕家"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000417",
+          "field": "role",
+          "text": "甄氏在邺入曹丕家",
+          "quote": "文帝納后於鄴",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v069_zhen_furen_death_person_甄夫人（曹丕妻）",
+        "person_key": "person_甄夫人（曹丕妻）",
+        "event_key": "event_zztj_v069_zhen_furen_death",
+        "role": "失宠被杀",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000418",
+          "field": "role",
+          "text": "传文记甄氏被赐死并葬邺",
+          "quote": "二年六月，遣使賜死，葬於鄴",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v003_caorui_honors_zhen_and_rui_person_曹叡",
+        "person_key": "person_曹叡",
+        "event_key": "event_sgz_v003_caorui_honors_zhen_and_rui",
+        "role": "曹叡即位后为生母追谥并别立寝庙"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000419",
+          "field": "role",
+          "text": "曹叡即位后为生母追谥并别立寝庙",
+          "quote": "明帝即位，有司奏請追諡",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_zhen_temple_perpetuity_person_甄夫人（曹丕妻）",
+        "person_key": "person_甄夫人（曹丕妻）",
+        "event_key": "event_sgz_v005_zhen_temple_perpetuity",
+        "role": "甄氏寝庙获定按世祭祀并奏乐"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000421",
+          "field": "role",
+          "text": "甄氏寝庙获定按世祭祀并奏乐",
+          "quote": "文昭廟宜世世享祀奏樂",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_曹淑（平原懿公主）",
+        "name": "曹淑（平原懿公主）",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "曹叡幼女，232年未满月去世，受追谥并庙祀。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "description",
+          "text": "幼年去世的曹淑获追封平原懿公主",
+          "quote": "追封諡淑為平原懿公主",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v072_caoshu_funeral_person_曹淑（平原懿公主）",
+        "person_key": "person_曹淑（平原懿公主）",
+        "event_key": "event_zztj_v072_caoshu_funeral",
+        "role": "夭折",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "role",
+          "text": "幼年去世的曹淑获追封平原懿公主",
+          "quote": "追封諡淑為平原懿公主",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v074_zhen_empress_caofang_person_甄后（曹芳妻）",
+        "person_key": "person_甄后（曹芳妻）",
+        "event_key": "event_zztj_v074_zhen_empress_caofang",
+        "role": "被立",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+          "field": "role",
+          "text": "甄俨孙女获立为曹芳皇后",
+          "quote": "后兄儼孫女為齊王皇后",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v069_guo_empress_person_郭贵嫔（曹丕妻）",
+        "person_key": "person_郭贵嫔（曹丕妻）",
+        "event_key": "event_zztj_v069_guo_empress",
+        "role": "立后",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000424",
+          "field": "role",
+          "text": "郭贵嫔被立为皇后",
+          "quote": "文帝不從，遂立為皇后",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "people",
+      "row": {
+        "key": "person_栈潜",
+        "name": "栈潜",
+        "aliases": [],
+        "era": "三国",
+        "birth_year": null,
+        "death_year": null,
+        "description": "魏中郎，222年上疏反对立郭贵嫔，曹丕未纳。",
+        "biography": null,
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000424",
+          "field": "description",
+          "text": "栈潜以上疏反对因宠立郭氏",
+          "quote": "中郎棧潛上疏曰",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "据本卷正文和本段所述时间",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ],
+      "identity_note": "核对原文称谓、所处时代、任职与相关人物，沿用已经校核的同一记录。"
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v069_guo_empress_person_栈潜",
+        "person_key": "person_栈潜",
+        "event_key": "event_zztj_v069_guo_empress",
+        "role": "上疏反对",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000424",
+          "field": "role",
+          "text": "栈潜以上疏反对因宠立郭氏",
+          "quote": "中郎棧潛上疏曰",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_guo_stays_xuchang_person_郭贵嫔（曹丕妻）",
+        "person_key": "person_郭贵嫔（曹丕妻）",
+        "event_key": "event_sgz_v005_guo_stays_xuchang",
+        "role": "郭后在许昌未接受迁居建议"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000426",
+          "field": "role",
+          "text": "郭后在许昌未接受迁居建议",
+          "quote": "今帝在遠，吾幸未有是患，而便移止，奈何",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_sgz_v005_guo_protects_transport_channel_person_郭贵嫔（曹丕妻）",
+        "person_key": "person_郭贵嫔（曹丕妻）",
+        "event_key": "event_sgz_v005_guo_protects_transport_channel",
+        "role": "郭后拒绝为捕鱼拦截漕运水道"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000426",
+          "field": "role",
+          "text": "郭后拒绝为捕鱼拦截漕运水道",
+          "quote": "水噹通運漕",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v073_guo_empress_dies_person_郭贵嫔（曹丕妻）",
+        "person_key": "person_郭贵嫔（曹丕妻）",
+        "event_key": "event_zztj_v073_guo_empress_dies",
+        "role": "去世",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+          "field": "role",
+          "text": "文德郭太后卒于许昌",
+          "quote": "后崩於許昌，以終制營陵",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v070_mao_empress_yu_dismissed_person_毛皇后（曹叡妻）",
+        "person_key": "person_毛皇后（曹叡妻）",
+        "event_key": "event_zztj_v070_mao_empress_yu_dismissed",
+        "role": "立后",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000429",
+          "field": "role",
+          "text": "曹叡立毛氏为皇后",
+          "quote": "太和元年，立為皇后",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v073_mao_empress_put_to_death_person_毛皇后（曹叡妻）",
+        "person_key": "person_毛皇后（曹叡妻）",
+        "event_key": "event_zztj_v073_mao_empress_put_to_death",
+        "role": "被赐死",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000431",
+          "field": "role",
+          "text": "毛皇后被赐死，后赐谥葬于愍陵",
+          "quote": "賜后死，然猶加諡，葬愍陵",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_events",
+      "row": {
+        "key": "participation_event_zztj_v078_guo_dowager_death_person_郭夫人（曹叡妻）",
+        "person_key": "person_郭夫人（曹叡妻）",
+        "event_key": "event_zztj_v078_guo_dowager_death",
+        "role": "去世",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000433",
+          "field": "role",
+          "text": "曹叡之妻明元郭太后于景元四年末去世",
+          "quote": "景元四年十二日崩",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "本卷所记具名参与行动",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_relationships",
+      "row": {
+        "key": "relationship_person_卞氏（曹操妻）_person_曹丕_母亲",
+        "person_a_key": "person_卞氏（曹操妻）",
+        "person_b_key": "person_曹丕",
+        "relation_type": "母亲",
+        "description": "卞氏生曹丕。",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+          "field": "description",
+          "text": "武宣卞皇后是魏文帝曹丕的生母。",
+          "quote": "武宣卞皇后，琅邪開陽人，文帝母也",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "明确的关系方向，依本段正文",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_relationships",
+      "row": {
+        "key": "relationship_person_卞氏（曹操妻）_person_卞秉_姐姐",
+        "person_a_key": "person_卞氏（曹操妻）",
+        "person_b_key": "person_卞秉",
+        "relation_type": "姐姐",
+        "description": "武宣皇后弟秉。",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+          "field": "description",
+          "text": "武宣卞皇后是卞秉的姐姐。",
+          "quote": "太后弟秉",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "明确的关系方向，依本段正文",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    },
+    {
+      "group": "person_relationships",
+      "row": {
+        "key": "relationship_person_甄夫人（曹丕妻）_person_曹叡_母亲",
+        "person_a_key": "person_甄夫人（曹丕妻）",
+        "person_b_key": "person_曹叡",
+        "relation_type": "母亲",
+        "description": "甄氏生曹叡，底本作叡。",
+        "status": "draft"
+      },
+      "evidence": [
+        {
+          "paragraph_id": "sanguozhi-631314e0fecb-p000417",
+          "field": "description",
+          "text": "文昭甄皇后是魏明帝曹叡的生母。",
+          "quote": "生明帝及東鄉公主",
+          "note": "陈寿正文。核对本卷逐字快照和上下文，保留其叙述口径。",
+          "time_context": "明确的关系方向，依本段正文",
+          "source_layer": "body",
+          "source_attribution": "陈寿正文"
+        }
+      ]
+    }
+  ],
+  "paragraph_reviews": [
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000404",
+      "status": "reviewed",
+      "note": "保留 EPUB 原题《卷五》。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000405",
+      "status": "reviewed",
+      "note": "魏书卷五《后妃传》卷题。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000406",
+      "status": "reviewed",
+      "note": "卷首序，接下文的后妃制度说明。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000407",
+      "status": "pending_textual_review",
+      "note": "陈寿引用《易》和前代典故，申论后妃制度对家国的影响，体现其礼制观。",
+      "observations": [
+        "序的性别与礼制主张保留在陈寿叙述层。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000408",
+      "status": "reviewed",
+      "note": "魏沿用汉朝的太皇太后、皇太后、皇后名号；曹操开国后定王后以下五等，曹丕、曹叡先后增减夫人以下官号，太和年间恢复夫人并列于淑妃之上。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000409",
+      "status": "reviewed",
+      "note": "本传列魏制皇后以下十二等，贵嫔和夫人仅次于皇后；淑妃至良人各有对应的朝官地位、爵级或俸秩。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000410",
+      "status": "reviewed",
+      "note": "武宣卞皇后一节起首。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+      "status": "pending_textual_review",
+      "note": "董卓掌权后曹操离洛避难，袁术传来曹操出事的消息。卞氏劝身在洛阳的曹操亲随留下，等候确讯。\n曹丕被立为太子，长御贺卞氏并建议重赏左右。卞氏回答曹丕因年长而被立，只愿自己免于失教之过；曹操闻言称许。",
+      "observations": [
+        "《魏书》说卞后生时黄气满室，属祥瑞叙事；《魏略》补叙丁夫人与曹昂经过，各保留原文。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [
+        {
+          "quote": "武宣卞皇后，琅邪開陽人，文帝母也",
+          "subject_keys": [
+            "person_卞氏（曹操妻）",
+            "person_曹丕"
+          ],
+          "relationship_key": "relationship_person_卞氏（曹操妻）_person_曹丕_母亲",
+          "decision": "reuse_existing",
+          "reason": "武宣卞皇后是魏文帝曹丕的生母。"
+        }
+      ],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000412",
+      "status": "reviewed",
+      "note": "建安二十四年，曹操策立卞氏为魏王后。策文称其抚养诸子，有母仪之德。\n曹丕继位魏王时尊卞氏为王太后；称帝后再尊她为皇太后，所居称永寿宫。\n曹叡即位，尊祖母卞氏为太皇太后。",
+      "observations": [
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000413",
+      "status": "reviewed",
+      "note": "黄初中曹丕考虑追封卞太后父母。陈群上奏反对按汉制给后族妇女分土封爵，曹丕采纳，命将奏议存入台阁。\n太和四年，曹叡给卞氏祖父卞广及父卞远追谥，给其祖母周氏并给父亲的夫人追授封号、赠印绶。\n卞太后于太和四年五月去世，七月与曹操合葬高陵。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000414",
+      "status": "reviewed",
+      "note": "卞太后之弟卞秉于黄初七年由都乡侯进封开阳侯，食邑一千二百户，任昭烈将军；其子卞兰继爵。\n曹髦皇后是卞兰之子卞隆的女儿。魏在立后后封赏卞隆及其妻，并追封皇后的生母刘氏。\n曹奂皇后是卞兰弟卞琳的女儿，属于卞氏另一房；立后时其父已去世，魏封其母刘氏为广阳乡君。",
+      "observations": [
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [
+        {
+          "quote": "太后弟秉",
+          "subject_keys": [
+            "person_卞氏（曹操妻）",
+            "person_卞秉"
+          ],
+          "relationship_key": "relationship_person_卞氏（曹操妻）_person_卞秉_姐姐",
+          "decision": "reuse_existing",
+          "reason": "武宣卞皇后是卞秉的姐姐。"
+        }
+      ],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000415",
+      "status": "reviewed",
+      "note": "文昭甄皇后一节起首，指曹丕之妻、曹叡生母。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000416",
+      "status": "pending_textual_review",
+      "note": "战乱又遇饥荒，甄氏家中有余粮。少年甄氏劝母亲用粮接济亲族与邻里，全家听从。",
+      "observations": [
+        "正文只记甄氏幼年，裴注所引《魏书》另记诞年及祥异；裴松之在后文对《魏书》褒述后妃的叙事有所保留。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000417",
+      "status": "reviewed",
+      "note": "甄氏先嫁袁熙。袁熙出镇幽州时她留在邺奉养婆母。曹操平定冀州后，曹丕在邺纳甄氏，后来两人育有曹叡和东乡公主。",
+      "observations": [
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [
+        {
+          "quote": "生明帝及東鄉公主",
+          "subject_keys": [
+            "person_甄夫人（曹丕妻）",
+            "person_曹叡"
+          ],
+          "relationship_key": "relationship_person_甄夫人（曹丕妻）_person_曹叡_母亲",
+          "decision": "reuse_existing",
+          "reason": "文昭甄皇后是魏明帝曹叡的生母。"
+        }
+      ],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000418",
+      "status": "pending_textual_review",
+      "note": "本传说曹丕称帝后，甄氏留在邺，失宠后出怨言，曹丕遣使赐死，葬于邺。裴注所引朝廷著述另有叙述。",
+      "observations": [
+        "陈寿正文载曹丕赐甄氏死，《魏书》载其病崩。裴松之直接质疑后者，三种归属分别保留。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000419",
+      "status": "reviewed",
+      "note": "曹叡即位后追谥母亲为文昭皇后，派司空王朗持节在陵前以太牢奉告，为她另外设立寝庙。",
+      "observations": [
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+      "status": "pending_textual_review",
+      "note": "太和元年三月，魏追封曹叡外祖父甄逸为侯，谥敬，由嫡孙甄像承袭。\n甄后原陵地势低下，曹叡命甄像兼太尉持节至邺告祭，十二月改葬朝阳陵。\n青龙二年夏，吴兵进犯扬州，魏令甄像任伏波将军，持节监督诸军东征，回来后复任射声校尉。\n甄像于青龙三年去世，追赠卫将军、改封魏昌县，谥贞，由子甄畅袭爵。",
+      "observations": [
+        "魏廷称掘得有纪念母亲文字的玉玺，另载曹叡梦见甄后；均按史书叙述保留。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000421",
+      "status": "reviewed",
+      "note": "魏廷议定七庙后，又奏请将文昭甄后的寝庙定为世祭不毁，祭乐与祖庙相同。相关议案与七庙议一同刻在金策上、藏于金匮。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+      "status": "pending_textual_review",
+      "note": "甄畅去世，魏追赠车骑将军，谥恭，其子甄绍承袭。\n曹叡幼女曹淑去世，追封平原懿公主，为之立庙，将甄黄与其合葬。魏又令郭氏从弟郭德继甄黄之后并改姓甄，封平原侯。\n曹芳的怀甄皇后是文昭甄皇后之兄甄俨的孙女。因曹芳皇后之父已故，立后时魏给其母封号广乐乡君。",
+      "observations": [
+        "孙盛反对封幼年皇女大邑并以异姓承袭，作为史家评议另存。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000423",
+      "status": "reviewed",
+      "note": "文德郭皇后一节起首，指曹丕之妻郭氏，与明元郭后是两个人。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000424",
+      "status": "reviewed",
+      "note": "黄初三年，栈潜反对因宠爱册立郭贵嫔，曹丕没有采纳。郭氏立为皇后。本传还记她字女王，曾参与曹丕的立嗣筹划。",
+      "observations": [
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000425",
+      "status": "reviewed",
+      "note": "郭后敕告族亲不可倚势跨地强求通婚，阻止外甥孟武纳妾，理由是应让婚龄妇女有机会匹配将士。",
+      "observations": [
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000426",
+      "status": "reviewed",
+      "note": "曹丕东征时，郭后住在许昌永始台，久雨使城楼多处损坏。有司请移，郭后以当时居所尚无危险为由，没有迁居。\n曹丕到广陵时，郭后留在谯宫，制止留守的郭表截水捕鱼，以免阻塞漕运和私动官材。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+      "status": "pending_textual_review",
+      "note": "曹叡即位，尊曹丕的郭皇后为皇太后，所居称永安宫。\n青龙三年，文德郭太后在许昌去世，依其终制营陵，三月庚寅葬于首阳陵西。",
+      "observations": [
+        "《魏略》和《汉晋春秋》对郭太后死亡经过有异说；陈寿正文载其在许昌崩，不据注文单独确定被杀。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000428",
+      "status": "reviewed",
+      "note": "明悼毛皇后一节起首。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000429",
+      "status": "reviewed",
+      "note": "毛氏在曹叡为平原王时入侍。曹叡即位后先立她为贵嫔，太和元年立为皇后。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000430",
+      "status": "pending_textual_review",
+      "note": "曹叡王妃虞氏未能在曹叡登基后获立为皇后，对曹氏择后方式有所批评，被黜回邺宫。毛后父弟同段另有加官进封。",
+      "observations": [
+        "虞氏说择后不当将亡国，孙盛又以后妃出身评魏亡。分别保留叙述身份和材料层。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000431",
+      "status": "reviewed",
+      "note": "曹叡在后园秘密设宴，毛后次日提起。曹叡以消息外泄为由杀了多名宫人，又赐毛后死；死后仍赐谥并葬愍陵。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000432",
+      "status": "reviewed",
+      "note": "明元郭皇后一节起首，指曹叡之妻，齐王曹芳称皇太后永宁宫。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000433",
+      "status": "pending_textual_review",
+      "note": "郭氏原为曹叡的夫人，在曹叡病重时被立为皇后。曹芳登基后尊为皇太后，所居称永宁宫。\n明元郭太后在曹奂景元四年末去世。本传接记葬在高平陵以西，具体纪年与底本字样另列待考。",
+      "observations": [
+        "后妃传底本文字为“景元四年十二日崩，五年二月”，卷四写景元四年十二月崩、咸熙元年二月葬。照录异文，具体日期以下次比勘版本为准。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000434",
+      "status": "reviewed",
+      "note": "史评标目。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000435",
+      "status": "reviewed",
+      "note": "陈寿认为曹魏后族虽富贵，却没有出现东汉末年外戚那样掌控朝政，并赞许陈群和栈潜关于礼制的议论。",
+      "observations": [
+        "读过本段，明确记载按本术语和叙事顺序校核。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ]
+    }
+  ],
+  "editorial_checklist": {
+    "events": {
+      "event_sgz_v005_wei_palace_ranks": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_sgz_v005_bian_keeps_staff_together": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_卞氏（曹操妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_zztj_v068_bian_xinxianying_heir": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v068_bian_queen": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_卞氏（曹操妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_sgz_v005_cao_pi_honors_bian": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_卞氏（曹操妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_sgz_v005_cao_rui_honors_bian": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_卞氏（曹操妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_zztj_v069_caopi_ritual_advice": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_sgz_v005_caorui_honors_bian_ancestry": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_sgz_v003_bian_taihuang_death": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_卞氏（曹操妻）"
+          ],
+          "reason": "沿用本书先前卷的同一事件与已校核参与边，并保留本卷独立出处。"
+        }
+      },
+      "event_sgz_v005_bian_bing_kaiyang": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_卞秉"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_zztj_v076_bian_empress_caomao": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v078_caohuan_bian_empress": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_sgz_v005_zhen_proposes_grain_relief": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_甄夫人（曹丕妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_sgz_v005_caopi_marries_zhen_after_ye": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_曹丕",
+            "person_甄夫人（曹丕妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_zztj_v069_zhen_furen_death": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_甄夫人（曹丕妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_sgz_v003_caorui_honors_zhen_and_rui": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_曹叡"
+          ],
+          "reason": "沿用本书先前卷的同一事件与已校核参与边，并保留本卷独立出处。"
+        }
+      },
+      "event_sgz_v005_zhen_yi_posthumous_marquis": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_sgz_v005_zhen_chaoyang_reburial": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_sgz_v005_zhen_xiang_campaign": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_sgz_v005_zhen_xiang_death": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_sgz_v005_zhen_temple_perpetuity": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_甄夫人（曹丕妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_sgz_v005_zhen_chang_death": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_zztj_v072_caoshu_funeral": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_曹淑（平原懿公主）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v074_zhen_empress_caofang": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_甄后（曹芳妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v069_guo_empress": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_栈潜",
+            "person_郭贵嫔（曹丕妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_sgz_v005_guo_stays_xuchang": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_郭贵嫔（曹丕妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_sgz_v005_guo_protects_transport_channel": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_郭贵嫔（曹丕妻）"
+          ],
+          "reason": "按本卷叙述核对明确的主要行为人，证据保存在相应参与边。"
+        }
+      },
+      "event_sgz_v005_caorui_honors_wende_guo": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "本次只结构化这一段明确的制度、文书、地方变动或灾情；卷内具名者和原记载随段可查。"
+        }
+      },
+      "event_zztj_v073_guo_empress_dies": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_郭贵嫔（曹丕妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v070_mao_empress_yu_dismissed": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_毛皇后（曹叡妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v073_mao_empress_put_to_death": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_毛皇后（曹叡妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v074_caorui_dies_caofang_succeeds": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      },
+      "event_zztj_v078_guo_dowager_death": {
+        "participation": {
+          "status": "complete",
+          "required_person_keys": [
+            "person_郭夫人（曹叡妻）"
+          ],
+          "reason": "已核此事件的既有条目和参与人，本卷提供特定行动的独立证据，沿用原有事件关联。"
+        }
+      }
+    },
+    "exceptions": [
+      {
+        "issue_id": "person_period_mismatch:adabd553a090c7dd9b259f9a142569e5e844fe74d754b478c30eb8dd48da1c38",
+        "reason": "武宣卞后由曹操立为魏王后；曹丕继位尊母，曹叡继位尊其祖母，卷三与卷五记同一人去世和葬于高陵，跨入曹魏。这次证据系226年，sanguozhi-631314e0fecb-p000412。时代字段沿用已发布史料条目，独立保存曹魏时期的参与依据。"
+      },
+      {
+        "issue_id": "person_period_mismatch:9fabfc2ad3a29e5a5d57ffccadc95b1847cb3ab3b0f39d252fd495fa3bca2f73",
+        "reason": "武宣卞后由曹操立为魏王后；曹丕继位尊母，曹叡继位尊其祖母，卷三与卷五记同一人去世和葬于高陵，跨入曹魏。这次证据系230年，sanguozhi-631314e0fecb-p000413。时代字段沿用已发布史料条目，独立保存曹魏时期的参与依据。"
+      }
+    ]
+  }
+}

@@ -73,6 +73,21 @@ class FakeDatabase(S.Database):
         if self.after_insert:self.after_insert(self,table)
 
 
+class NamespaceTests(unittest.TestCase):
+    def test_distinct_namespace_must_generate_every_frozen_claim_key(self):
+        curation = dict(batch_key='volume-1', claim_namespace='volume_1', items=[
+            dict(row=dict(key='event_one'), evidence=[{}, {}]),
+        ])
+        batch = dict(batch_key='volume-1', claims=[
+            dict(key='claim_volume_1_event_one_01'),
+            dict(key='claim_volume_1_event_one_02'),
+        ])
+        S.verify_claim_namespace(batch, curation)
+        batch['claims'][1]['key'] = batch['claims'][0]['key']
+        with self.assertRaisesRegex(ValueError, 'claim namespace mismatch'):
+            S.verify_claim_namespace(batch, curation)
+
+
 class SourceTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)

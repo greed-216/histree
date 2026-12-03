@@ -1,0 +1,42 @@
+{
+  "book_key": "sanguozhi",
+  "book": "三国志",
+  "author": "陈寿",
+  "annotation_author": "裴松之",
+  "source_version": "631314e0fecb",
+  "active_ingestion_workflow": "from_start_workflow",
+  "scope_volumes": [
+    1,
+    65
+  ],
+  "divisions": [
+    {
+      "title": "魏书",
+      "first_volume": 1,
+      "last_volume": 30
+    },
+    {
+      "title": "蜀书",
+      "first_volume": 31,
+      "last_volume": 45
+    },
+    {
+      "title": "吴书",
+      "first_volume": 46,
+      "last_volume": 65
+    }
+  ],
+  "additional_sections": [
+    "吴志牒",
+    "上三国志注表"
+  ],
+  "from_start_workflow": {
+    "progress": "content/books/sanguozhi/progress.json",
+    "status": "volume_1_local_draft_with_pending_review",
+    "next_volume": 1,
+    "next_paragraph": "sanguozhi-631314e0fecb-p000075",
+    "next_local_volume": 2,
+    "next_local_paragraph": "sanguozhi-631314e0fecb-p000209"
+  },
+  "book_complete": false
+}

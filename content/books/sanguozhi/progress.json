@@ -6,14 +6,14 @@
     1,
     65
   ],
-  "status": "all_volumes_local_drafts_with_pending_review",
+  "status": "publication_in_progress_with_deferred_material",
   "active_cursor": {
-    "volume": 4,
-    "next_paragraph": "sanguozhi-631314e0fecb-p000311"
+    "volume": 6,
+    "next_paragraph": "sanguozhi-631314e0fecb-p000436"
   },
   "local_review_cursor": null,
-  "last_reviewed_paragraph": "sanguozhi-631314e0fecb-p000310",
-  "last_published_paragraph": "sanguozhi-631314e0fecb-p000308",
+  "last_reviewed_paragraph": "sanguozhi-631314e0fecb-p000435",
+  "last_published_paragraph": "sanguozhi-631314e0fecb-p000433",
   "source_reviewed_volumes": [
     1,
     2,
@@ -81,7 +81,143 @@
     64,
     65
   ],
-  "accepted_batches": [],
+  "accepted_batches": [
+    {
+      "batch": "content/books/sanguozhi/vol-001/from-start/part-01",
+      "batch_sha256": "f2be321ca61c640206e70461bf63afa49f7c1a75cef4071072037290528daf09",
+      "range": [
+        "sanguozhi-631314e0fecb-p000075",
+        "sanguozhi-631314e0fecb-p000208"
+      ],
+      "source_paragraphs": 134,
+      "status": "published_fact_subset_verified",
+      "new_counts": {
+        "source": 134,
+        "person": 2,
+        "event": 54,
+        "person_relationship": 0,
+        "person_event": 70,
+        "fact_claim": 457,
+        "source_text": 118
+      },
+      "deferred": 14,
+      "proofs": {
+        "publication-mysql.json": "81b5c6f6b9613648c067b3be1d9848d7464c79d7fd5a72f510a9216251cb0d13",
+        ".workflow/sidecars-receipt.json": "c658745f8e4246eb4a7497d56a0969a3d1ef2bdee31b5142cb195854686dc238",
+        ".workflow/public-acceptance.json": "d01f655709386a25fc071bdb61409b7a26ae126a048004d9a54dc1220f0021c6",
+        ".workflow/web-proof.json": "b5d4c40b80a1e731b66ebac1f893d593f3f1daf3014506c5ab17ab4e415de839",
+        ".workflow/coverage-receipt.json": "7acd66f259bb590b991f379fc04005354acf74eec994782653da15f3e5008f17"
+      }
+    },
+    {
+      "batch": "content/books/sanguozhi/vol-002/from-start/part-01",
+      "batch_sha256": "6419d9f512f8ac4561fa2a7a1460f7f6576436a02fd8327b373a1aefd45d1c4c",
+      "range": [
+        "sanguozhi-631314e0fecb-p000209",
+        "sanguozhi-631314e0fecb-p000261"
+      ],
+      "source_paragraphs": 53,
+      "status": "published_fact_subset_verified",
+      "new_counts": {
+        "source": 53,
+        "person": 1,
+        "event": 40,
+        "person_relationship": 0,
+        "person_event": 26,
+        "fact_claim": 186,
+        "source_text": 37
+      },
+      "deferred": 6,
+      "proofs": {
+        "publication-mysql.json": "853bf0cf372a2137cf2e68168808eae07a0aa4de4146d862062409488369484c",
+        ".workflow/sidecars-receipt.json": "d2436e1e4780765417c1ad604c6f56a41c61dd09c4be6aaee6b4bd8f2969acb9",
+        ".workflow/public-acceptance.json": "5664151048e81e4a9e4ee0d34003c9579362576a9b27ff6f8a17be95f3de3661",
+        ".workflow/web-proof.json": "b874105c82df3e3fcc188a15817ddba08d3798b44572de7befa3d414f1e599de",
+        ".workflow/coverage-receipt.json": "3dc91bc80f9cfd525a5504c21eb8d67991178bddba1d6f5f5def526407e907cd"
+      }
+    },
+    {
+      "batch": "content/books/sanguozhi/vol-003/from-start/part-01",
+      "batch_sha256": "d937a0e5d6f1a6866b5df1cce1b1f9fc6ab35d337349d917c1d38758e2fb55bf",
+      "range": [
+        "sanguozhi-631314e0fecb-p000262",
+        "sanguozhi-631314e0fecb-p000310"
+      ],
+      "source_paragraphs": 49,
+      "status": "published_fact_subset_verified",
+      "new_counts": {
+        "source": 49,
+        "person": 0,
+        "event": 44,
+        "person_relationship": 0,
+        "person_event": 23,
+        "fact_claim": 208,
+        "source_text": 43
+      },
+      "deferred": 9,
+      "proofs": {
+        "publication-mysql.json": "2ac870faa838116596c04bcdd022d212f65628cd366916c74dd709f9366f4fa2",
+        ".workflow/sidecars-receipt.json": "6ac7915b2084f7d8122894b45d3d4d71ecf02a2bd505067bcfee4ec19e03b521",
+        ".workflow/public-acceptance.json": "04a5548cc9e1ccf0064e98d37dae08097813afc096e85d526296c210b382f112",
+        ".workflow/web-proof.json": "bb9058a6924ece54fb5c36fcc7772e47fa6c76b6006fa14d89627177299e9a21",
+        ".workflow/coverage-receipt.json": "496fea44f44d25566c495525bbb156aef2779ce9f895eab2be197ae22233ecad"
+      }
+    },
+    {
+      "batch": "content/books/sanguozhi/vol-004/from-start/part-01",
+      "batch_sha256": "ddd4ae763173ffb31c3efeb1e3adf221c796f2ad1255d6880b14f71f91b4084a",
+      "range": [
+        "sanguozhi-631314e0fecb-p000311",
+        "sanguozhi-631314e0fecb-p000403"
+      ],
+      "source_paragraphs": 93,
+      "status": "published_fact_subset_verified",
+      "new_counts": {
+        "source": 93,
+        "person": 0,
+        "event": 67,
+        "person_relationship": 0,
+        "person_event": 19,
+        "fact_claim": 336,
+        "source_text": 82
+      },
+      "deferred": 17,
+      "proofs": {
+        "publication-mysql.json": "ed5ba5a732a6ff239a9c9270da1d875b29107b3a5097e9b1f206bdc343afeadd",
+        ".workflow/sidecars-receipt.json": "b2643a96e93e27df3183fe06cb4ea26a7cdda015cebedf8c99922e5d59bf407b",
+        ".workflow/public-acceptance.json": "95751481fd709575c4fc626c5c7806cd29420a866dc2848cdfefa2fb47101a78",
+        ".workflow/web-proof.json": "f279e3853ccf7c35e9dad0194c2e5ecd029ed8fb07f21aaac168bf896ebd7173",
+        ".workflow/coverage-receipt.json": "15906473aa94a54e645359425e471dfc00e1a401b3ee056b92820bd6f9e06160"
+      }
+    },
+    {
+      "batch": "content/books/sanguozhi/vol-005/from-start/part-01",
+      "batch_sha256": "61d70b38870c16afbd414aa07e77b3d7341441924783db2b19a303da15a7c1df",
+      "range": [
+        "sanguozhi-631314e0fecb-p000404",
+        "sanguozhi-631314e0fecb-p000435"
+      ],
+      "source_paragraphs": 32,
+      "status": "published_fact_subset_verified",
+      "new_counts": {
+        "source": 32,
+        "person": 0,
+        "event": 17,
+        "person_relationship": 0,
+        "person_event": 12,
+        "fact_claim": 92,
+        "source_text": 20
+      },
+      "deferred": 9,
+      "proofs": {
+        "publication-mysql.json": "31babf246ba1366cbcf8816d1cc479aea0a73c3ab0a925cb68f8d8fa6789df1c",
+        ".workflow/sidecars-receipt.json": "4fac0a267de8ad2dfa9d28fcc7df718651d43d2287ffc3bf9f4c775cd31d9092",
+        ".workflow/public-acceptance.json": "94985fa1fe69b7ccea812ed2ba4dd7b5b6dfb2909c36374c7ed1a406a028da6f",
+        ".workflow/web-proof.json": "4333eaf6e29b2dc59d5fe94e40c0a1e1813d6d1790cc98462a9a32b494bf3866",
+        ".workflow/coverage-receipt.json": "ff1c8b9669f37574e04e9e67002f6dd56ce992ea09b61148b7565748d011a508"
+      }
+    }
+  ],
   "local_batches": [
     {
       "volume": 1,
@@ -1469,10 +1605,12 @@
   "completed_volumes": [
     1,
     2,
-    3
+    3,
+    4,
+    5
   ],
-  "last_reviewed_volume": 3,
-  "last_published_volume": 3,
+  "last_reviewed_volume": 5,
+  "last_published_volume": 5,
   "pending_items": [
     {
       "volume": 1,
@@ -1700,6 +1838,209 @@
       "paragraph_id": "sanguozhi-631314e0fecb-p000306",
       "items": [
         "裴注所引材料对曹宇、曹爽改命过程另有细节，保留来源差异。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000314",
+      "items": [
+        "曹芳的本生来历正文未能确定，《魏氏春秋》提出或为任城王曹楷之子，保留异说，不确立生父关系。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000320",
+      "items": [
+        "干宝《晋纪》补叙吴军多路进兵及魏军经过；具体援军到达次序分别核各方出处，正文独立保留。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000323",
+      "items": [
+        "裴松之议配享次序和荀彧、郭嘉、许褚未列的原因。个人臆测与诏定名单分开。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000325",
+      "items": [
+        "裴松之指出即位诏已免六十岁以上官奴婢，与数年后官府仍出售七十岁者的记载有张力，实际执行范围待考。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000333",
+      "items": [
+        "“新城太守州一作‘陳’泰”保留底本现有异文，不凭此段单独判定陈泰任该职。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000336",
+      "items": [
+        "裴松之质疑魏廷宣称的郭脩行刺动机；本纪仅凭诏书述其为魏尽节，保留两层说法。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000339",
+      "items": [
+        "郭太后废黜曹芳的文字、裴注所述曹芳谋诛司马昭的细节，分别注明来源。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000340",
+      "items": [
+        "《魏书》所载奏表和太后令可能代表罢废流程中不同立场，不据此单独裁定曹芳行为。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000346",
+      "items": [
+        "《世语》称司马师奉曹髦亲征；裴松之查其所见书无其事，并称直到诸葛诞反始有帝与太后随军。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000354",
+      "items": [
+        "曹髦自述诞生时祥象作为注文记载保留，不结构化为异象事实。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000356",
+      "items": [
+        "魏本纪称击于上邽，通鉴及相关传文以段谷为交战处，存两种地点表达。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000374",
+      "items": [
+        "曹髦被杀经过现存多种说法，涉及贾充下令、行动地点及各方动机。保留引文与归属，避免将各版本合为一份证词。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000375",
+      "items": [
+        "郭太后关于曹髦谋害自己的指控留在其令书语境。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000376",
+      "items": [
+        "《汉晋春秋》写葬仪简薄，裴松之以正文“王礼”纠疑，实际仪节待考。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000379",
+      "items": [
+        "司马昭奏章称禁止伤害曹髦，裴注所引史书则给出贾充和成济互动的不同叙述。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000396",
+      "items": [
+        "魏诏写孙休使者“鄧句”，通鉴作“邓荀”，保留出处差异。"
+      ]
+    },
+    {
+      "volume": 4,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000401",
+      "items": [
+        "《魏世谱》另载曹奂死年、年龄和谥号，晋代纪年待据其他来源校核。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000407",
+      "items": [
+        "序的性别与礼制主张保留在陈寿叙述层。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000411",
+      "items": [
+        "《魏书》说卞后生时黄气满室，属祥瑞叙事；《魏略》补叙丁夫人与曹昂经过，各保留原文。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000416",
+      "items": [
+        "正文只记甄氏幼年，裴注所引《魏书》另记诞年及祥异；裴松之在后文对《魏书》褒述后妃的叙事有所保留。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000418",
+      "items": [
+        "陈寿正文载曹丕赐甄氏死，《魏书》载其病崩。裴松之直接质疑后者，三种归属分别保留。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000420",
+      "items": [
+        "魏廷称掘得有纪念母亲文字的玉玺，另载曹叡梦见甄后；均按史书叙述保留。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000422",
+      "items": [
+        "孙盛反对封幼年皇女大邑并以异姓承袭，作为史家评议另存。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000427",
+      "items": [
+        "《魏略》和《汉晋春秋》对郭太后死亡经过有异说；陈寿正文载其在许昌崩，不据注文单独确定被杀。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000430",
+      "items": [
+        "虞氏说择后不当将亡国，孙盛又以后妃出身评魏亡。分别保留叙述身份和材料层。",
+        "注文在原处按引用或评语的性质保留，可查看逐字底本。"
+      ]
+    },
+    {
+      "volume": 5,
+      "paragraph_id": "sanguozhi-631314e0fecb-p000433",
+      "items": [
+        "后妃传底本文字为“景元四年十二日崩，五年二月”，卷四写景元四年十二月崩、咸熙元年二月葬。照录异文，具体日期以下次比勘版本为准。",
         "注文在原处按引用或评语的性质保留，可查看逐字底本。"
       ]
     }

@@ -1,0 +1,142 @@
+{
+  "batch_sha256": "371822a43c18f89c87d1ae643cb681e17e9ddf5539895cdc9415dd3e40d10017",
+  "stages": [
+    {
+      "stage": "preflight_checked",
+      "at": "2026-12-03T11:57:27.547299+00:00"
+    },
+    {
+      "stage": "drafts_verified_source",
+      "at": "2026-12-03T11:57:27.974141+00:00"
+    },
+    {
+      "stage": "drafts_verified_person",
+      "at": "2026-12-03T11:57:28.034388+00:00"
+    },
+    {
+      "stage": "drafts_verified_event",
+      "at": "2026-12-03T11:57:28.303914+00:00"
+    },
+    {
+      "stage": "drafts_verified_person_relationship",
+      "at": "2026-12-03T11:57:28.304297+00:00"
+    },
+    {
+      "stage": "drafts_verified_person_event",
+      "at": "2026-12-03T11:57:28.484865+00:00"
+    },
+    {
+      "stage": "drafts_verified_fact_claim",
+      "at": "2026-12-03T11:57:29.137605+00:00"
+    },
+    {
+      "stage": "source_texts_verified",
+      "at": "2026-12-03T11:57:29.414868+00:00"
+    },
+    {
+      "stage": "published_source",
+      "at": "2026-12-03T11:57:29.415205+00:00"
+    },
+    {
+      "stage": "published_person",
+      "at": "2026-12-03T11:57:29.415385+00:00"
+    },
+    {
+      "stage": "published_event",
+      "at": "2026-12-03T11:57:29.610320+00:00"
+    },
+    {
+      "stage": "published_person_relationship",
+      "at": "2026-12-03T11:57:29.610658+00:00"
+    },
+    {
+      "stage": "published_person_event",
+      "at": "2026-12-03T11:57:29.860785+00:00"
+    },
+    {
+      "stage": "published_fact_claim",
+      "at": "2026-12-03T11:57:31.833523+00:00"
+    },
+    {
+      "stage": "anonymous_readback_verified",
+      "at": "2026-12-03T11:57:41.834312+00:00"
+    }
+  ],
+  "source_only_evidence": false,
+  "target_fingerprint": "b37538fa559e3a6000b04cf1ad42076202358b5075648a34eb74dd9aa4a4d6dd",
+  "backend": "mysql",
+  "initial_counts": {
+    "source": {
+      "new": 65,
+      "reused": 0
+    },
+    "person": {
+      "new": 0,
+      "reused": 21
+    },
+    "event": {
+      "new": 15,
+      "reused": 33
+    },
+    "person_relationship": {
+      "new": 0,
+      "reused": 0
+    },
+    "person_event": {
+      "new": 12,
+      "reused": 19
+    },
+    "fact_claim": {
+      "new": 110,
+      "reused": 0
+    },
+    "source_text": {
+      "table_exists": true,
+      "new": 32,
+      "reused": 0
+    }
+  },
+  "source_text_visibility": {
+    "057b4ef2-c2ae-5a6e-b6c9-89b9b949a632": "visible_verified",
+    "057bc728-0a7c-5256-a6cb-cd84143af6dc": "visible_verified",
+    "158948ce-21f2-5cab-a89b-5b289ff05468": "visible_verified",
+    "19be9342-9090-597c-9456-896b08bcbb4f": "visible_verified",
+    "2eb0ad46-94e9-5e59-9497-c03b714c18f8": "visible_verified",
+    "3849f96e-3590-553a-ba02-20a8d191e60b": "visible_verified",
+    "3ae18371-b4de-5561-bfec-3ecaff4c46fc": "visible_verified",
+    "3be8aa20-9f52-5d8a-8aff-fa5604784d60": "visible_verified",
+    "3cf4c935-1f3d-5910-80f1-a6ce734ccdb3": "visible_verified",
+    "3e7f83c0-4610-5ca6-85d7-bc0425aa5a5a": "visible_verified",
+    "43c3c70d-7e7e-5cf2-b281-3ece476e6649": "visible_verified",
+    "4f950aa3-8864-555a-b81d-f3a49cf74275": "visible_verified",
+    "52ece019-b645-5520-9fe6-5ebaaf4e8f67": "visible_verified",
+    "5fdd2890-25ae-5600-8adb-49606795adc3": "visible_verified",
+    "68fb50b6-7f5c-5e59-b23c-48aab8d3f48e": "visible_verified",
+    "6b55b843-91f4-5437-b26e-5a2252baeb1f": "visible_verified",
+    "6ddf601f-75b3-5b24-a2cd-c32ab20f9543": "visible_verified",
+    "7714ea0f-df1a-5fe1-a4a6-0f25a9cad5b0": "visible_verified",
+    "7a34fa3e-b81c-5c81-9e5c-88a773348039": "visible_verified",
+    "86f1d89b-c944-5f72-a879-ed162fe0ba0f": "visible_verified",
+    "92d54d58-f3e0-52ff-8e82-76d5ce85182e": "visible_verified",
+    "a5cf9e10-5239-5042-894b-37272d2f5a49": "visible_verified",
+    "ab82b2df-77ed-5d6d-a1b1-2339881bde47": "visible_verified",
+    "b3151099-9c12-5fa5-aa04-7d07bb13a7fa": "visible_verified",
+    "bc797e03-826b-5912-9668-08c0d2858492": "visible_verified",
+    "d1153ed6-0532-57aa-aa9d-b19e741ae382": "visible_verified",
+    "d5ac8d0a-4547-5943-98a9-917fdb044e1e": "visible_verified",
+    "e33efda3-83a5-524f-8f5e-cc4ce2d614ff": "visible_verified",
+    "e4fa04da-85b0-5e5f-8bce-dc06c95aee04": "visible_verified",
+    "ec1262d0-2ffb-5954-b34f-71943bfc1f89": "visible_verified",
+    "f4beaad2-62fa-5250-9b8b-6682d24bf037": "visible_verified",
+    "fda39bb7-56b8-5ab9-848b-d35f10a0c9e7": "visible_verified"
+  },
+  "public_counts": {
+    "source": 65,
+    "person": 21,
+    "event": 48,
+    "person_relationship": 0,
+    "person_event": 31,
+    "fact_claim": 110
+  },
+  "verified": true
+}

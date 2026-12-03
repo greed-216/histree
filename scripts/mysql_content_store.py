@@ -3,6 +3,7 @@ Read-only unless the caller received --apply. No arbitrary SQL or unbounded upda
 """
 import json,decimal,re,hashlib,urllib.parse,urllib.request
 from datetime import datetime
+from itertools import groupby
 from pathlib import Path
 import mysql_connection as _preflight
 TABLES=('person','event','topic','source','fact_claim','person_relationship','person_event','event_causality')
@@ -50,6 +51,12 @@ class MysqlContentStore:
    for row in rows:
     sources=self.read('source','r.id=%s',[row['source_id']],'*','r.id',1,0);row['source']=sources[0] if sources else None
   return rows
+ def read_written_rows(self,table,ids):
+  if not ids:return []
+  placeholders=','.join(['%s']*len(ids))
+  rows=self.read(table,f'r.id IN ({placeholders})',ids,'*','r.id',len(ids),0)
+  by_id={row['id']:row for row in rows}
+  return [by_id[key] for key in ids if key in by_id]
  def request(self,table,query='',method='GET',body=None):
   if table not in TABLES:raise ValueError('Invalid table')
   options=urllib.parse.parse_qs(query,keep_blank_values=True)
@@ -112,19 +119,19 @@ class MysqlContentStore:
    with self.connection.cursor(pymysql.cursors.DictCursor) as cursor:
     if method=='POST':
      assert isinstance(body,list) and body and len(body)<=1000
-     for row in body:
-      assert 'id' in row
-      columns=list(row);names=','.join(self.column(table,c) for c in columns)
-      cursor.execute(f'INSERT INTO `{table}` ({names}) VALUES('+','.join('%s' for _ in columns)+')',[self.value(table,c,row[c]) for c in columns])
-     result=[]
-     for row in body:result.extend(self.read(table,'r.id=%s',[row['id']],'*','r.id',1,0))
+     assert all('id' in row for row in body)
+     for columns,group in groupby(body,key=lambda row:tuple(row)):
+      names=','.join(self.column(table,c) for c in columns)
+      placeholders=','.join(['%s']*len(columns))
+      values=[tuple(self.value(table,c,row[c]) for c in columns) for row in group]
+      cursor.executemany(f'INSERT INTO `{table}` ({names}) VALUES ({placeholders})',values)
+     result=self.read_written_rows(table,[row['id'] for row in body])
     elif method=='PATCH':
      assert 'id' in options and filters and isinstance(body,dict) and body and 'id' not in body
      columns=list(body);assign=','.join(self.column(table,c)+'=%s' for c in columns)
-     before=self.read(table,where,params,'*','r.id',1000,0)
+     before=self.read(table,where,params,'id','r.id',1000,0)
      cursor.execute(f'UPDATE `{table}` r SET {assign} WHERE {where}',(*[self.value(table,c,body[c]) for c in columns],*params))
-     result=[]
-     for row in before:result.extend(self.read(table,'r.id=%s',[row['id']],'*','r.id',1,0))
+     result=self.read_written_rows(table,[row['id'] for row in before])
     else:raise ValueError('Unsupported mutation')
    self.connection.commit();return result
   except Exception:self.connection.rollback();raise

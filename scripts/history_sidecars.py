@@ -284,6 +284,22 @@ def verified_withheld_source_datings(root, directory, publication, authored, reu
     return result
 
 
+def verify_claim_namespace(batch, curation):
+    require(batch['batch_key'] == curation['batch_key'], 'Curation/batch key mismatch')
+    namespace = curation['claim_namespace']
+    require(isinstance(namespace, str) and bool(namespace), 'Missing claim namespace')
+    if namespace == batch['batch_key']:
+        return
+    # The workbench allows a stable claim prefix distinct from the batch key.
+    # Bind that prefix to the frozen claims rather than renumbering published IDs.
+    expected = [f"claim_{namespace}_{item['row']['key']}_{index:02d}"
+                for item in curation['items']
+                for index, _ in enumerate(item['evidence'], start=1)]
+    actual = [claim['key'] for claim in batch['claims']]
+    require(len(set(expected)) == len(expected) == len(actual) and sorted(expected) == sorted(actual),
+            'Curation/batch claim namespace mismatch')
+
+
 def load_bundle(root, batch_dir):
     root = root.resolve()
     batch_dir = Path(batch_dir).resolve()
@@ -304,7 +320,7 @@ def load_bundle(root, batch_dir):
             'Volume needs verified MySQL publication before sidecar preparation')
     require(publication.get('batch_sha256') == files[str((batch_dir/'content-batch.json').relative_to(root))],
             'Published batch SHA mismatch')
-    require(batch['batch_key'] == cur['batch_key'] == cur['claim_namespace'], 'Curation/batch namespace mismatch')
+    verify_claim_namespace(batch, cur)
     if publication.get('source_only_evidence') is True:
         require(not any(batch[k] for k in ('people','events','person_events','person_relationships','claims','topics')),'Source-only evidence cannot contain fact rows')
     require(isinstance(packet.get('book_key'),str) and re.fullmatch(r'[a-z0-9][a-z0-9-]*',packet['book_key']), 'Invalid packet book key')

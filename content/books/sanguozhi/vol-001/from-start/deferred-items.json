@@ -1,0 +1,426 @@
+{
+  "items": [
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000077",
+      "status": "published_fact_subset_verified",
+      "note": "曹操的籍贯、名字以及曹腾、曹嵩的关系有正文依据；远祖说、曹操别名和曹嵩本生说见不同注文，曹嵩来历仍待考。",
+      "observations": [
+        "正文认为曹嵩本生来历不明，注文引《曹瞒传》《世语》写夏侯氏，保留异说。",
+        "裴松之注引《曹瞒传》，另记曹操一名吉利，小字阿瞒。作为该书的记载新增出处。",
+        "裴松之注列出曹嵩本生姓夏侯的说法。《武帝纪》正文说其本生来历无法确知，这里保留异说，生父关系待考。"
+      ],
+      "relationship_audit": [
+        {
+          "quote": "嵩生太祖。",
+          "subject_keys": [
+            "person_曹嵩",
+            "person_曹操"
+          ],
+          "relationship_key": "relationship_person_曹嵩_person_曹操_父亲",
+          "decision": "reuse_existing",
+          "reason": "曹嵩是曹操的父亲。"
+        },
+        {
+          "quote": "養子嵩嗣",
+          "subject_keys": [
+            "person_曹腾",
+            "person_曹嵩"
+          ],
+          "relationship_key": "relationship_person_曹腾_person_曹嵩_养父",
+          "decision": "reuse_existing",
+          "reason": "曹嵩是曹腾的养子，后承袭封爵。"
+        }
+      ],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "person_曹嵩",
+        "person_曹操",
+        "person_曹腾",
+        "relationship_person_曹嵩_person_曹操_父亲",
+        "relationship_person_曹腾_person_曹嵩_养父"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_person_曹操_01",
+        "claim_sanguozhi_v001_wudi_person_曹操_03",
+        "claim_sanguozhi_v001_wudi_person_曹嵩_01",
+        "claim_sanguozhi_v001_wudi_person_曹嵩_02",
+        "claim_sanguozhi_v001_wudi_person_曹腾_01",
+        "claim_sanguozhi_v001_wudi_relationship_person_曹嵩_person_曹操_父亲_01",
+        "claim_sanguozhi_v001_wudi_relationship_person_曹腾_person_曹嵩_养父_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000079",
+      "status": "published_fact_subset_verified",
+      "note": "《武帝纪》记黄巾起事后，朝廷任命曹操为骑都尉，派他往颍川讨伐。正文在这里概述这段经历。\n曹操转任济南相后，查办依附权贵、贪污的地方长吏，上奏免掉其中八人，并禁绝他认为不合礼制的祭祀。此后朝廷征他任东郡太守，他未赴任。",
+      "observations": [
+        "本段概称“光和末”；《通鉴》系长社之战于中平元年，沿用既有战事年份并保留本书口径。",
+        "本段裴注按原位置逐字保留。注中材料的叙述、音义或史评依出处阅读。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_sgz_v001_caocao_jinan_clears_officials",
+        "event_zztj_v058_changshe_victory",
+        "participation_event_sgz_v001_caocao_jinan_clears_officials_person_曹操"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v058_changshe_victory_01",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_jinan_clears_officials_01",
+        "claim_sanguozhi_v001_wudi_participation_event_sgz_v001_caocao_jinan_clears_officials_person_曹操_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000081",
+      "status": "published_fact_subset_verified",
+      "note": "汉灵帝去世后，太子即位，由太后临朝。\n何进召董卓入京，董卓尚未抵达，何进已被杀。\n董卓到京后废少帝为弘农王，另立汉献帝。\n曹操离开董卓控制的京城，到了陈留，拿出家财招集人马。中平六年十二月，他在己吾正式起兵。",
+      "observations": [
+        "吕伯奢家一事裴注并列《魏书》《世语》及孙盛杂记，起因和经过不同。",
+        "曹操出逃途中经过吕伯奢家。裴注所引三种记述对发生了什么及曹操如何判断各有说法，分别保存在同条注文中。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_zztj_v059_caocao_musters",
+        "event_zztj_v059_hejin_assassinated",
+        "event_zztj_v059_ling_death_shaodi",
+        "event_zztj_v059_xiandi_enthroned",
+        "person_董卓"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v059_ling_death_shaodi_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v059_hejin_assassinated_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v059_xiandi_enthroned_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v059_caocao_musters_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v059_caocao_musters_02",
+        "claim_sanguozhi_v001_wudi_person_董卓_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000087",
+      "status": "published_fact_subset_verified",
+      "note": "袁绍与韩馥商议拥立刘虞为帝，曹操拒绝参加。",
+      "observations": [
+        "《武帝纪》把曹操拒绝放在初平元年段末，次年另叙刘虞推辞；现行条目按初平二年的劝进结果收录。",
+        "本段裴注按原位置逐字保留。注中材料的叙述、音义或史评依出处阅读。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_zztj_v060_liuyu_refuses_crown"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v060_liuyu_refuses_crown_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000098",
+      "status": "published_fact_subset_verified",
+      "note": "《武帝纪》在初平四年条末回顾说，孙策受袁术派遣渡江，此后数年据有江东。确切渡江纪年与《资治通鉴》另有记法，因此这条保留为异说待进一步核对。",
+      "observations": [
+        "《武帝纪》以初平四年下的“是岁”引出，资治通鉴连在兴平二年相关事下，保留两处编次。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ],
+      "subject_keys": [
+        "event_zztj_v061_sunce_crosses_yangtze"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v061_sunce_crosses_yangtze_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000099",
+      "status": "published_fact_subset_verified",
+      "note": "曹操留荀彧和程昱守鄄城，再次攻打陶谦，夺下五城，进至东海。回军经过郯地时，他击退拦截的曹豹和刘备，并攻下襄贲。",
+      "observations": [
+        "曹嵩遇害的下令人及经过在本纪、《世语》和韦曜《吴书》之间有差异。",
+        "裴注引韦曜《吴书》把杀害曹嵩归于负责护送的张闿。《世语》与本纪叙事另有归因，保留原说。",
+        "裴注引《世语》称陶谦暗派骑兵掩捕曹嵩一家，与韦曜《吴书》所说张闿劫财杀人的归因有别。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_sgz_v001_caocao_dismisses_recruits",
+        "event_sgz_v001_caocao_second_xuzhou",
+        "event_zztj_v060_caosong_and_xuzhou",
+        "participation_event_sgz_v001_caocao_second_xuzhou_person_曹操"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v060_caosong_and_xuzhou_02",
+        "claim_sanguozhi_v001_wudi_event_zztj_v060_caosong_and_xuzhou_03",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_second_xuzhou_01",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_second_xuzhou_02",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_second_xuzhou_03",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_dismisses_recruits_03",
+        "claim_sanguozhi_v001_wudi_participation_event_sgz_v001_caocao_second_xuzhou_person_曹操_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000107",
+      "status": "published_fact_subset_verified",
+      "note": "建安元年二月，曹操进军讨伐汝南、颍川一带的黄巾军。《武帝纪》记刘辟、黄邵等被杀，何仪率部投降。卷一后文又记刘辟，身份和前文记法留待核对。\n建安元年七月，杨奉、韩暹护送汉献帝回到洛阳。\n洛阳残破，董昭等劝曹操迁都许。九月，汉献帝车驾向东离开洛阳。",
+      "observations": [
+        "建安元年二月，曹操进军讨伐汝南、颍川一带的黄巾军。《武帝纪》记刘辟、黄邵等被杀，何仪率部投降。卷一后文又记刘辟，身份和前文记法留待核对。",
+        "本段裴注按原位置逐字保留。注中材料的叙述、音义或史评依出处阅读。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_sgz_v001_caocao_defeats_ruying_yellow_turbans",
+        "event_zztj_v062_caocao_escorts_emperor",
+        "event_zztj_v062_emperor_returns_luoyang",
+        "participation_event_sgz_v001_caocao_defeats_ruying_yellow_turbans_person_曹操"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v062_caocao_escorts_emperor_02",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_defeats_ruying_yellow_turbans_01",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_defeats_ruying_yellow_turbans_02",
+        "claim_sanguozhi_v001_wudi_event_zztj_v062_emperor_returns_luoyang_01",
+        "claim_sanguozhi_v001_wudi_participation_event_sgz_v001_caocao_defeats_ruying_yellow_turbans_person_曹操_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000117",
+      "status": "published_fact_subset_verified",
+      "note": "张杨被部将杨丑杀死，眭固随后杀了杨丑，带兵投向袁绍。\n史涣、曹仁渡河打败并杀了眭固。曹操随后渡河包围射犬，守军投降。",
+      "observations": [
+        "《武帝纪》在建安四年春条叙此，随后记攻射犬；《通鉴》把张杨被杀记在上一年。两处纪年各保留。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ],
+      "subject_keys": [
+        "event_sgz_v001_caocao_deploys_guandu",
+        "event_sgz_v001_liuxun_submits_caocao",
+        "event_zztj_v062_zhangyang_killed",
+        "event_zztj_v063_shequan_victory"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v062_zhangyang_killed_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v063_shequan_victory_01",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_deploys_guandu_03",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_liuxun_submits_caocao_03"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000124",
+      "status": "published_fact_subset_verified",
+      "note": "官渡相持期间，曹操因军粮少，致信荀彧商议回许。荀彧主张继续坚持，曹操采纳。",
+      "observations": [
+        "曹军官渡兵数，陈寿本纪与裴松之的分析有异。",
+        "裴松之从布营、军队出击等情况质疑正文所称曹军人数很少，作为对官渡兵力记载的质疑保留。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_zztj_v063_guandu_stalemate",
+        "participation_event_zztj_v063_guandu_stalemate_person_荀彧",
+        "person_荀彧",
+        "person_袁绍"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v063_guandu_stalemate_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v063_guandu_stalemate_03",
+        "claim_sanguozhi_v001_wudi_person_袁绍_02",
+        "claim_sanguozhi_v001_wudi_person_荀彧_01",
+        "claim_sanguozhi_v001_wudi_participation_event_zztj_v063_guandu_stalemate_person_荀彧_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000126",
+      "status": "published_fact_subset_verified",
+      "note": "刘辟等响应袁绍。袁绍派刘备支援刘辟，曹操派曹仁击败他们。",
+      "observations": [
+        "正文在建安元年记刘辟被杀，建安五年又出现刘辟，待进一步核对是否同人。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ],
+      "subject_keys": [
+        "event_zztj_v063_caoren_defeats_liubei"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v063_caoren_defeats_liubei_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000168",
+      "status": "published_fact_subset_verified",
+      "note": "《武帝纪》记建安十九年正月开始耕籍田，即举行有礼仪意义的亲耕。\n南安赵衢、汉阳尹奉等攻马超，杀其妻儿，马超逃往汉中。\n韩遂率部与夏侯渊交战，被打败后逃往西平。夏侯渊随后与诸将攻兴国。",
+      "observations": [
+        "《武帝纪》放在建安十九年条；《资治通鉴》系于建安十八年。保留两书记载。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ],
+      "subject_keys": [
+        "event_sgz_v001_caocao_campaigns_hefei_214",
+        "event_sgz_v001_caocao_cautions_wuqiu_xing",
+        "event_sgz_v001_caocao_orders_legal_officers",
+        "event_sgz_v001_caocao_orders_selection_to_tolerate_shortcomings",
+        "event_sgz_v001_han_raises_duke_wei_protocol",
+        "event_sgz_v001_wei_begins_ritual_field",
+        "event_zztj_v066_machao_flees_hanzhong",
+        "event_zztj_v067_xiayuan_qishan_changli"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_wei_begins_ritual_field_01",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_wei_begins_ritual_field_02",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_wei_begins_ritual_field_03",
+        "claim_sanguozhi_v001_wudi_event_zztj_v066_machao_flees_hanzhong_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v067_xiayuan_qishan_changli_01",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_cautions_wuqiu_xing_03",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_han_raises_duke_wei_protocol_03",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_campaigns_hefei_214_03",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_orders_legal_officers_03",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_orders_selection_to_tolerate_shortcomings_03"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000177",
+      "status": "published_fact_subset_verified",
+      "note": "曹操西征取道河池，窦茂部被击败。西平、金城的麴演、蒋石等送来韩遂首级。\n曹军初攻阳平关未克，退兵后对方放松守备，随后曹军攻下阳平关并进入南郑。",
+      "observations": [
+        "现有正文载解、高等姓名在底本仍需复核，条目暂用曹军称谓。",
+        "本段裴注按原位置逐字保留。注中材料的叙述、音义或史评依出处阅读。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_zztj_v067_cao_hechi_hansui",
+        "event_zztj_v067_yangping_falls"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v067_cao_hechi_hansui_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v067_yangping_falls_01"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000199",
+      "status": "published_fact_subset_verified",
+      "note": "魏讽谋反案发后，担任相国的钟繇因牵连而免官。《世语》和王昶家诫对魏讽籍贯有不同记载。",
+      "observations": [
+        "魏讽籍贯《世语》称沛人，王昶家诫称济阴。",
+        "裴注引《世语》称陈祎在事发前把谋袭邺城之事报告太子，魏讽随后被诛。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文",
+        "裴松之注"
+      ],
+      "subject_keys": [
+        "event_zztj_v068_weifeng_plot"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v068_weifeng_plot_01",
+        "claim_sanguozhi_v001_wudi_event_zztj_v068_weifeng_plot_02"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    },
+    {
+      "paragraph_id": "sanguozhi-631314e0fecb-p000201",
+      "status": "published_fact_subset_verified",
+      "note": "《武帝纪》在建安二十五年正月段记孙权方面斩关羽并传送首级。《通鉴》把关羽被杀系在建安二十四年十二月，应保留叙述位置和发生时间的区别。",
+      "observations": [
+        "卷一正月条连记传首，不能直接用段落年覆盖原有死亡年。"
+      ],
+      "relationship_audit": [],
+      "source_layers": [
+        "陈寿正文"
+      ],
+      "subject_keys": [
+        "event_sgz_v001_caocao_buried_gaoling",
+        "event_zztj_v068_guanyu_guanping_death"
+      ],
+      "claim_keys": [
+        "claim_sanguozhi_v001_wudi_event_zztj_v068_guanyu_guanping_death_01",
+        "claim_sanguozhi_v001_wudi_event_sgz_v001_caocao_buried_gaoling_03"
+      ],
+      "publication_status": "published_fact_subset_verified",
+      "editorial_status": "pending_textual_review",
+      "publication_verified": true,
+      "source_archive_verified": true
+    }
+  ]
+}

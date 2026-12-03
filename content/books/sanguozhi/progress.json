@@ -6,17 +6,14 @@
     1,
     65
   ],
-  "status": "local_drafts_with_pending_review",
+  "status": "all_volumes_local_drafts_with_pending_review",
   "active_cursor": {
     "volume": 1,
     "next_paragraph": "sanguozhi-631314e0fecb-p000075",
     "stage": "awaiting_publication"
   },
-  "local_review_cursor": {
-    "volume": 64,
-    "next_paragraph": "sanguozhi-631314e0fecb-p003390"
-  },
-  "last_reviewed_paragraph": "sanguozhi-631314e0fecb-p003389",
+  "local_review_cursor": null,
+  "last_reviewed_paragraph": "sanguozhi-631314e0fecb-p003495",
   "last_published_paragraph": null,
   "source_reviewed_volumes": [
     1,
@@ -81,7 +78,9 @@
     60,
     61,
     62,
-    63
+    63,
+    64,
+    65
   ],
   "accepted_batches": [],
   "local_batches": [
@@ -1407,7 +1406,65 @@
       "event_count": 7,
       "new_event_count": 2,
       "status": "whole_volume_local_draft_with_pending_review"
+    },
+    {
+      "volume": 64,
+      "division": "吴书十九",
+      "chapter": "诸葛滕二孙濮阳传",
+      "batch": "content/books/sanguozhi/vol-064/from-start/part-01",
+      "batch_sha256": "d666632c0811517e80b05b0fb8247750e65e57dc74c547f52873e806b78632e5",
+      "range": [
+        "sanguozhi-631314e0fecb-p003390",
+        "sanguozhi-631314e0fecb-p003444"
+      ],
+      "audit": "content/books/sanguozhi/vol-064/from-start/volume-audit.json",
+      "reading_preview": "content/books/sanguozhi/vol-064/from-start/reading-preview.html",
+      "reading_layout_sha256": "12e49254e1b4d886c95b52d2f2c407bc599b6b4072432a63fbe971ac5dac55a5",
+      "paragraphs": 55,
+      "annotations": 22,
+      "cross_paragraph_annotations": 1,
+      "deferred_paragraphs": 5,
+      "event_count": 26,
+      "new_event_count": 1,
+      "status": "whole_volume_local_draft_with_pending_review"
+    },
+    {
+      "volume": 65,
+      "division": "吴书二十",
+      "chapter": "王楼贺韦华传",
+      "batch": "content/books/sanguozhi/vol-065/from-start/part-01",
+      "batch_sha256": "72c1187d17f635f995fa33e8f674e87552824f15f51e61a9e410b504424a3e38",
+      "range": [
+        "sanguozhi-631314e0fecb-p003445",
+        "sanguozhi-631314e0fecb-p003495"
+      ],
+      "audit": "content/books/sanguozhi/vol-065/from-start/volume-audit.json",
+      "reading_preview": "content/books/sanguozhi/vol-065/from-start/reading-preview.html",
+      "reading_layout_sha256": "274968686e05e01adcb75d9d2dc89679cddc5efafe6a6e67e80d8db3d01658be",
+      "paragraphs": 51,
+      "annotations": 5,
+      "cross_paragraph_annotations": 0,
+      "deferred_paragraphs": 5,
+      "event_count": 6,
+      "new_event_count": 1,
+      "status": "whole_volume_local_draft_with_pending_review"
     }
   ],
-  "note": "逐卷保留正文、裴注与逐字出处，并记录异说及待核项。线上游标以匿名读回验收后推进。"
+  "note": "逐卷保留正文、裴注与逐字出处，并记录异说及待核项。线上游标以匿名读回验收后推进。",
+  "appendices": {
+    "audit": "content/books/sanguozhi/appendices/audit.json",
+    "reading_preview": "content/books/sanguozhi/appendices/reading-preview.html",
+    "sections": [
+      {
+        "section_id": "sanguozhi-631314e0fecb-s0067",
+        "title": "吴志牒",
+        "paragraphs": 25
+      },
+      {
+        "section_id": "sanguozhi-631314e0fecb-s0068",
+        "title": "上三国志注表",
+        "paragraphs": 5
+      }
+    ]
+  }
 }

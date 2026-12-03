@@ -63,11 +63,18 @@ def exact_text_with_structural_edges(snapshot_text, paragraph_text):
     return re.fullmatch(r'\s*'+re.escape(paragraph_text)+r'\s*',snapshot_text) is not None
 
 
-def packet_text_matches_snapshot(snapshot_text, para):
+def packet_text_matches_snapshot(snapshot_text, para, *, unclaimed=False):
     """Separate legacy reading layout from immutable evidence bytes, never table cells."""
     display=para['text']
     exact=snapshot_text[1:] if snapshot_text.startswith('\ufeff') else snapshot_text
     if exact_text_with_structural_edges(exact,display):return True
+    if (unclaimed and para.get('book_key') == 'sanguozhi'
+            and para.get('source_version') == '631314e0fecb' and para.get('kind') == 'body'
+            and re.fullmatch(r'sanguozhi-631314e0fecb-p\d{6}', para.get('id', ''))
+            and not any(c in snapshot_text or c in display for c in ('\t', '\r', '\ufeff'))):
+        # The library removes ASCII spaces between CJK glyphs from the displayed prose.
+        # Rows with claims still use the existing exact evidence comparison.
+        return cjk_space_display(snapshot_text) == display
     ming_annotation = (para.get('book_key') == 'mingshi' and para.get('source_version') == '2f603db3d81e'
                        and para.get('kind') == 'annotation'
                        and re.fullmatch(r'mingshi-2f603db3d81e-p\d{6}', para.get('id', ''))
@@ -363,21 +370,21 @@ def load_bundle(root, batch_dir):
         require(m.get('upstream_locator')==locator and locator.get('raw_excerpt_sha256')==m['sha256'], 'Manifest/packet archived locator differs: '+pid)
         require(type(locator['char_start']) is int and type(locator['char_end']) is int and locator['char_start']>=0 and locator['char_end']-locator['char_start']==len(raw.decode('utf-8')), 'Raw snapshot/source character offsets differ: '+pid)
         para=paras[pid]
-        unused_structural_heading=(m['key'] not in used_source_keys and para.get('kind')=='heading' and bool(set(para.get('flags',[])) & {'not_historical_body','editorial_navigation_heading'}))
+        unclaimed=m['key'] not in used_source_keys
+        unused_structural_heading=(unclaimed and para.get('kind')=='heading' and bool(set(para.get('flags',[])) & {'not_historical_body','editorial_navigation_heading'}))
         if unused_structural_heading:
             # The segmentation library normalizes display headings. The immutable raw
             # archive and offsets remain authoritative; this unused title is not a fact.
             excluded_structural_headings.append(pid)
-        elif not packet_text_matches_snapshot(raw.decode('utf-8'),para) and identity_heading_reference(
-                raw.decode('utf-8'),para,[c for c in batch['claims'] if c['source_key']==m['key']]):
-            for claim in (c for c in batch['claims'] if c['source_key']==m['key']):
+        elif not packet_text_matches_snapshot(raw.decode('utf-8'),para,unclaimed=unclaimed):
+            claims=[c for c in batch['claims'] if c['source_key']==m['key']]
+            require(identity_heading_reference(raw.decode('utf-8'),para,claims), 'Packet and exact snapshot text differ: ' + pid)
+            for claim in claims:
                 quote,_=parse_note(claim['note'])
                 require(any(item['group']=='people' and item['row']['key']==claim['subject_key'] and
                             any(e['paragraph_id']==pid and e['field']==claim['field_path'] and e['text']==claim['claim_text'] and e['quote']==quote for e in item['evidence'])
                             for item in cur['items']), 'Identity heading claim lacks exact authored person evidence')
             reference_only_headings.append(pid)
-        else:
-            require(packet_text_matches_snapshot(raw.decode('utf-8'),para), 'Packet and exact snapshot text differ: ' + pid)
         files[str(path.relative_to(root))] = sha(raw)
         snapshots[pid] = raw
     sources = {s['key']: s for s in batch['sources']}

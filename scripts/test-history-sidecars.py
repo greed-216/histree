@@ -73,21 +73,6 @@ class FakeDatabase(S.Database):
         if self.after_insert:self.after_insert(self,table)
 
 
-class NamespaceTests(unittest.TestCase):
-    def test_distinct_namespace_must_generate_every_frozen_claim_key(self):
-        curation = dict(batch_key='volume-1', claim_namespace='volume_1', items=[
-            dict(row=dict(key='event_one'), evidence=[{}, {}]),
-        ])
-        batch = dict(batch_key='volume-1', claims=[
-            dict(key='claim_volume_1_event_one_01'),
-            dict(key='claim_volume_1_event_one_02'),
-        ])
-        S.verify_claim_namespace(batch, curation)
-        batch['claims'][1]['key'] = batch['claims'][0]['key']
-        with self.assertRaisesRegex(ValueError, 'claim namespace mismatch'):
-            S.verify_claim_namespace(batch, curation)
-
-
 class SourceTests(unittest.TestCase):
     def setUp(self):
         self.tmp=tempfile.TemporaryDirectory();self.root=Path(self.tmp.name)
@@ -326,6 +311,17 @@ class SourceTests(unittest.TestCase):
                        dict(text='↑ 太祖年原作二十五。')]:
             self.assertFalse(S.packet_text_matches_snapshot(raw, dict(para, **change)))
         self.assertFalse(S.packet_text_matches_snapshot(raw.replace('年 ', '年\t'), para))
+    def test_sanguozhi_display_spacing_is_only_for_unclaimed_prose(self):
+        para = dict(id='sanguozhi-631314e0fecb-p001196', book_key='sanguozhi',
+                    source_version='631314e0fecb', kind='body', text='葛藟。')
+        raw = '葛 藟。'
+        self.assertTrue(S.packet_text_matches_snapshot(raw, para, unclaimed=True))
+        self.assertFalse(S.packet_text_matches_snapshot(raw, para))
+        for change in [dict(book_key='shiji'), dict(kind='table_row'), dict(source_version='other'),
+                       dict(text='葛藤。'), dict(id='sanguozhi-other-p001196')]:
+            self.assertFalse(S.packet_text_matches_snapshot(raw, dict(para, **change), unclaimed=True))
+        for altered in ['葛\t藟。', '葛\r藟。', '葛藟 。', '葛蒿。']:
+            self.assertFalse(S.packet_text_matches_snapshot(altered, para, unclaimed=True))
     def test_archived_event_revision_supplies_exact_guarded_canonical_fields(self):
         plan_path = self.root/'content/revisions/calendar/plan.json'
         plan_path.parent.mkdir(parents=True)

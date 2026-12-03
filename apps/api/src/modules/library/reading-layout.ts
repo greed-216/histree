@@ -1,5 +1,10 @@
 import { createHash } from 'node:crypto';
-import type { LibraryDivision, LibraryTableRow } from '@histree/shared-types';
+import type {
+  LibraryDivision,
+  LibraryFoldedAnnotation,
+  LibraryTableRow,
+} from '@histree/shared-types';
+import sanguozhi from '../../data/sanguozhi-reading-layout.json';
 import shiji from '../../data/shiji-reading-layout.json';
 import mingshi from '../../data/mingshi-reading-layout.json';
 import mingshiOffices from '../../data/mingshi-office-reading-layout.json';
@@ -39,7 +44,13 @@ type Layout = {
       section_id: string;
       content_sha256: string;
       spans: Array<[number, number]>;
+      note_ids?: string[];
     }
+  >;
+  notes?: Record<string, { number: number; works: string[] }>;
+  cross_paragraph_notes?: Record<
+    string,
+    Array<{ paragraph_id: string; start: number; end: number }>
   >;
   paragraphs: Record<
     string,
@@ -56,6 +67,7 @@ type Layout = {
 };
 const layouts = [
   shiji,
+  sanguozhi,
   {
     ...mingshi,
     tables: { ...mingshi.tables, ...mingshiOffices.tables },
@@ -76,6 +88,75 @@ export function readingAnnotations(
       annotation.content_sha256
   )
     return annotation.spans;
+}
+
+export function annotationContextIds(
+  paragraphs: Paragraph[],
+  layout: Layout | null,
+  sectionId: string,
+) {
+  const onPage = new Set(paragraphs.map((p) => p.id));
+  const contextIds = new Set<string>();
+  for (const p of paragraphs) {
+    if (
+      !layout?.cross_paragraph_notes ||
+      !readingAnnotations(p, layout, sectionId)
+    )
+      continue;
+    for (const id of layout.annotations[p.id as string].note_ids || []) {
+      for (const span of layout.cross_paragraph_notes[id] || []) {
+        if (!onPage.has(span.paragraph_id)) contextIds.add(span.paragraph_id);
+      }
+    }
+  }
+  return [...contextIds];
+}
+
+export function foldedAnnotations(
+  paragraph: Paragraph,
+  layout: Layout | null,
+  sectionId: string,
+  originals: Map<unknown, Paragraph>,
+  spans = readingAnnotations(paragraph, layout, sectionId),
+): LibraryFoldedAnnotation[] | undefined {
+  if (!layout?.notes || !spans) return;
+  const ids = layout.annotations[paragraph.id as string].note_ids;
+  if (!ids || ids.length !== spans.length) return;
+
+  const result: LibraryFoldedAnnotation[] = [];
+  for (const [index, id] of ids.entries()) {
+    const note = layout.notes[id];
+    if (!note) return;
+    const cross = layout.cross_paragraph_notes?.[id];
+    const [start, end] = spans[index];
+    const parts = cross ?? [
+      { paragraph_id: paragraph.id as string, start, end },
+    ];
+    const text: string[] = [];
+    for (const part of parts) {
+      const source =
+        part.paragraph_id === paragraph.id
+          ? paragraph
+          : originals.get(part.paragraph_id);
+      if (
+        !source ||
+        typeof source.content !== 'string' ||
+        (source !== paragraph && !readingAnnotations(source, layout, sectionId))
+      )
+        return;
+      text.push(
+        Array.from(source.content).slice(part.start, part.end).join('').trim(),
+      );
+    }
+    const full = text.join('\n').trim();
+    if (!full) return;
+    result.push({
+      ...note,
+      continuation: parts[0].paragraph_id !== paragraph.id,
+      text: full.replace(/^〈/, '').replace(/〉$/, ''),
+    });
+  }
+  return result;
 }
 
 export function verifiedReadingGroups(

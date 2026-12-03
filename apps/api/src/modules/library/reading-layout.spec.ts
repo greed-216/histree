@@ -3,6 +3,8 @@ import {
   readingLayout,
   readingRow,
   readingSection,
+  annotationContextIds,
+  foldedAnnotations,
   verifiedHeaders,
   verifiedTableContexts,
 } from './reading-layout';
@@ -125,6 +127,61 @@ describe('Reading layout is independent of immutable text and evidence', () => {
     ).toBeUndefined();
     expect(
       readingRow(source, ming, 'mingshi-2f603db3d81e-s0113'),
+    ).toBeUndefined();
+  });
+});
+
+describe('Sanguozhi folded annotations', () => {
+  it('loads all chapter divisions for the reviewed edition', () => {
+    const data = readingLayout('sanguozhi', '631314e0fecb');
+    expect(data?.divisions.map((division) => division.title)).toEqual([
+      '魏书',
+      '蜀书',
+      '吴书',
+    ]);
+    expect(data?.chapters).toHaveLength(65);
+    expect(readingLayout('sanguozhi', 'other-edition')).toBeNull();
+  });
+
+  it('joins a note across pages only when both originals match', () => {
+    const opening = { id: 'opening', content: '正文〈𠮷字' };
+    const ending = { id: 'ending', content: '續文〉正文' };
+    const layout = {
+      ...readingLayout('sanguozhi', '631314e0fecb')!,
+      annotations: {
+        opening: {
+          section_id: 'section',
+          content_sha256: hash(opening.content),
+          spans: [[2, 5] as [number, number]],
+          note_ids: ['note'],
+        },
+        ending: {
+          section_id: 'section',
+          content_sha256: hash(ending.content),
+          spans: [[0, 3] as [number, number]],
+          note_ids: ['note'],
+        },
+      },
+      notes: { note: { number: 1, works: ['魏书'] } },
+      cross_paragraph_notes: {
+        note: [
+          { paragraph_id: 'opening', start: 2, end: 5 },
+          { paragraph_id: 'ending', start: 0, end: 3 },
+        ],
+      },
+    };
+    expect(annotationContextIds([ending], layout, 'section')).toEqual([
+      'opening',
+    ]);
+    const originals = new Map<unknown, Record<string, unknown>>([
+      ['opening', opening],
+    ]);
+    expect(foldedAnnotations(ending, layout, 'section', originals)).toEqual([
+      { number: 1, works: ['魏书'], continuation: true, text: '𠮷字\n續文' },
+    ]);
+    originals.set('opening', { ...opening, content: 'changed' });
+    expect(
+      foldedAnnotations(ending, layout, 'section', originals),
     ).toBeUndefined();
   });
 });

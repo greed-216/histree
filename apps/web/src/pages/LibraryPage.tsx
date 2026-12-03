@@ -111,14 +111,29 @@ function AnnotatedOriginal({
   const chars = Array.from(paragraph.content);
   const parts = [];
   let cursor = 0;
-  for (const [start, end] of spans) {
+  for (const [index, [start, end]] of spans.entries()) {
+    const note = paragraph.folded_annotations?.[index];
     parts.push(
       <span key={`body-${start}`}>{chars.slice(cursor, start).join("")}</span>,
     );
     parts.push(
-      <small key={`note-${start}`} className="library-inline-annotation">
-        {chars.slice(start, end).join("")}
-      </small>,
+      note ? (
+        <details key={`note-${start}`} className="library-folded-annotation">
+          <summary>裴注 {note.number}{note.continuation ? "续" : ""}</summary>
+          <span className="library-folded-note">
+            {note.works.length > 0 && (
+              <span className="library-folded-works">
+                {note.works.map((work) => `《${work}》`).join("、")}
+              </span>
+            )}
+            {note.text}
+          </span>
+        </details>
+      ) : (
+        <small key={`note-${start}`} className="library-inline-annotation">
+          {chars.slice(start, end).join("")}
+        </small>
+      ),
     );
     cursor = end;
   }

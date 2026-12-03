@@ -14,6 +14,8 @@ import {
   verifiedHeaders,
   verifiedReadingGroups,
   readingAnnotations,
+  annotationContextIds,
+  foldedAnnotations,
   verifiedTableContexts,
 } from './reading-layout';
 
@@ -185,36 +187,54 @@ export class LibraryService {
       groupRows,
       sectionId,
     );
-    const reviewedParagraphs = paragraphs.slice(0, 40).map((p) => ({
-      ...p,
-      ...(readingAnnotations(p, layout, sectionId)
-        ? { annotation_spans: readingAnnotations(p, layout, sectionId) }
-        : {}),
-      ...(layout?.calendar_paragraphs[p.id as string] &&
-      Object.hasOwn(
-        readingGroups,
-        layout.calendar_paragraphs[p.id as string].group_id,
-      )
-        ? {
-            reading_group_id:
-              layout.calendar_paragraphs[p.id as string].group_id,
-          }
-        : {}),
-      ...(rowLayouts.get(p.id) &&
-      Object.hasOwn(tableHeaders, rowLayouts.get(p.id)!.table_id) &&
-      (rowLayouts.get(p.id)!.context_cells || []).every((cell) =>
-        Object.hasOwn(tableContexts, cell.paragraph_id),
-      )
-        ? { table_row: rowLayouts.get(p.id) }
-        : {}),
-      review:
-        reviews.find(
-          (r) =>
-            r.paragraph_id === p.id &&
-            r.content_sha256 ===
-              createHash('sha256').update(String(p.content)).digest('hex'),
-        ) ?? null,
-    }));
+    const visibleParagraphs = paragraphs.slice(0, 40);
+    const annotationIds = annotationContextIds(
+      visibleParagraphs,
+      layout,
+      sectionId,
+    );
+    const annotationRows = annotationIds.length
+      ? await this.rows(
+          `SELECT id,content FROM library_paragraph WHERE book_key=? AND section_id=? AND id IN (${annotationIds.map(() => '?').join(',')})`,
+          [bookKey, sectionId, ...annotationIds],
+        )
+      : [];
+    const originals = new Map(
+      [...visibleParagraphs, ...annotationRows].map((p) => [p.id, p]),
+    );
+    const reviewedParagraphs = visibleParagraphs.map((p) => {
+      const spans = readingAnnotations(p, layout, sectionId);
+      const notes = foldedAnnotations(p, layout, sectionId, originals, spans);
+      return {
+        ...p,
+        ...(spans ? { annotation_spans: spans } : {}),
+        ...(notes ? { folded_annotations: notes } : {}),
+        ...(layout?.calendar_paragraphs[p.id as string] &&
+        Object.hasOwn(
+          readingGroups,
+          layout.calendar_paragraphs[p.id as string].group_id,
+        )
+          ? {
+              reading_group_id:
+                layout.calendar_paragraphs[p.id as string].group_id,
+            }
+          : {}),
+        ...(rowLayouts.get(p.id) &&
+        Object.hasOwn(tableHeaders, rowLayouts.get(p.id)!.table_id) &&
+        (rowLayouts.get(p.id)!.context_cells || []).every((cell) =>
+          Object.hasOwn(tableContexts, cell.paragraph_id),
+        )
+          ? { table_row: rowLayouts.get(p.id) }
+          : {}),
+        review:
+          reviews.find(
+            (r) =>
+              r.paragraph_id === p.id &&
+              r.content_sha256 ===
+                createHash('sha256').update(String(p.content)).digest('hex'),
+          ) ?? null,
+      };
+    });
     return {
       book: { ...books[0], ...(layout ? { divisions: layout.divisions } : {}) },
       section: readingSection(sections[0], layout),

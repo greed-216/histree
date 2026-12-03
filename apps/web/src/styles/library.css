@@ -135,3 +135,42 @@
   padding: 0.1em 0.25em;
   border-radius: 0.2em;
 }
+
+
+.library-folded-annotation {
+  display: inline;
+}
+.library-folded-annotation summary {
+  display: inline-block;
+  cursor: pointer;
+  margin-inline: 0.24rem;
+  padding: 0.04rem 0.42rem;
+  border: 1px solid #aabaad;
+  border-radius: 0.28rem;
+  background: #eef2e9;
+  color: #315748;
+  font: 0.76em/1.55 system-ui, sans-serif;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.library-folded-annotation summary::-webkit-details-marker {
+  display: none;
+}
+.library-folded-annotation[open] summary {
+  background: #deebdd;
+}
+.library-folded-note {
+  display: block;
+  margin: 0.48rem 0 0.7rem;
+  border-inline-start: 0.2rem solid #8da393;
+  padding: 0.55rem 0.8rem;
+  background: #eef2e9;
+  font-size: 0.88em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.library-folded-works {
+  display: block;
+  margin-bottom: 0.23rem;
+  color: #315748;
+}

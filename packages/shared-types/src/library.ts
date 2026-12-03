@@ -49,6 +49,12 @@ export interface LibraryTableRow {
     end: number;
   }>;
 }
+export interface LibraryFoldedAnnotation {
+  number: number;
+  works: string[];
+  continuation: boolean;
+  text: string;
+}
 export interface LibraryParagraph {
   id: string;
   kind: string;
@@ -58,6 +64,7 @@ export interface LibraryParagraph {
   table_row?: LibraryTableRow;
   reading_group_id?: string;
   annotation_spans?: Array<[start: number, end: number]>;
+  folded_annotations?: LibraryFoldedAnnotation[];
 }
 /** A source-verified EPUB list; all members retain their original paragraph IDs. */
 export interface LibraryReadingGroup {

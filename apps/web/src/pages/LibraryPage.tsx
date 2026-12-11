@@ -99,10 +99,12 @@ function AnnotatedOriginal({
   paragraph,
   query,
   enabled,
+  annotationLabel,
 }: {
   paragraph: LibraryParagraph;
   query: string;
   enabled: boolean;
+  annotationLabel: string;
 }) {
   const spans = enabled ? paragraph.annotation_spans : undefined;
   // A quote may cross a note boundary: keep the complete highlighted source in that case.
@@ -119,7 +121,7 @@ function AnnotatedOriginal({
     parts.push(
       note ? (
         <details key={`note-${start}`} className="library-folded-annotation">
-          <summary>裴注 {note.number}{note.continuation ? "续" : ""}</summary>
+          <summary>{annotationLabel} {note.number}{note.continuation ? "续" : ""}</summary>
           <span className="library-folded-note">
             {note.works.length > 0 && (
               <span className="library-folded-works">
@@ -297,9 +299,11 @@ export function LibraryBookPage() {
             <p className="eyebrow">史书原文</p>
             <h1>{result.data.book.title}</h1>
             <p>
-              {result.data.book.divisions
-                ? "按本纪、表、书、世家、列传查找篇目。"
-                : "选择卷章，开始阅读。"}
+              {book === "shishuo-xinyu"
+                ? "按三十六门阅读正文，随文展开刘孝标注。"
+                : result.data.book.divisions
+                  ? "按部类查找篇目。"
+                  : "选择卷章，开始阅读。"}
             </p>
           </header>
           <SearchForm books={[result.data.book]} bookKey={book} />
@@ -444,11 +448,13 @@ export function LibraryReaderPage() {
               </nav>
             </header>
             {Boolean(data.section.has_issues) && (
-              <p className="library-hint">本卷部分文字或图表可能缺失。</p>
+              <p className="library-hint">
+                {book === "shishuo-xinyu" ? "本篇有底本校勘提示。" : "本卷部分文字或图表可能缺失。"}
+              </p>
             )}
             {paging}
             {data.paragraphs.some(
-              (p) => p.table_row || p.reading_group_id || p.annotation_spans,
+              (p) => p.table_row || p.reading_group_id || p.annotation_spans || p.entry_number,
             ) && (
               <div
                 className="library-reading-tools"
@@ -557,6 +563,14 @@ export function LibraryReaderPage() {
                     {p.kind === "editorial_notice" && (
                       <span className="library-notice-label">资料说明</span>
                     )}
+                    {tableView && p.entry_number != null && (
+                      <Link
+                        className="library-entry-number"
+                        to={libraryPath({ book_key: book, section_id: section, paragraph_id: p.id })}
+                      >
+                        第 {p.entry_number} 则{p.entry_continuation ? "（续）" : ""}
+                      </Link>
+                    )}
                     {p.review && (
                       <details className="text-sm mb-3 text-stone-600">
                         <summary>
@@ -572,17 +586,21 @@ export function LibraryReaderPage() {
                     <AnnotatedOriginal
                       paragraph={p}
                       enabled={tableView}
+                      annotationLabel={data.book.annotation_label ?? "裴注"}
                       query={
                         target === p.id && quote && p.content.includes(quote)
                           ? quote
                           : query
                       }
                     />
-                    <ParagraphLinks
-                      book={book}
-                      section={section}
-                      paragraph={p.id}
-                    />
+                    {p.related_claim_count !== 0 && (
+                      <ParagraphLinks
+                        book={book}
+                        section={section}
+                        paragraph={p.id}
+                        relatedClaimCount={p.related_claim_count}
+                      />
+                    )}
                   </div>
                 );
               })}
@@ -631,10 +649,12 @@ function ParagraphLinks({
   book,
   section,
   paragraph,
+  relatedClaimCount,
 }: {
   book: string;
   section: string;
   paragraph: string;
+  relatedClaimCount?: number;
 }) {
   const [open, setOpen] = useState(false);
   const result = useInfiniteResource<PageResult<ReadingLink>>(
@@ -649,7 +669,9 @@ function ParagraphLinks({
       onToggle={(e) => setOpen(e.currentTarget.open)}
     >
       <summary className="cursor-pointer text-teal-800">
-        本段相关史事与人物
+        {relatedClaimCount === undefined
+          ? "本段相关史事与人物"
+          : `相关人物与事件（${relatedClaimCount} 条出处）`}
       </summary>
       {open && (
         <div className="mt-3">

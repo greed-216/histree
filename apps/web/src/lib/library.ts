@@ -7,7 +7,9 @@ export type {
 } from "@histree/shared-types";
 export function sectionTitle(section: LibrarySection) {
   if (section.display_title)
-    return `卷${section.volume} · ${section.display_title}`;
+    return section.volume == null
+      ? section.display_title
+      : `卷${section.volume} · ${section.display_title}`;
   return section.volume != null && !/^卷/.test(section.title)
     ? `卷${section.volume} · ${section.title}`
     : section.title;

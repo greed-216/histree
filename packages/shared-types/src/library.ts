@@ -1,8 +1,8 @@
 export interface LibraryDivision {
   id: string;
   title: string;
-  start_volume: number;
-  end_volume: number;
+  start_volume?: number;
+  end_volume?: number;
 }
 export interface LibraryBook {
   book_key: string;
@@ -11,6 +11,7 @@ export interface LibraryBook {
   section_count?: number;
   paragraph_count?: number;
   divisions?: LibraryDivision[];
+  annotation_label?: string;
 }
 export interface LibrarySection {
   id: string;
@@ -65,6 +66,9 @@ export interface LibraryParagraph {
   reading_group_id?: string;
   annotation_spans?: Array<[start: number, end: number]>;
   folded_annotations?: LibraryFoldedAnnotation[];
+  entry_number?: number;
+  entry_continuation?: boolean;
+  related_claim_count?: number;
 }
 /** A source-verified EPUB list; all members retain their original paragraph IDs. */
 export interface LibraryReadingGroup {

@@ -58,6 +58,9 @@ export function LibraryContents({
       {divisions.map((division) => {
         const rows = sections.filter((s) => s.division === division.id);
         if (!rows.length) return null;
+        const range = division.start_volume != null && division.end_volume != null
+          ? <span>卷{division.start_volume}—{division.end_volume}</span>
+          : null;
         if (compact)
           return (
             <details
@@ -66,9 +69,7 @@ export function LibraryContents({
             >
               <summary>
                 {division.title}
-                <span>
-                  卷{division.start_volume}—{division.end_volume}
-                </span>
+                {range}
               </summary>
               <nav aria-label={division.title}>{links(rows)}</nav>
             </details>
@@ -81,9 +82,7 @@ export function LibraryContents({
           >
             <h2>
               {division.title}
-              <span>
-                卷{division.start_volume}—{division.end_volume}
-              </span>
+              {range}
             </h2>
             <nav className="library-section-grid" aria-label={division.title}>
               {links(rows)}

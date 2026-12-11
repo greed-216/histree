@@ -6,6 +6,7 @@ import type {
 } from '@histree/shared-types';
 import sanguozhi from '../../data/sanguozhi-reading-layout.json';
 import shiji from '../../data/shiji-reading-layout.json';
+import shishuo from '../../data/shishuo-reading-layout.json';
 import mingshi from '../../data/mingshi-reading-layout.json';
 import mingshiOffices from '../../data/mingshi-office-reading-layout.json';
 
@@ -23,9 +24,10 @@ type Layout = {
   book_key: string;
   source_version: string;
   divisions: LibraryDivision[];
+  annotation_label?: string;
   chapters: {
     section_id: string;
-    volume: number;
+    volume: number | null;
     title: string;
     division: string;
   }[];
@@ -45,6 +47,8 @@ type Layout = {
       content_sha256: string;
       spans: Array<[number, number]>;
       note_ids?: string[];
+      entry_number?: number;
+      entry_continuation?: boolean;
     }
   >;
   notes?: Record<string, { number: number; works: string[] }>;
@@ -68,6 +72,7 @@ type Layout = {
 const layouts = [
   shiji,
   sanguozhi,
+  shishuo,
   {
     ...mingshi,
     tables: { ...mingshi.tables, ...mingshiOffices.tables },
@@ -75,7 +80,7 @@ const layouts = [
   },
 ] as unknown as Layout[];
 
-export function readingAnnotations(
+export function readingParagraphAnnotation(
   p: Paragraph,
   data: Layout | null,
   sectionId: string,
@@ -87,7 +92,16 @@ export function readingAnnotations(
     createHash('sha256').update(p.content).digest('hex') ===
       annotation.content_sha256
   )
-    return annotation.spans;
+    return annotation;
+}
+
+export function readingAnnotations(
+  p: Paragraph,
+  data: Layout | null,
+  sectionId: string,
+) {
+  const spans = readingParagraphAnnotation(p, data, sectionId)?.spans;
+  return spans?.length ? spans : undefined;
 }
 
 export function annotationContextIds(

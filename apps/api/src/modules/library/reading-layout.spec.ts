@@ -3,6 +3,7 @@ import {
   readingLayout,
   readingRow,
   readingSection,
+  readingParagraphAnnotation,
   annotationContextIds,
   foldedAnnotations,
   verifiedHeaders,
@@ -182,6 +183,54 @@ describe('Sanguozhi folded annotations', () => {
     originals.set('opening', { ...opening, content: 'changed' });
     expect(
       foldedAnnotations(ending, layout, 'section', originals),
+    ).toBeUndefined();
+  });
+});
+
+describe('Shishuo Xinyu numbered entries and Liu annotations', () => {
+  const section = 'shishuo-xinyu-8dd3ed58946d-s0003';
+
+  it('uses the edition’s 36 categories without assigning fictitious volume numbers', () => {
+    const layout = readingLayout('shishuo-xinyu', '8dd3ed58946d')!;
+    expect(layout.annotation_label).toBe('刘注');
+    expect(layout.chapters).toHaveLength(36);
+    expect(readingSection({ id: section, volume: null }, layout)).toMatchObject(
+      {
+        display_title: '德行第一',
+        division: 'chapters',
+      },
+    );
+    expect(readingLayout('shishuo-xinyu', 'different-edition')).toBeNull();
+  });
+
+  it('keeps split entries under the same number and rejects changed source bytes', () => {
+    const layout = readingLayout('shishuo-xinyu', '8dd3ed58946d')!;
+    const first = 'shishuo-xinyu-8dd3ed58946d-p000076';
+    const continued = 'shishuo-xinyu-8dd3ed58946d-p000077';
+    expect(layout.annotations[first]).toMatchObject({
+      entry_number: 9,
+      entry_continuation: false,
+    });
+    expect(layout.annotations[continued]).toMatchObject({
+      entry_number: 9,
+      entry_continuation: true,
+    });
+    expect(
+      Object.values(layout.cross_paragraph_notes!).some(
+        (parts) =>
+          parts.map((p) => p.paragraph_id).join(',') ===
+          [first, continued].join(','),
+      ),
+    ).toBe(true);
+    expect(
+      readingParagraphAnnotation(
+        {
+          id: 'shishuo-xinyu-8dd3ed58946d-p000020',
+          content: '原文已改动',
+        },
+        layout,
+        section,
+      ),
     ).toBeUndefined();
   });
 });

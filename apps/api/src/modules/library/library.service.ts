@@ -13,7 +13,7 @@ import {
   readingSection,
   verifiedHeaders,
   verifiedReadingGroups,
-  readingAnnotations,
+  readingParagraphAnnotation,
   annotationContextIds,
   foldedAnnotations,
   verifiedTableContexts,
@@ -30,6 +30,14 @@ const pageIndex = (value: unknown) => {
     throw new BadRequestException('无效的页码');
   return n;
 };
+
+// Both the preview count and the full list require the same immutable source
+// binding and the same published-claim and endpoint visibility.
+const paragraphClaimJoins = `JOIN library_source_link l ON l.paragraph_id=p.id
+  JOIN source s ON s.id=l.source_id
+  JOIN source_text st ON st.source_id=s.id AND st.archive_url=s.url
+    AND st.archive_url_sha256=l.archive_url_sha256 AND st.content_sha256=l.snapshot_sha256
+  JOIN fact_claim c ON c.source_id=s.id`;
 
 @Injectable()
 export class LibraryService {
@@ -63,7 +71,13 @@ export class LibraryService {
     );
     const layout = readingLayout(bookKey, books[0].source_version);
     return {
-      book: { ...books[0], ...(layout ? { divisions: layout.divisions } : {}) },
+      book: {
+        ...books[0],
+        ...(layout ? { divisions: layout.divisions } : {}),
+        ...(layout?.annotation_label
+          ? { annotation_label: layout.annotation_label }
+          : {}),
+      },
       sections: sections.map((section) => readingSection(section, layout)),
       coverage,
     };
@@ -202,13 +216,39 @@ export class LibraryService {
     const originals = new Map(
       [...visibleParagraphs, ...annotationRows].map((p) => [p.id, p]),
     );
+    const showEntryLinks =
+      bookKey === 'shishuo-xinyu' && sections[0].kind === 'chapter';
+    const relatedCounts = new Map<unknown, number>();
+    if (showEntryLinks && visibleParagraphs.length) {
+      const ids = visibleParagraphs.map((p) => p.id);
+      const rows = await this.mysql.structure.optional(
+        `SELECT p.id,COUNT(DISTINCT c.id) AS total FROM library_paragraph p
+         ${paragraphClaimJoins}
+         WHERE p.book_key=? AND p.section_id=? AND p.id IN (${ids.map(() => '?').join(',')})
+         AND ${visible('fact_claim', 'c')} GROUP BY p.id`,
+        [bookKey, sectionId, ...ids],
+      );
+      for (const row of rows) relatedCounts.set(row.id, Number(row.total));
+    }
     const reviewedParagraphs = visibleParagraphs.map((p) => {
-      const spans = readingAnnotations(p, layout, sectionId);
-      const notes = foldedAnnotations(p, layout, sectionId, originals, spans);
+      const annotation = readingParagraphAnnotation(p, layout, sectionId);
+      const spans = annotation?.spans.length ? annotation.spans : undefined;
+      const notes = spans
+        ? foldedAnnotations(p, layout, sectionId, originals, spans)
+        : undefined;
       return {
         ...p,
         ...(spans ? { annotation_spans: spans } : {}),
         ...(notes ? { folded_annotations: notes } : {}),
+        ...(annotation?.entry_number
+          ? {
+              entry_number: annotation.entry_number,
+              entry_continuation: annotation.entry_continuation,
+            }
+          : {}),
+        ...(showEntryLinks
+          ? { related_claim_count: relatedCounts.get(p.id) ?? 0 }
+          : {}),
         ...(layout?.calendar_paragraphs[p.id as string] &&
         Object.hasOwn(
           readingGroups,
@@ -236,7 +276,13 @@ export class LibraryService {
       };
     });
     return {
-      book: { ...books[0], ...(layout ? { divisions: layout.divisions } : {}) },
+      book: {
+        ...books[0],
+        ...(layout ? { divisions: layout.divisions } : {}),
+        ...(layout?.annotation_label
+          ? { annotation_label: layout.annotation_label }
+          : {}),
+      },
       section: readingSection(sections[0], layout),
       paragraphs: reviewedParagraphs,
       ...(tableIds.length ? { table_headers: tableHeaders } : {}),
@@ -297,9 +343,7 @@ export class LibraryService {
     const rows = await this.rows(
       `SELECT c.id claim_id,c.subject_table,c.subject_id,c.claim_text,p.id paragraph_id,COALESCE(person.name,event.title,c.claim_text) label
       FROM library_paragraph p JOIN library_book b ON b.book_key=p.book_key AND b.status='available'
-      JOIN library_source_link l ON l.paragraph_id=p.id
-      JOIN source s ON s.id=l.source_id JOIN source_text st ON st.source_id=s.id AND st.archive_url=s.url AND st.archive_url_sha256=l.archive_url_sha256 AND st.content_sha256=l.snapshot_sha256
-      JOIN fact_claim c ON c.source_id=s.id
+      ${paragraphClaimJoins}
       LEFT JOIN person ON c.subject_table='person' AND person.id=c.subject_id LEFT JOIN event ON c.subject_table='event' AND event.id=c.subject_id
       WHERE p.book_key=? AND p.section_id=? AND p.id=? AND ${visible('fact_claim', 'c')}
       ORDER BY c.id LIMIT 21 OFFSET ${page * 20}`,

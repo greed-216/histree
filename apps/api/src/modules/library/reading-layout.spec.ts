@@ -260,8 +260,36 @@ describe('Qing grand secretaries', () => {
   });
 
   it('checks both volumes continuously and flags only reviewed year discrepancies', () => {
-    const rows = Object.values(layout.paragraphs).filter(r => r.calendar_year);
+    const rows = Object.values(layout.paragraphs).filter(r => r.calendar_year && /^qing-shigao-v17[45]$/.test(r.table_id));
     expect(rows.map(r => r.calendar_year)).toEqual(Array.from({length:276},(_,i)=>1636+i));
     expect(rows.filter(r => r.calendar_note).map(r => r.calendar_year)).toEqual([1829,1873,1896]);
+  });
+});
+
+describe('Qing Grand Council annual rosters', () => {
+  const layout = readingLayout('qing-shigao', '99ab36d27b5e')!;
+  const key = 'qing-shigao-99ab36d27b5e-';
+
+  it('checks each year heading, including the reign changes, and all subordinate entries', () => {
+    const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v17[67]$/.test(r.table_id));
+    expect(rows).toHaveLength(1324);
+    const years = rows.filter(r => r.fragments[0][0] === 0).map(r => r.calendar_year);
+    expect(years).toEqual(Array.from({length: 183}, (_, i) => 1729 + i));
+    let year: number | undefined;
+    for (const row of rows) {
+      if (row.fragments[0][0] === 0) year = row.calendar_year;
+      else expect(row.calendar_note).toMatch(/年 · ../);
+      expect(row.calendar_year).toBe(year);
+    }
+  });
+
+  it('preserves an individual link even when the year falls on the previous page', () => {
+    const source = { id: key + 'p016605', kind: 'table_row', content: '黃鉞' };
+    const row = readingRow(source, layout, key + 's0178')!;
+    expect(row.calendar_year).toBe(1821);
+    expect(row.calendar_note).toBe('道光元年 · 辛巳');
+    expect(row.fragments).toEqual([[1, 0, 2]]);
+    expect(readingRow({...source, content: '黃'}, layout)).toBeUndefined();
+    expect(readingRow(source, layout, key + 's0177')).toBeUndefined();
   });
 });

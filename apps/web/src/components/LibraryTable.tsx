@@ -91,7 +91,8 @@ export function LibraryTable({
   renderLinks: (paragraph: LibraryParagraph) => ReactNode;
 }) {
   const table = paragraphs[0].table_row!;
-  const qingOffices = /^qing-shigao-v17[45]$/.test(table.table_id);
+  const council = /^qing-shigao-v17[67]$/.test(table.table_id);
+  const qingOffices = council || /^qing-shigao-v17[45]$/.test(table.table_id);
   const actual = new Map(paragraphs.map((p) => [p.id, p]));
   const headerRows = headers.map((p) => actual.get(p.id) || p);
   const bodyRows = paragraphs.filter((p) => !p.table_row!.is_header);
@@ -163,7 +164,7 @@ export function LibraryTable({
             colSpan={colspan}
             rowSpan={rowspan}
             scope={heading ? "col" : header ? "row" : undefined}
-            className={at === 0 ? "library-table-first" : undefined}
+            className={at === 0 && (!council || colspan === 1) ? "library-table-first" : undefined}
           >
             <div
               className={
@@ -286,7 +287,9 @@ export function LibraryTable({
   return (
     <section className="library-table-block" aria-label={table.caption}>
       <p className="library-table-hint">
-        {qingOffices
+        {council
+          ? "年分行保留原文。下方各行左侧补显示所属年号、干支和公元年，月日沿用原历。"
+          : qingOffices
           ? "公元年按年号对照，月日沿用原历。空栏表示原表未列文字。点“原文与关联”查看原文、人物和事件。"
           : "左右滑动对照各列；点“原文与关联”查看逐字原文和相关条目。"}
       </p>
@@ -299,7 +302,7 @@ export function LibraryTable({
         <table
           className="library-table"
           style={{
-            minWidth: qingOffices ? "48rem" : table.columns > 2 ? `${table.columns * 10}rem` : "100%",
+            minWidth: council ? "35rem" : qingOffices ? "48rem" : table.columns > 2 ? `${table.columns * 10}rem` : "100%",
           }}
         >
           <caption>{table.caption}</caption>
@@ -307,7 +310,7 @@ export function LibraryTable({
             <colgroup>
               <col style={{ width: "9rem" }} />
               <col />
-              <col style={{ width: "27%" }} />
+              {!council && <col style={{ width: "27%" }} />}
               <col style={{ width: "7rem" }} />
             </colgroup>
           )}

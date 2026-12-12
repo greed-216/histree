@@ -54,6 +54,7 @@ export function LibraryTable({
   renderLinks: (paragraph: LibraryParagraph) => ReactNode;
 }) {
   const table = paragraphs[0].table_row!;
+  const qingOffices = /^qing-shigao-v17[45]$/.test(table.table_id);
   const actual = new Map(paragraphs.map((p) => [p.id, p]));
   const headerRows = headers.map((p) => actual.get(p.id) || p);
   const bodyRows = paragraphs.filter((p) => !p.table_row!.is_header);
@@ -242,7 +243,9 @@ export function LibraryTable({
   return (
     <section className="library-table-block" aria-label={table.caption}>
       <p className="library-table-hint">
-        左右滑动对照各列；点“原文与关联”查看逐字原文和相关条目。
+        {qingOffices
+          ? "公元年按年号对照，月日沿用原历。空栏表示原表未列文字。展开“原文与关联”可核对原文。"
+          : "左右滑动对照各列；点“原文与关联”查看逐字原文和相关条目。"}
       </p>
       <div
         className="library-table-scroll"
@@ -253,10 +256,18 @@ export function LibraryTable({
         <table
           className="library-table"
           style={{
-            minWidth: table.columns > 2 ? `${table.columns * 10}rem` : "100%",
+            minWidth: qingOffices ? "48rem" : table.columns > 2 ? `${table.columns * 10}rem` : "100%",
           }}
         >
           <caption>{table.caption}</caption>
+          {qingOffices && (
+            <colgroup>
+              <col style={{ width: "9rem" }} />
+              <col />
+              <col style={{ width: "27%" }} />
+              <col style={{ width: "7rem" }} />
+            </colgroup>
+          )}
           {headerRows.length > 0 && <thead>{rows(headerRows, true)}</thead>}
           {headerRows.length === 0 && table.column_labels && (
             <thead>

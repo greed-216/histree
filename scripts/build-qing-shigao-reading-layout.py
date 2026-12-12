@@ -1,0 +1,167 @@
+"""Build display-only Qing titles and checked Grand Secretariat tables from the selected EPUB."""
+import argparse
+import gzip
+import json
+from pathlib import Path
+import re
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
+
+from build_shiji_layout_loader import load_layout_builder
+
+M = load_layout_builder()
+ROOT = Path(__file__).resolve().parents[1]
+INDEX = ROOT / 'resources/derived/history-library/qing-shigao/index.json'
+OUTPUT = ROOT / 'apps/api/src/data/qing-shigao-reading-layout.json'
+DIVISIONS = [('benji','本纪','本紀',1,25), ('zhi','志','志',26,160),
+             ('biao','表','表',161,213), ('liezhuan','列传','列傳',214,529)]
+# 教育部《重編國語辭典修訂本》附錄「中國歷代年號索引表」清
+REFERENCE = 'https://dict.revised.moe.edu.tw/appendix.jsp?ID=23&page=6&ver=4'
+ERAS = [('崇德',1636),('順治',1644),('康熙',1662),('雍正',1723),('乾隆',1736),
+        ('嘉慶',1796),('道光',1821),('咸豐',1851),('同治',1862),('光緒',1875),('宣統',1909)]
+# Preserve literal forms. A discrepancy outside these three reviewed cells must fail generation.
+VARIANTS = {1829:'道光九月己丑', 1873:'同治十二年癸丑', 1896:'光緒二十二年丙辰'}
+
+
+def numeral(n):
+    digits = '〇一二三四五六七八九'
+    hundreds, rest = divmod(n, 100)
+    tens, ones = divmod(rest, 10)
+    return ((digits[hundreds] + '百' if hundreds else '') +
+            (('' if tens == 1 else digits[tens]) + '十' if tens else '') +
+            (digits[ones] if ones else ''))
+
+
+def calendar(year, original):
+    era, start = next(pair for pair in reversed(ERAS) if pair[1] <= year)
+    cycle = '甲乙丙丁戊己庚辛壬癸'[(year-4) % 10] + '子丑寅卯辰巳午未申酉戌亥'[(year-4) % 12]
+    expected = era + ('元' if year == start else numeral(year-start+1)) + '年' + cycle
+    if year in VARIANTS:
+        assert original == VARIANTS[year]
+        return dict(calendar_year=year, calendar_note=(
+            '原表作「道光九月己丑」，依前后年次及干支，疑为道光九年。' if year == 1829 else
+            f'原表作「{original}」，按年号推算干支应为{cycle}。'))
+    # 乾隆五十八年把干支写进了年栏的小注。
+    assert original.replace('〈','').startswith(expected), (year, expected, original)
+    return dict(calendar_year=year)
+
+
+def chapters(sections, contents):
+    assert [s['volume_candidate'] for s in sections] == [None, *range(1,530), None]
+    assert sorted(contents) == list(range(1,530))
+    yield dict(section_id=sections[0]['id'], volume=None, title='卷前目录', division='')
+    for key, _, label, first, last in DIVISIONS:
+        for v in range(first, last+1):
+            prefix = label + numeral(v-first+1)
+            title = contents[v]
+            assert title.startswith(prefix), (v, title)
+            subject = title[len(prefix):]
+            # 卷172、173的卷首题五上、五下，保留目录与卷首两种题法。
+            if v in (172,173):
+                subject += '（卷首题五' + ('上' if v == 172 else '下') + '）'
+            if len(subject) > 32:
+                subject = subject[:32] + '…'
+            yield dict(section_id=sections[v]['id'], volume=v,
+                       title=prefix + ' · ' + subject, division=key)
+    yield dict(section_id=sections[-1]['id'], volume=None, title='附录', division='appendix')
+
+
+def build():
+    meta = json.loads(INDEX.read_text())
+    source = meta['inputs'][0]
+    assert meta['source_version'] == '99ab36d27b5e'
+    for path, digest in [(source['mapped_source_file'],source['mapped_source_sha256']),
+                         (source['source_file'],source['source_sha256']),
+                         (meta['paragraph_file'],meta['paragraph_sha256']),
+                         (meta['sections_file'],meta['sections_sha256'])]:
+        assert M.sha((ROOT/path).read_bytes()) == digest, path
+    text = (ROOT/source['mapped_source_file']).read_bytes().decode()
+    sections = json.loads((ROOT/meta['sections_file']).read_text())
+    selected = {174:[],175:[]}
+    contents = {}
+    with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
+        for line in stream:
+            p = json.loads(line)
+            v = p['volume_candidate']
+            if p['section_id'] == sections[0]['id'] and p['kind']=='front_matter':
+                match = re.fullmatch(r'巻(\d+) (.+)',p['text'])
+                if match:
+                    n = int(match[1])
+                    assert n not in contents
+                    contents[n] = match[2]
+            if v in selected and p['kind']=='table_row':
+                selected[v].append(p)
+    divisions = [dict(id=k,title=name,start_volume=a,end_volume=b)
+                 for k,name,_,a,b in DIVISIONS] + [dict(id='appendix',title='附录')]
+    tables, paragraphs = {}, {}
+    with ZipFile(ROOT/source['source_file']) as z:
+        for v, first, last in [(174,1636,1795),(175,1796,1911)]:
+            ps = selected[v]
+            member = sections[v]['epub_member']
+            raw = z.read(member)
+            assert M.sha(raw) == sections[v]['member_sha256']
+            rows = [r for r in M.EPUB.extract(raw,capture_layout=True)[1] if r['kind']=='table_row']
+            assert len(rows) == len(ps) == last-first+2
+            prefix = rows[0]['cell_fragments'][0]['path'].split('/tr[')[0]
+            paths = M.elements(ET.fromstring(raw).find('h:body', M.EPUB.NS))
+            grid, positions, width = M.grid([(k,e) for k,e in paths.items()
+                if k.startswith(prefix+'/tr[') and M.tag(e)=='tr'])
+            # Both members end with a cell-free <tr>. Never discard an empty cell.
+            if grid[-1] == []:
+                grid.pop()
+            assert len(grid) == len(ps) and width == 3
+            assert all([c[:3] for c in row]==[[0,1,1],[1,1,1],[2,1,1]] for row in grid)
+            tid = f'qing-shigao-v{v}'
+            tables[tid] = dict(id=tid,section_id=sections[v]['id'],columns=3,rows=grid,
+                caption=f'大学士年表{"一" if v==174 else "二"} · {first}—{last}年',
+                header_paragraph_ids=[ps[0]['id']])
+            for i,(p,r) in enumerate(zip(ps,rows)):
+                loc = p['locator']
+                original = text[loc['char_start']:loc['char_end']]
+                assert original == r['text'] and loc['element_paths']==r['element_paths']
+                assert M.sha(original.encode()) == loc['raw_excerpt_sha256']
+                assert p['section_id']==sections[v]['id']
+                fragments, covered = [], set()
+                for f in r['cell_fragments']:
+                    ri,ci = positions[f['path']]
+                    assert ri==i
+                    a,b=f['start'],f['end']
+                    # Line breaks only between complete entries, never within a note.
+                    cuts = [a]
+                    if i and ci:
+                        depth = 0
+                        for k in range(a,b):
+                            depth += (original[k]=='〈') - (original[k]=='〉')
+                            if not depth and original[k]==' ':
+                                cuts.append(k+1)
+                        assert depth == 0, p['id']
+                    fragments.extend([ci,left,right] for left,right in zip(cuts,cuts[1:]+[b])
+                                     if left < right)
+                    covered.update(range(a,b))
+                assert all(ch.isspace() or k in covered for k,ch in enumerate(original))
+                if not i:
+                    assert [s.strip() for s in original.split('\t')]==['年分','大學士','協辦']
+                entry = dict(content_sha256=loc['raw_excerpt_sha256'],table_id=tid,
+                             row_index=i,fragments=fragments)
+                if i:
+                    assert fragments[0][0]==0
+                    entry.update(calendar(first+i-1, original.split('\t')[0].strip()))
+                paragraphs[p['id']] = entry
+    return dict(format_version=1,book_key=meta['book_key'],source_version=meta['source_version'],
+                source_sha256=source['mapped_source_sha256'],epub_sha256=source['source_sha256'],
+                offset_unit='unicode-codepoints',calendar_reference=REFERENCE,divisions=divisions,
+                chapters=list(chapters(sections,contents)),tables=tables,paragraphs=paragraphs,
+                annotations={},calendar_groups={},calendar_paragraphs={})
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--check',action='store_true')
+    args = parser.parse_args()
+    data = build()
+    if args.check:
+        assert json.loads(OUTPUT.read_text()) == data
+    else:
+        OUTPUT.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+    print(len(data['chapters']), 'sections,', len(data['paragraphs']), 'rows including headers')
+

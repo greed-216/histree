@@ -305,6 +305,14 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                     assert labels[5:] == ['總河','淮揚']
                     labels[5:] = ['淮揚','總河']
                     entry['calendar_note'] = '原表末两栏题为总河、淮扬。前后两年均由王文奎督淮扬、杨方兴督河道，依此对调栏题排读。'
+                if v == 197 and year == 1661:
+                    assert labels[16:18] == ['雲貴','雲貴']
+                    labels[17] = '雲南'
+                    entry['calendar_note'] = '原表两栏都题云贵。前栏记赵廷臣调往浙江，后栏记卞三元受命。《圣祖本纪》记卞三元任云南总督，与次年表头相合，后栏按云南排读。'
+                if v == 197 and year == 1662:
+                    assert labels[4:7] == ['陝西','河南','陝西']
+                    labels[4] = '山西'
+                    entry['calendar_note'] = '原表两处题陕西。前一栏明记白秉真任山西总督，前后两年同栏也都题山西，依此排读。'
                 tables[tid] = dict(id=tid,section_id=section['id'],columns=width,rows=view,
                     caption=f'疆臣年表 · {kind} · {period}年',column_labels=labels,header_paragraph_ids=[p['id']])
             elif v == 197 and year == 1645:
@@ -327,6 +335,19 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                     entry.update(calendar(year,variant,{year:variant}))
             else:
                 entry.update(calendar(year,original,{}))
+            if v == 197 and year == 1644:
+                assert '楊方興' in parts[3]
+                entry['calendar_note'] = '杨方兴在本表和本传中均任河道总督，《世祖本纪》同日写作河南总督。'
+            if v == 197 and year == 1651:
+                assert '佟養甲殉難' in raw
+                entry['calendar_note'] = '佟养甲殉难一事列在顺治八年，《广东通志》和《西南纪事》记在顺治五年，卒年存疑。'
+            if v == 197 and 1656 <= year <= 1658:
+                assert '郎廷極' in parts[2]
+                entry['calendar_note'] = '江南江西栏原作郎廷极。据《世祖本纪》和郎廷佐本传，此处是郎廷佐。' + (
+                    '年表和本纪记他在顺治十三年接任，本传记在十二年。' if year == 1656 else '')
+            if v == 197 and year == 1660:
+                assert '朱之錫回任' in parts[5]
+                entry['calendar_note'] = '湖广栏末句「十二月，朱之錫回任」指他回任河道总督。朱之锡本传记载他守丧后复职，次年本表也将他列在总河栏。'
             year += 1
     assert year == last+1
 

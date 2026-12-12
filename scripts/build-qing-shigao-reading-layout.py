@@ -1,4 +1,4 @@
-"""Build display-only Qing titles and checked Grand Secretariat tables from the selected EPUB."""
+"""Build display-only Qing titles and checked Grand Secretariat and Grand Council tables from the selected EPUB."""
 import argparse
 import gzip
 import json
@@ -66,6 +66,43 @@ def chapters(sections, contents):
     yield dict(section_id=sections[-1]['id'], volume=None, title='附录', division='appendix')
 
 
+def council_rows(v, rows, ps, grid, positions, text, sections, tables, paragraphs, first, last):
+    """A year spans two cells, followed by entries with a blank first cell."""
+    tid = f'qing-shigao-v{v}'
+    assert len(ps) == len(rows) == len(grid)
+    tables[tid] = dict(id=tid, section_id=sections[v]['id'], columns=2, rows=grid,
+                       caption=f'军机大臣年表{"一" if v == 176 else "二"} · {first}—{last}年',
+                       column_labels=['年分', '军机大臣及记事'], header_paragraph_ids=[])
+    year, count = first - 1, 0
+    for i, (p, r, cells) in enumerate(zip(ps, rows, grid)):
+        loc = p['locator']
+        original = text[loc['char_start']:loc['char_end']]
+        assert p['section_id'] == sections[v]['id'] and loc['element_paths'] == r['element_paths']
+        assert original == r['text'] and M.sha(original.encode()) == loc['raw_excerpt_sha256']
+        frag, = r['cell_fragments']
+        assert (frag['start'], frag['end']) == (0, len(original))
+        if cells == [[0, 2, 1, False]]:
+            assert year < first or count
+            year, count, col = year + 1, 0, 0
+            era, start = next(pair for pair in reversed(ERAS) if pair[1] <= year)
+            label = ('元' if year == start else numeral(year-start+1)) + '年'
+            cycle = '甲乙丙丁戊己庚辛壬癸'[(year-4) % 10] + '子丑寅卯辰巳午未申酉戌亥'[(year-4) % 12]
+            expected = (era if year in (start, first) else '') + label + cycle
+            assert ''.join(original.split('〈')[0].split()) == expected, (p['id'], expected, original)
+            # Treat the year as a row heading while keeping its original colspan.
+            cells[0][3] = True
+        else:
+            assert year >= first and cells == [[0, 1, 1, False], [1, 1, 1, False]]
+            count, col = count + 1, 1
+        assert tuple(positions[frag['path']]) == (i, col)
+        entry = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid,
+                     row_index=i, fragments=[[col, 0, len(original)]], calendar_year=year)
+        if col:
+            entry['calendar_note'] = era + label + ' · ' + cycle
+        paragraphs[p['id']] = entry
+    assert year == last and count
+
+
 def build():
     meta = json.loads(INDEX.read_text())
     source = meta['inputs'][0]
@@ -77,7 +114,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {174:[],175:[]}
+    selected = {v: [] for v in range(174, 178)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -95,20 +132,24 @@ def build():
                  for k,name,_,a,b in DIVISIONS] + [dict(id='appendix',title='附录')]
     tables, paragraphs = {}, {}
     with ZipFile(ROOT/source['source_file']) as z:
-        for v, first, last in [(174,1636,1795),(175,1796,1911)]:
+        for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911)]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
             assert M.sha(raw) == sections[v]['member_sha256']
             rows = [r for r in M.EPUB.extract(raw,capture_layout=True)[1] if r['kind']=='table_row']
-            assert len(rows) == len(ps) == last-first+2
             prefix = rows[0]['cell_fragments'][0]['path'].split('/tr[')[0]
             paths = M.elements(ET.fromstring(raw).find('h:body', M.EPUB.NS))
             grid, positions, width = M.grid([(k,e) for k,e in paths.items()
                 if k.startswith(prefix+'/tr[') and M.tag(e)=='tr'])
-            # Both members end with a cell-free <tr>. Never discard an empty cell.
+            # The source members end with a cell-free <tr>. Never discard an empty cell.
             if grid[-1] == []:
                 grid.pop()
+            if v in (176, 177):
+                assert width == 2
+                council_rows(v, rows, ps, grid, positions, text, sections, tables, paragraphs, first, last)
+                continue
+            assert len(rows) == len(ps) == last-first+2
             assert len(grid) == len(ps) and width == 3
             assert all([c[:3] for c in row]==[[0,1,1],[1,1,1],[2,1,1]] for row in grid)
             tid = f'qing-shigao-v{v}'

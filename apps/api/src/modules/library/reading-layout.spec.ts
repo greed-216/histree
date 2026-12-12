@@ -404,6 +404,18 @@ describe('Qing ministries', () => {
     expect(note('17895')).toContain('十月甲申革');
   });
 
+  it('preserves Jiaqing dates, acting offices and variant names', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('17899')).toContain('七月辛亥');
+    expect(note('17901')).toContain('刑部尚书');
+    expect(note('17904')).toContain('熊枚署理');
+    expect(note('17908')).toContain('李亨特');
+    expect(note('17911')).toContain('赴任途中去世');
+    expect(note('17916')).toContain('章煦署');
+    expect(note('17922')).toContain('叶观潮复任');
+    expect(note('17923')).toContain('成龄');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

@@ -234,3 +234,34 @@ describe('Shishuo Xinyu numbered entries and Liu annotations', () => {
     ).toBeUndefined();
   });
 });
+
+describe('Qing grand secretaries', () => {
+  const layout = readingLayout('qing-shigao', '99ab36d27b5e')!;
+  const key = 'qing-shigao-99ab36d27b5e-';
+  const section = key + 's0175';
+  const source = {
+    id: key + 'p015618',
+    kind: 'table_row',
+    content: '崇德二年丁丑 \t剛林 范文程 希福 鮑承先',
+  };
+  it('keeps the same section IDs and restores the empty assistant column', () => {
+    expect(layout.chapters).toHaveLength(531);
+    expect(readingSection({id:section,volume:174},layout)).toMatchObject({
+      division: 'biao', display_title: '表十四 · 大學士年表一',
+    });
+    const row = readingRow(source, layout, section)!;
+    expect(row.calendar_year).toBe(1637);
+    expect(row.cells).toHaveLength(3);
+    expect(row.fragments.map(f => f[0])).toEqual([0,1,1,1,1]);
+    expect(readingRow({...source,content:source.content+' '},layout)).toBeUndefined();
+    expect(readingRow(source,layout,key+'s0176')).toBeUndefined();
+    expect(readingLayout('qing-shigao','other')).toBeNull();
+    expect(verifiedHeaders(layout,[row.table_id],[])).toEqual({});
+  });
+
+  it('checks both volumes continuously and flags only reviewed year discrepancies', () => {
+    const rows = Object.values(layout.paragraphs).filter(r => r.calendar_year);
+    expect(rows.map(r => r.calendar_year)).toEqual(Array.from({length:276},(_,i)=>1636+i));
+    expect(rows.filter(r => r.calendar_note).map(r => r.calendar_year)).toEqual([1829,1873,1896]);
+  });
+});

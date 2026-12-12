@@ -5,6 +5,7 @@ import type {
   LibraryTableRow,
 } from '@histree/shared-types';
 import sanguozhi from '../../data/sanguozhi-reading-layout.json';
+import qing from '../../data/qing-shigao-reading-layout.json';
 import shiji from '../../data/shiji-reading-layout.json';
 import shishuo from '../../data/shishuo-reading-layout.json';
 import mingshi from '../../data/mingshi-reading-layout.json';
@@ -70,6 +71,7 @@ type Layout = {
   >;
 };
 const layouts = [
+  qing,
   shiji,
   sanguozhi,
   shishuo,

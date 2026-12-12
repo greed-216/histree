@@ -354,6 +354,18 @@ describe('Qing ministries', () => {
     expect(layout.tables['qing-shigao-v204-1909'].column_labels).not.toContain('臺灣');
   });
 
+  it('explains early governor headings and keeps the original cell positions', () => {
+    const labels = (y: number) => layout.tables['qing-shigao-v197-'+y].column_labels!;
+    expect(labels(1661).slice(16,19)).toEqual(['雲貴','雲南','貴州']);
+    expect(labels(1662).slice(4,7)).toEqual(['山西','河南','陝西']);
+    for (const [suffix,name] of Object.entries({
+      '017650':'杨方兴', '017664':'佟养甲', '017674':'郎廷佐', '017676':'郎廷佐',
+      '017678':'郎廷佐', '017682':'河道总督', '017683':'卞三元', '017685':'白秉真',
+    })) {
+      expect(layout.paragraphs[key+'p'+suffix].calendar_note).toContain(name);
+    }
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

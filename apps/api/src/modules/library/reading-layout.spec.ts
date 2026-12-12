@@ -374,6 +374,16 @@ describe('Qing ministries', () => {
     expect(layout.paragraphs[key+'p017746'].calendar_note).toContain('振甲');
   });
 
+  it('explains conflicting dates and province labels without rewriting the source', () => {
+    const p = (n: string) => layout.paragraphs[key+'p0'+n];
+    expect(p('17770').calendar_note).toContain('1703年');
+    expect(p('17774').calendar_note).toContain('广东广西总督');
+    expect(p('17774').calendar_note).toContain('邵穆布');
+    expect(p('17804').calendar_note).toContain('署河道总督');
+    expect(p('17820').calendar_note).toContain('七年春去世');
+    expect(p('17832').calendar_note).toContain('1729年');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

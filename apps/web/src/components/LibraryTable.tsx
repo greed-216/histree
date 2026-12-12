@@ -38,34 +38,43 @@ function Fragment({
 
 function YearSources({
   year,
+  endYear = year,
   children,
   count,
   deferred,
 }: {
   year: number;
+  endYear?: number;
   children: ReactNode;
   count: number;
   deferred: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const title = useId();
+  const years = year === endYear ? year : year + "—" + endYear;
   return (
     <>
       <button
         className="library-year-trigger"
         type="button"
         aria-haspopup="dialog"
-        aria-label={`公元${year}年原文与关联${count ? `，${count}条出处` : ""}${deferred ? "，待考" : ""}`}
+        aria-label={`公元${years}年原文与关联${count ? `，${count}条出处` : ""}${deferred ? "，待考" : ""}`}
         onClick={() => dialog.current?.showModal()}
       >
         原文与关联
         {count > 0 && <span>{count} 条出处</span>}
         {deferred && <span>待考</span>}
       </button>
-      <dialog ref={dialog} className="library-year-sources" aria-labelledby={title}>
+      <dialog
+        ref={dialog}
+        className="library-year-sources"
+        aria-labelledby={title}
+      >
         <header>
-          <h3 id={title}>公元{year}年 · 原文与关联</h3>
-          <button type="button" onClick={() => dialog.current?.close()}>关闭</button>
+          <h3 id={title}>公元{years}年 · 原文与关联</h3>
+          <button type="button" onClick={() => dialog.current?.close()}>
+            关闭
+          </button>
         </header>
         {children}
       </dialog>
@@ -73,15 +82,7 @@ function YearSources({
   );
 }
 
-export function LibraryTable({
-  paragraphs,
-  headers,
-  contexts = {},
-  target,
-  quote,
-  query,
-  renderLinks,
-}: {
+type TableProps = {
   paragraphs: LibraryParagraph[];
   headers: LibraryParagraph[];
   contexts?: Record<string, LibraryParagraph>;
@@ -89,8 +90,187 @@ export function LibraryTable({
   quote: string;
   query: string;
   renderLinks: (paragraph: LibraryParagraph) => ReactNode;
-}) {
+};
+
+/** A lower-volume row contains up to three years but has one source and link set. */
+function MinistryTable({
+  paragraphs,
+  headers,
+  target,
+  quote,
+  query,
+  renderLinks,
+}: TableProps) {
+  const heading = headers[0];
+  const table = heading.table_row!;
+  const lower = table.columns === 32;
+  const titles = table.cells.map((_, i) =>
+    table.fragments
+      .filter(([col]) => col === i)
+      .map(([, a, b]) => Array.from(heading.content).slice(a, b).join(""))
+      .join("")
+      .trim(),
+  );
+  const hasHeader = paragraphs.some((p) => p.id === heading.id);
+  return (
+    <section className="library-ministries" aria-label={table.caption}>
+      <h3 id={hasHeader ? "paragraph-" + heading.id : undefined}>
+        {table.caption}
+      </h3>
+      <p className="library-table-hint">
+        {lower
+          ? "原表同一行并列数年。这里分年排读，同一原行共用一组出处。"
+          : "依六部分组。原表未分左右的同名官职按原序并列，跨部合栏单列。"}
+        年份按年号对照，月日用原历。破折号表示空栏。
+      </p>
+      <details
+        open={
+          target === heading.id || (!!query && heading.content.includes(query))
+        }
+      >
+        <summary>原表表头</summary>
+        <Fragment
+          paragraph={heading}
+          start={0}
+          end={Array.from(heading.content).length}
+          query={query}
+        />
+      </details>
+      {paragraphs
+        .filter((p) => !p.table_row!.is_header)
+        .map((p) => {
+          const row = p.table_row!;
+          const year = row.calendar_year!;
+          const needle =
+            target === p.id && quote && p.content.includes(quote)
+              ? quote
+              : query;
+          const offset =
+            target === p.id && needle ? p.content.indexOf(needle) : -1;
+          const focus =
+            offset >= 0 ? Array.from(p.content.slice(0, offset)).length : 0;
+          const anchor =
+            row.fragments.find(([, , b]) => b > focus) ?? row.fragments[0];
+          // Fragments are indexed by physical cell, not by its visual column.
+          const indices = new Map(row.cells.map(([column], i) => [column, i]));
+          const fragments = (column: number) =>
+            row.fragments.filter(([i]) => i === indices.get(column));
+          const starts = (lower ? [0, 11, 22] : [0]).filter(
+            (col) => fragments(col).length,
+          );
+          const content = (col: number) => {
+            const parts = fragments(col);
+            return parts.length ? (
+              parts.map((f) => (
+                <span
+                  key={f[1]}
+                  className={
+                    target === p.id && f === anchor ? "is-target" : undefined
+                  }
+                  id={f === anchor ? "paragraph-" + p.id : undefined}
+                >
+                  <Fragment
+                    paragraph={p}
+                    start={f[1]}
+                    end={f[2]}
+                    query={needle}
+                  />
+                </span>
+              ))
+            ) : (
+              <span className="library-office-empty" aria-label="空栏">
+                —
+              </span>
+            );
+          };
+          const end = year + starts.length - 1;
+          return (
+            <article key={p.id} className="library-ministry-row">
+              <div className="library-office-sources library-table-original">
+                <strong>
+                  公元{year}
+                  {year !== end && "—" + end}年
+                </strong>
+                <YearSources
+                  year={year}
+                  endYear={end}
+                  count={p.related_claim_count ?? 0}
+                  deferred={p.review?.disposition === "deferred"}
+                >
+                  <div>
+                    <pre>{p.content}</pre>
+                    {p.review?.disposition === "deferred" && (
+                      <p>{p.review.reason}</p>
+                    )}
+                    {renderLinks(p)}
+                  </div>
+                </YearSources>
+              </div>
+              {row.calendar_note && (
+                <p className="library-table-note">{row.calendar_note}</p>
+              )}
+              {starts.map((base, order) => {
+                const groups: Record<string, number[]> = {};
+                for (const [col, span] of row.cells) {
+                  if (col <= base || col > base + (lower ? 9 : 36)) continue;
+                  const dept =
+                    span > 1 ? "原表合栏" : titles[col].slice(0, lower ? 3 : 2);
+                  (groups[dept] ??= []).push(col);
+                }
+                return (
+                  <section key={base}>
+                    <h4>
+                      {content(base)}
+                      {lower && <small>公元{year + order}年</small>}
+                    </h4>
+                    <div className="library-office-grid">
+                      {Object.entries(groups).map(([dept, cols]) => (
+                        <section key={dept}>
+                          <h5>{dept}</h5>
+                          <dl>
+                            {cols.map((col) => {
+                              const span = row.cells[indices.get(col)!][1];
+                              return (
+                                <div key={col}>
+                                  <dt>
+                                    {span > 1
+                                      ? titles.slice(col, col + span).join("、")
+                                      : titles[col].slice(dept.length)}
+                                  </dt>
+                                  <dd>{content(col)}</dd>
+                                </div>
+                              );
+                            })}
+                          </dl>
+                        </section>
+                      ))}
+                    </div>
+                  </section>
+                );
+              })}
+            </article>
+          );
+        })}
+    </section>
+  );
+}
+
+export function LibraryTable(props: TableProps) {
+  const {
+    paragraphs,
+    headers,
+    contexts = {},
+    target,
+    quote,
+    query,
+    renderLinks,
+  } = props;
   const table = paragraphs[0].table_row!;
+  if (
+    /^qing-shigao-v(?:17[89]|18[0-9]|19[0-5])$/.test(table.table_id) &&
+    headers.length === 1
+  )
+    return <MinistryTable {...props} />;
   const council = /^qing-shigao-v17[67]$/.test(table.table_id);
   const qingOffices = council || /^qing-shigao-v17[45]$/.test(table.table_id);
   const actual = new Map(paragraphs.map((p) => [p.id, p]));
@@ -164,7 +344,11 @@ export function LibraryTable({
             colSpan={colspan}
             rowSpan={rowspan}
             scope={heading ? "col" : header ? "row" : undefined}
-            className={at === 0 && (!council || colspan === 1) ? "library-table-first" : undefined}
+            className={
+              at === 0 && (!council || colspan === 1)
+                ? "library-table-first"
+                : undefined
+            }
           >
             <div
               className={
@@ -239,7 +423,9 @@ export function LibraryTable({
         column++;
       }
       if (!heading) {
-        const deferred = parts.some((p) => p.review?.disposition === "deferred");
+        const deferred = parts.some(
+          (p) => p.review?.disposition === "deferred",
+        );
         const originals = parts.map((p) => (
           <div key={p.id}>
             <pre>{p.content}</pre>
@@ -253,7 +439,10 @@ export function LibraryTable({
               <YearSources
                 key={parts[0].id}
                 year={layout.calendar_year}
-                count={parts.reduce((n, p) => n + (p.related_claim_count ?? 0), 0)}
+                count={parts.reduce(
+                  (n, p) => n + (p.related_claim_count ?? 0),
+                  0,
+                )}
                 deferred={deferred}
               >
                 {originals}
@@ -290,8 +479,8 @@ export function LibraryTable({
         {council
           ? "年分行保留原文。下方各行左侧补显示所属年号、干支和公元年，月日沿用原历。"
           : qingOffices
-          ? "公元年按年号对照，月日沿用原历。空栏表示原表未列文字。点“原文与关联”查看原文、人物和事件。"
-          : "左右滑动对照各列；点“原文与关联”查看逐字原文和相关条目。"}
+            ? "公元年按年号对照，月日沿用原历。空栏表示原表未列文字。点“原文与关联”查看原文、人物和事件。"
+            : "左右滑动对照各列；点“原文与关联”查看逐字原文和相关条目。"}
       </p>
       <div
         className="library-table-scroll"
@@ -302,7 +491,13 @@ export function LibraryTable({
         <table
           className="library-table"
           style={{
-            minWidth: council ? "35rem" : qingOffices ? "48rem" : table.columns > 2 ? `${table.columns * 10}rem` : "100%",
+            minWidth: council
+              ? "35rem"
+              : qingOffices
+                ? "48rem"
+                : table.columns > 2
+                  ? `${table.columns * 10}rem`
+                  : "100%",
           }}
         >
           <caption>{table.caption}</caption>

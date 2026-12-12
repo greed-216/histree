@@ -194,3 +194,22 @@
 .library-entry-number:hover {
   text-decoration: underline;
 }
+
+.library-ministries { margin: 1.5rem 0; color: #374131; overflow-wrap: anywhere; }
+.library-ministries h3 { font-weight: 600; font-size: 1.2rem; scroll-margin-top: 7rem; }
+.library-ministries details { font-size: .9rem; }
+.library-ministries summary { cursor: pointer; color: #28594d; }
+.library-ministry-row { margin: 1.5rem 0 2rem; border-top: 2px solid #889b76; }
+.library-office-sources { display: flex; align-items: center; justify-content: space-between; gap: .5rem; background: #edf1e5; padding: .35rem .8rem; }
+.library-office-sources strong { font-size: .95rem; color: #405437; }
+.library-ministry-row h4 { font-size: 1.15rem; line-height: 1.8; margin: 1rem 0 .6rem; font-weight: 600; }
+.library-ministry-row h4 small { margin-left: .7rem; font: .8rem sans-serif; color: #687757; }
+.library-office-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,20rem),1fr)); align-items: start; }
+.library-office-grid section { border: 1px solid #d8dccd; border-radius: 6px; overflow: hidden; }
+.library-office-grid h5 { background: #f1f1e6; font-weight: 600; padding: .4rem .75rem; }
+.library-office-grid dl>div { display: grid; grid-template-columns: minmax(5.4rem,28%) 1fr; border-top: 1px solid #e5e4d8; }
+.library-office-grid dt { padding: .7rem .6rem; font-size: .86rem; color: #576847; background: #f8f8ef; }
+.library-office-grid dd { padding: .55rem .7rem; font-size: 1rem; line-height: 1.85; white-space: pre-wrap; }
+.library-office-empty { color: #aaa995; }
+.library-ministry-row [id] { scroll-margin-top: 7rem; }
+.library-ministry-row .is-target { background: #eee6bb; }

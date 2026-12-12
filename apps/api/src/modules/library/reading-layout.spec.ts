@@ -293,3 +293,39 @@ describe('Qing Grand Council annual rosters', () => {
     expect(readingRow(source, layout, key + 's0177')).toBeUndefined();
   });
 });
+
+describe('Qing ministries', () => {
+  const layout = readingLayout('qing-shigao', '99ab36d27b5e')!;
+  const key = 'qing-shigao-99ab36d27b5e-';
+  it('preserves the blank first header and the combined 1650 cell', () => {
+    const table = layout.tables['qing-shigao-v178'];
+    expect(table.columns).toBe(37);
+    expect(table.header_paragraph_ids).toEqual([key + 'p017228']);
+    expect(layout.paragraphs[key+'p017228'].fragments[0][0]).toBe(1);
+    expect(table.rows[7][28].slice(0,3)).toEqual([28,2,1]);
+    expect(table.rows[7][29][0]).toBe(30);
+    expect(layout.paragraphs[key+'p017235'].calendar_year).toBe(1650);
+    expect(verifiedHeaders(layout,[table.id],[])).toEqual({});
+  });
+
+  it('covers both 1644–1900 series without filling unused year groups', () => {
+    for (const lower of [0,1]) {
+      const years: number[] = [];
+      const warnings: string[] = [];
+      for (let v = 178 + lower; v <= 195; v += 2) {
+        const table = layout.tables['qing-shigao-v'+v];
+        expect(table.columns).toBe(lower ? 32 : 37);
+        for (const r of Object.values(layout.paragraphs)) {
+          if (r.table_id !== table.id || !r.row_index) continue;
+          if (r.calendar_note) warnings.push(r.calendar_note);
+          const used = new Set(r.fragments.map(([i]) => i));
+          for (const start of lower ? [0,11,22] : [0]) {
+            if (used.has(start)) years.push(r.calendar_year! + start/11);
+          }
+        }
+      }
+      expect(years).toEqual(Array.from({length:257},(_,i)=>1644+i));
+      expect(warnings.join('').match(/按年号推算/g) ?? []).toHaveLength(lower ? 5 : 0);
+    }
+  });
+});

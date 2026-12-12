@@ -1,5 +1,5 @@
 import type { LibraryParagraph } from "@histree/shared-types";
-import type { ReactNode } from "react";
+import { useId, useRef, type ReactNode } from "react";
 
 /** Use code points: rare CJK characters must not shift any later cell boundary. */
 function Fragment({
@@ -34,6 +34,43 @@ function Fragment({
   }
   output.push(points.slice(cursor, end).join(""));
   return <>{output}</>;
+}
+
+function YearSources({
+  year,
+  children,
+  count,
+  deferred,
+}: {
+  year: number;
+  children: ReactNode;
+  count: number;
+  deferred: boolean;
+}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const title = useId();
+  return (
+    <>
+      <button
+        className="library-year-trigger"
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`公元${year}年原文与关联${count ? `，${count}条出处` : ""}${deferred ? "，待考" : ""}`}
+        onClick={() => dialog.current?.showModal()}
+      >
+        原文与关联
+        {count > 0 && <span>{count} 条出处</span>}
+        {deferred && <span>待考</span>}
+      </button>
+      <dialog ref={dialog} className="library-year-sources" aria-labelledby={title}>
+        <header>
+          <h3 id={title}>公元{year}年 · 原文与关联</h3>
+          <button type="button" onClick={() => dialog.current?.close()}>关闭</button>
+        </header>
+        {children}
+      </dialog>
+    </>
+  );
 }
 
 export function LibraryTable({
@@ -200,29 +237,35 @@ export function LibraryTable({
           cells.push(<td key={`empty-${column}`} />);
         column++;
       }
-      if (!heading)
+      if (!heading) {
+        const deferred = parts.some((p) => p.review?.disposition === "deferred");
+        const originals = parts.map((p) => (
+          <div key={p.id}>
+            <pre>{p.content}</pre>
+            {p.review?.disposition === "deferred" && <p>{p.review.reason}</p>}
+            {renderLinks(p)}
+          </div>
+        ));
         cells.push(
           <td key="original" className="library-table-original">
-            <details>
-              <summary>
-                原文与关联
-                {parts.some((p) => p.review?.disposition === "deferred") && (
-                  <span> · 待考</span>
-                )}
-              </summary>
-              {parts.map((p) => (
-                <div key={p.id}>
-                  <pre>{p.content}</pre>
-                  {p.review?.disposition === "deferred" && (
-                    <p>{p.review.reason}</p>
-                  )}
-                  {renderLinks(p)}
-                </div>
-              ))}
-            </details>
+            {qingOffices && layout.calendar_year ? (
+              <YearSources
+                key={parts[0].id}
+                year={layout.calendar_year}
+                count={parts.reduce((n, p) => n + (p.related_claim_count ?? 0), 0)}
+                deferred={deferred}
+              >
+                {originals}
+              </YearSources>
+            ) : (
+              <details>
+                <summary>原文与关联{deferred && <span> · 待考</span>}</summary>
+                {originals}
+              </details>
+            )}
           </td>,
         );
-      else if (order === 0)
+      } else if (order === 0)
         cells.push(
           <th key="original" rowSpan={grouped.size} scope="col">
             原文与关联
@@ -244,7 +287,7 @@ export function LibraryTable({
     <section className="library-table-block" aria-label={table.caption}>
       <p className="library-table-hint">
         {qingOffices
-          ? "公元年按年号对照，月日沿用原历。空栏表示原表未列文字。展开“原文与关联”可核对原文。"
+          ? "公元年按年号对照，月日沿用原历。空栏表示原表未列文字。点“原文与关联”查看原文、人物和事件。"
           : "左右滑动对照各列；点“原文与关联”查看逐字原文和相关条目。"}
       </p>
       <div

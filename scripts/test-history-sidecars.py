@@ -316,6 +316,18 @@ class SourceTests(unittest.TestCase):
             self.assertFalse(S.packet_text_matches_snapshot(raw,dict(para,**change)))
         for bad in [raw.replace('元年','元\t年'),raw.replace('元年','元 年'),raw.replace('\n','\r\n'),raw+'\ufeff','\ufeff'+raw]:
             self.assertFalse(S.packet_text_matches_snapshot(bad,para))
+    def test_qing_reviewed_display_space_keeps_raw_quote(self):
+        raw='丁亥春正月，城虎闌哈達南岡，始建宮室，布教令於部中，禁暴亂，戢盜竊，立法制。六月，攻哲陳部，克山寨，殺寨主阿爾太。命額亦都帥師取把爾達城。太祖攻洞城 城主扎海降。'
+        para=dict(id='qing-shigao-99ab36d27b5e-p000552',book_key='qing-shigao',
+                  source_version='99ab36d27b5e',kind='body',text=raw.replace(' ',''))
+        self.assertTrue(S.packet_text_matches_snapshot(raw,para))
+        self.assertFalse(S.exact_text_with_structural_edges(raw,para['text']))
+        for change in [dict(kind='table'),dict(id='another'),dict(source_version='other'),
+                       dict(book_key='other'),dict(text=para['text'].replace('城城','城，城'))]:
+            self.assertFalse(S.packet_text_matches_snapshot(raw,dict(para,**change)))
+        for altered in [raw.replace(' ','  '),raw.replace(' ','\t'),raw.replace('虎','虍')]:
+            self.assertFalse(S.packet_text_matches_snapshot(altered,para))
+
     def test_ming_annotation_space_transform_does_not_relax_raw_quotes(self):
         para = dict(id='mingshi-2f603db3d81e-p000472', book_key='mingshi',
                     source_version='2f603db3d81e', kind='annotation', text='↑ 太祖年原作二十四。')

@@ -348,6 +348,28 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
             if v == 197 and year == 1660:
                 assert '朱之錫回任' in parts[5]
                 entry['calendar_note'] = '湖广栏末句「十二月，朱之錫回任」指他回任河道总督。朱之锡本传记载他守丧后复职，次年本表也将他列在总河栏。'
+            if v == 197 and year == 1684:
+                # The final cell runs two offices together. Move only the
+                # annotation, keeping every original code point addressable.
+                assert parts[8:10] == ['邵甘','靳輔十二月戊戌罷。丙午，徐旭齡漕運總督。']
+                i,a,b = fragments[-1]
+                assert i == 8 and raw[a:b] == parts[9]
+                fragments[-1:] = [[8,a,a+2],[7,a+2,b]]
+                entry['calendar_note'] = '原表把「十二月戊戌罷」以下文字排在靳辅名后。对照《清史稿》另一排印本和次年任官，罢职的是邵甘，接任漕运总督的是徐旭龄。此处将小注归入总漕栏，靳辅仍列总河。'
+            if v == 197 and year == 1668:
+                entry['calendar_note'] += ' 甘文焜调任云贵总督，本表和直隶巡抚栏记十二月己卯，《圣祖本纪》作癸酉。'
+            if v == 197 and year == 1670:
+                entry['calendar_note'] = '金光祖由广西巡抚升任两广总督，本表记二月癸巳，《圣祖本纪》和广西巡抚栏均作癸酉。'
+            if v == 197 and year == 1674:
+                entry['calendar_note'] = '福建栏「被幽」指范承谟被拘禁。《圣祖本纪》记耿精忠起兵后拘禁了范承谟。'
+            if v == 197 and year == 1676:
+                entry['calendar_note'] = '据郎廷相本传，郎廷佐去世后，弟弟郎廷相接任福建总督。年表记七月戊申，《圣祖本纪》作庚子。'
+            if v == 197 and year == 1678:
+                entry['calendar_note'] = '郎廷相被免、姚启圣接任，年表分记为五月己酉、癸丑，《圣祖本纪》把两事都记在五月戊申。'
+            if v == 197 and year == 1688:
+                entry['calendar_note'] = '两江栏的傅拉塔，本传写作傅腊塔。湖广总督一职在三月裁撤，九月恢复。'
+            if v == 197 and year == 1692:
+                entry['calendar_note'] = '接替靳辅出任河道总督的于成龙字振甲，与先前任两江总督、字北溟的于成龙是两个人。年表记交接在十二月壬子，《圣祖本纪》列在壬午条下。'
             year += 1
     assert year == last+1
 

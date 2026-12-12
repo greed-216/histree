@@ -108,6 +108,13 @@ const ministryTemplateRows = new Set([
   "qing-shigao-99ab36d27b5e-p017546",
 ]);
 
+// The same official appears in both halves of the table. His biography
+// (p023727–p023731) gives his name and the corresponding appointments.
+const peiRows = new Set([
+  "qing-shigao-99ab36d27b5e-p017350",
+  "qing-shigao-99ab36d27b5e-p017364",
+]);
+
 /** A lower-volume row contains up to three years but has one source and link set. */
 function MinistryTable({
   paragraphs,
@@ -175,6 +182,11 @@ function MinistryTable({
             (col) => fragments(col).length,
           );
           const hideBraces = ministryTemplateRows.has(p.id);
+          const restorePei = peiRows.has(p.id) && p.content.includes("裴�度");
+          // One code point for one code point. Keep p intact for source links.
+          const reading = restorePei
+            ? { ...p, content: p.content.replaceAll("裴�度", "裴幰度") }
+            : p;
           const content = (col: number) => {
             const parts = fragments(col);
             return parts.length ? (
@@ -187,10 +199,10 @@ function MinistryTable({
                   id={f === anchor ? "paragraph-" + p.id : undefined}
                 >
                   <Fragment
-                    paragraph={p}
+                    paragraph={reading}
                     start={f[1]}
                     end={f[2]}
-                    query={needle}
+                    query={restorePei ? needle.replaceAll("�", "幰") : needle}
                     hideBraces={hideBraces}
                   />
                 </span>
@@ -224,6 +236,11 @@ function MinistryTable({
                   </div>
                 </YearSources>
               </div>
+              {restorePei && (
+                <p className="library-table-note">
+                  “裴幰度”的“幰”字据本书《裴幰度传》补。底本缺字，见“原文与关联”。
+                </p>
+              )}
               {hideBraces && (
                 <p className="library-table-note">
                   本行人名后的残留花括号已略去，可在“原文与关联”中核对原貌。

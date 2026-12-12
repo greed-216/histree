@@ -384,6 +384,16 @@ describe('Qing ministries', () => {
     expect(p('17832').calendar_note).toContain('1729年');
   });
 
+  it('distinguishes provincial offices from river and grain transport duties', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('17822')).toContain('沈廷正');
+    expect(note('17822')).toContain('齐苏勒');
+    expect(note('17836')).toContain('補熙補');
+    expect(note('17838')).toContain('查克丹');
+    expect(note('17848')).toContain('陕甘');
+    expect(note('17849')).toContain('次日任命方观承');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

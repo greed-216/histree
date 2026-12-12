@@ -115,12 +115,30 @@ const peiRows = new Set([
   "qing-shigao-99ab36d27b5e-p017364",
 ]);
 
-// The two ministries share the same printed name. See the transfer in
-// p017532, the next incumbent in p017507 and Li Zonghan's biography p026167.
-const liZonghanRows = new Set([
-  "qing-shigao-99ab36d27b5e-p017504",
-  "qing-shigao-99ab36d27b5e-p017505",
-  "qing-shigao-99ab36d27b5e-p017506",
+// A note belongs to one physical column, including the year offset in lower volumes.
+// Keep the cell, search offsets and source excerpt unchanged.
+const liZonghanNote = {
+  column: 34,
+  text: "工部漢左侍郎一栏原作“李宗昉”。据《李宗瀚传》，李宗瀚道光八年任工部侍郎，十一年因父丧离任，与本表前后记载相合。此处应指李宗瀚，户部右侍郎仍是李宗昉。",
+};
+const ministryNotes = new Map([
+  ["qing-shigao-99ab36d27b5e-p017504", liZonghanNote],
+  ["qing-shigao-99ab36d27b5e-p017505", liZonghanNote],
+  ["qing-shigao-99ab36d27b5e-p017506", liZonghanNote],
+  [
+    "qing-shigao-99ab36d27b5e-p017537",
+    {
+      column: 28,
+      text: "福济的职名原作“左都御史”。他前面的花沙纳和后面的和淳都列在满左副都御史栏，同年满左都御史另列特登额、文庆。这里疑脱一个“副”字。",
+    },
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017543",
+    {
+      column: 20,
+      text: "户部汉右侍郎栏把“十二月乙未遷。何桂清戶部右侍郎。”连写了两遍。对照兵部同日的迁职记录，应是同一次调任。",
+    },
+  ],
 ]);
 
 /** A lower-volume row contains up to three years but has one source and link set. */
@@ -189,6 +207,7 @@ function MinistryTable({
           const starts = (lower ? [0, 11, 22] : [0]).filter(
             (col) => fragments(col).length,
           );
+          const note = ministryNotes.get(p.id);
           const hideBraces = ministryTemplateRows.has(p.id);
           const restorePei = peiRows.has(p.id) && p.content.includes("裴�度");
           // One code point for one code point. Keep p intact for source links.
@@ -290,10 +309,8 @@ function MinistryTable({
                               );
                             })}
                           </dl>
-                          {liZonghanRows.has(p.id) && cols.includes(34) && (
-                            <p className="library-table-note">
-                              工部漢左侍郎一栏原作“李宗昉”。据《李宗瀚传》，李宗瀚道光八年任工部侍郎，十一年因父丧离任，与本表前后记载相合。此处应指李宗瀚，户部右侍郎仍是李宗昉。
-                            </p>
+                          {note && cols.includes(note.column) && (
+                            <p className="library-table-note">{note.text}</p>
                           )}
                         </section>
                       ))}

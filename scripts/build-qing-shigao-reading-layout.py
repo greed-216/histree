@@ -1,4 +1,4 @@
-"""Build display-only Qing titles and checked Grand Secretariat and Grand Council tables from the selected EPUB."""
+"""Build display-only Qing titles and checked office tables from the selected EPUB."""
 import argparse
 import gzip
 import json
@@ -32,12 +32,16 @@ def numeral(n):
             (digits[ones] if ones else ''))
 
 
-def calendar(year, original):
+def cycle_for(year):
+    return '甲乙丙丁戊己庚辛壬癸'[(year-4) % 10] + '子丑寅卯辰巳午未申酉戌亥'[(year-4) % 12]
+
+
+def calendar(year, original, variants=VARIANTS):
     era, start = next(pair for pair in reversed(ERAS) if pair[1] <= year)
-    cycle = '甲乙丙丁戊己庚辛壬癸'[(year-4) % 10] + '子丑寅卯辰巳午未申酉戌亥'[(year-4) % 12]
+    cycle = cycle_for(year)
     expected = era + ('元' if year == start else numeral(year-start+1)) + '年' + cycle
-    if year in VARIANTS:
-        assert original == VARIANTS[year]
+    if year in variants:
+        assert original == variants[year]
         return dict(calendar_year=year, calendar_note=(
             '原表作「道光九月己丑」，依前后年次及干支，疑为道光九年。' if year == 1829 else
             f'原表作「{original}」，按年号推算干支应为{cycle}。'))
@@ -86,7 +90,7 @@ def council_rows(v, rows, ps, grid, positions, text, sections, tables, paragraph
             year, count, col = year + 1, 0, 0
             era, start = next(pair for pair in reversed(ERAS) if pair[1] <= year)
             label = ('元' if year == start else numeral(year-start+1)) + '年'
-            cycle = '甲乙丙丁戊己庚辛壬癸'[(year-4) % 10] + '子丑寅卯辰巳午未申酉戌亥'[(year-4) % 12]
+            cycle = cycle_for(year)
             expected = (era if year in (start, first) else '') + label + cycle
             assert ''.join(original.split('〈')[0].split()) == expected, (p['id'], expected, original)
             # Treat the year as a row heading while keeping its original colspan.
@@ -103,6 +107,84 @@ def council_rows(v, rows, ps, grid, positions, text, sections, tables, paragraph
     assert year == last and count
 
 
+# Each reign has two parallel volumes. The second repeats the year and nine
+# office columns three times per physical row, separated by blank cells.
+MINISTRIES = [(1644,1661),(1662,1722),(1723,1735),(1736,1795),(1796,1820),
+              (1821,1850),(1851,1861),(1862,1874),(1875,1900)]
+MINISTRY_VARIANTS = {(181,1692):'康熙三十一年任申',(185,1760):'乾隆二十五年庚寅',
+                      (185,1763):'乾隆二十八年辛未',(185,1791):'乾隆五十六年戊申',
+                      (185,1792):'乾隆五十七年己酉'}
+
+
+def ministry_rows(v, rows, ps, grid, positions, text, sections, tables, paragraphs, first, last):
+    tid = f'qing-shigao-v{v}'
+    lower = v % 2
+    width = 32 if lower else 37
+    starts = [0,11,22] if lower else [0]
+    assert len(rows) == len(ps) == len(grid)
+    caption = '部院大臣年表' + numeral((v-178)//2+1) + ('下' if lower else '上')
+    tables[tid] = dict(id=tid, section_id=sections[v]['id'], columns=width, rows=grid,
+                       caption=f'{caption} · {first}—{last}年', header_paragraph_ids=[ps[0]['id']])
+    year = first
+    for i,(p,r) in enumerate(zip(ps,rows)):
+        loc = p['locator']
+        original = text[loc['char_start']:loc['char_end']]
+        assert original == r['text'] and loc['element_paths'] == r['element_paths']
+        assert M.sha(original.encode()) == loc['raw_excerpt_sha256']
+        assert p['section_id'] == sections[v]['id']
+        spans = [[j,1,1] for j in range(width)]
+        if v == 178 and i == 7:
+            spans[28:30] = [[28,2,1]]
+        assert [c[:3] for c in grid[i]] == spans
+        cells, fragments, covered = [''] * width, [], set()
+        for f in r['cell_fragments']:
+            ri,ci = positions[f['path']]
+            assert ri == i
+            col = grid[i][ci][0]
+            a,b = f['start'],f['end']
+            cells[col] += original[a:b].strip()
+            fragments.append([ci,a,b])
+            covered.update(range(a,b))
+        assert all(ch.isspace() or k in covered for k,ch in enumerate(original))
+        entry = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid,
+                     row_index=i, fragments=fragments)
+        paragraphs[p['id']] = entry
+        if lower:
+            assert cells[10] == cells[21] == ''
+        if not i:
+            if lower:
+                heads = ['','理藩院尚書','理藩院侍郎','理藩院侍郎',
+                         '都察院滿左都御史','都察院漢左都御史',
+                         '都察院滿左副都御史','都察院滿左副都御史',
+                         '都察院漢左副都御史','都察院漢左副都御史']
+                if v == 179:
+                    heads[4:7] = ['都察院承政、滿左都御史','都察院承政、漢左都御史','都察院參政、滿左副都御史']
+                assert cells == heads + [''] + heads + [''] + heads, (v,cells)
+            else:
+                offices = '吏戶禮兵刑工'
+                assert cells == [''] + [dept+'部'+kind+'尚書' for dept in offices for kind in '滿漢'] + [
+                    dept+'部'+kind+('' if v==178 else side)+'侍郎'
+                    for dept in offices for side in '左右' for kind in '滿漢']
+            continue
+        entry['calendar_year'] = year
+        notes = []
+        for col in starts:
+            if year > last:
+                assert i == len(rows)-1 and col and not any(cells[col:])
+                break
+            original_year = cells[col]
+            variant = MINISTRY_VARIANTS.get((v,year))
+            if variant:
+                assert original_year == variant
+                notes.append(f'原表作「{variant}」，按年号推算干支应为{cycle_for(year)}。')
+            else:
+                calendar(year,original_year,variants={})
+            year += 1
+        if notes:
+            entry['calendar_note'] = ''.join(notes)
+    assert year == last+1
+
+
 def build():
     meta = json.loads(INDEX.read_text())
     source = meta['inputs'][0]
@@ -114,7 +196,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {v: [] for v in range(174, 178)}
+    selected = {v: [] for v in range(174, 196)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -132,7 +214,8 @@ def build():
                  for k,name,_,a,b in DIVISIONS] + [dict(id='appendix',title='附录')]
     tables, paragraphs = {}, {}
     with ZipFile(ROOT/source['source_file']) as z:
-        for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911)]:
+        for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911),
+                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196))]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
@@ -145,6 +228,9 @@ def build():
             # The source members end with a cell-free <tr>. Never discard an empty cell.
             if grid[-1] == []:
                 grid.pop()
+            if 178 <= v <= 195:
+                ministry_rows(v, rows, ps, grid, positions, text, sections, tables, paragraphs, first, last)
+                continue
             if v in (176, 177):
                 assert width == 2
                 council_rows(v, rows, ps, grid, positions, text, sections, tables, paragraphs, first, last)

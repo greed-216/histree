@@ -324,6 +324,51 @@ const ministryNotes = new Map<string, { column: number; text: string }[]>([
       },
     ],
   ],
+  [
+    "qing-shigao-99ab36d27b5e-p017629",
+    [
+      {
+        column: 1,
+        text: "设立外务部的日期，表头写六月癸丑。本栏五人的任命都写六月癸卯，卷二十四《德宗本纪》也把改设外务部与五人任命记在癸卯。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017632",
+    [
+      {
+        column: 20,
+        text: "此栏记徐寿朋在光绪二十九年五月去世。《清史列传》卷六十三记在光绪二十七年九月，两书记载不同。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017633",
+    [
+      {
+        column: 17,
+        text: "理藩院尚书一栏的三条记载疑迟列一年。上年刑部已列奎俊为尚书，《德宗实录》光绪二十九年八月也记他从理藩院调任刑部。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017635",
+    [
+      {
+        column: 31,
+        text: "户部汉左侍郎栏的“张邦瑞”应为陈邦瑞。上年本栏及《光绪朝上谕档》次年正月十七日的名单都写陈邦瑞。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017637",
+    [
+      {
+        column: 4,
+        text: "本表把官制调整及各部任命记在九月乙卯。卷二十四《德宗本纪》记九月甲寅下诏更定官制。诏令与任命分开看。",
+      },
+    ],
+  ],
 ]);
 
 /** A lower-volume row contains up to three years but has one source and link set. */
@@ -348,10 +393,11 @@ function MinistryTable({
         .join("")
         .trim(),
     );
-  const hasHeader = paragraphs.some((p) => p.id === heading.id);
+  // The paged paragraph carries its links count. The layout header contains only source text.
+  const visibleHeader = paragraphs.find((p) => p.id === heading.id);
   return (
     <section className="library-ministries" aria-label={table.caption}>
-      <h3 id={hasHeader ? "paragraph-" + heading.id : undefined}>
+      <h3 id={visibleHeader ? "paragraph-" + heading.id : undefined}>
         {table.caption}
       </h3>
       <p className="library-table-hint">
@@ -378,7 +424,7 @@ function MinistryTable({
           query={query}
         />
       </details>
-      {reform && hasHeader && renderLinks(heading)}
+      {reform && visibleHeader && renderLinks(visibleHeader)}
       {paragraphs
         .filter((p) => !p.table_row!.is_header)
         .map((p) => {

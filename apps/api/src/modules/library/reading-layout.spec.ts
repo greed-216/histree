@@ -394,6 +394,16 @@ describe('Qing ministries', () => {
     expect(note('17849')).toContain('次日任命方观承');
   });
 
+  it('keeps different accounts of Qianlong appointments visible by year', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('17863')).toContain('鄂弼');
+    expect(note('17868')).toContain('三月丙戌');
+    expect(note('17876')).toContain('四十四年才去世');
+    expect(note('17879')).toContain('图思德');
+    expect(note('17887')).toContain('读作书麟');
+    expect(note('17895')).toContain('十月甲申革');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

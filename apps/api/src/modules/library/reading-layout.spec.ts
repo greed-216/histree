@@ -331,6 +331,29 @@ describe('Qing ministries', () => {
     expect(labels(1911).at(-1)).toBe('理藩部副大臣');
   });
 
+  it('binds all provincial appointments to the current header, including blank offices', () => {
+    for (let v = 197; v <= 208; v++) {
+      const slot = (v-197)%4;
+      const from = v === 205 ? 1662 : [1644,1736,1796,1851][slot];
+      const to = [1735,1795,1850,1911][slot];
+      const rows = Object.values(layout.paragraphs).filter(p =>
+        p.table_id.startsWith('qing-shigao-v'+v+'-') && p.row_index);
+      expect(rows.map(r=>r.calendar_year)).toEqual(Array.from({length:to-from+1},(_,i)=>from+i));
+      for (const r of rows) {
+        const t = layout.tables[r.table_id];
+        expect(t.column_labels).toHaveLength(t.columns);
+        expect(r.fragments.every(([i]) => i < t.rows[r.row_index].length)).toBe(true);
+        expect(t.rows[r.row_index][0][0]).toBe(v===197 || v===201 ? 1 : 0);
+      }
+    }
+    const row = layout.paragraphs[key+'p017652'];
+    expect(row.fragments.map(f=>f[0])).toEqual([1,2,3,4,5,6,7]);
+    expect(layout.tables[row.table_id].column_labels![2]).toBe('淮揚');
+    expect(layout.tables['qing-shigao-v197-1646'].column_labels!.slice(-2)).toEqual(['淮揚','總河']);
+    expect(layout.tables['qing-shigao-v204-1875'].column_labels![9]).toBe('臺灣');
+    expect(layout.tables['qing-shigao-v204-1909'].column_labels).not.toContain('臺灣');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

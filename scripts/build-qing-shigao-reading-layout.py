@@ -245,6 +245,92 @@ def reform_rows(rows, ps, grid, positions, text, section, tables, paragraphs):
                                header_paragraph_ids=[p['id']])
 
 
+# In the first governor and governor-general tables every year has its own
+# heading. Later volumes repeat the heading at the start of a reign.
+PROVINCES = [(v, *([(1644,1735),(1736,1795),(1796,1850),(1851,1911)][(v-197)%4]
+                    if v != 205 else (1662,1735))) for v in range(197,209)]
+PROVINCE_VARIANTS = {
+    (197,1668): '康熙七月戊申',
+    (200,1874): '同治十三年丙戌',
+    (204,1889): '光緒十五年乙丑',
+    (206,1781): '乾隆四十六月辛丑',
+    (207,1798): '嘉慶三年戊子',
+}
+
+
+def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraphs, first, last):
+    paired = v in (197,201)
+    assert len(ps) == len(rows) == len(grid)
+    if paired:
+        starts = list(range(0, len(rows), 2))
+    else:
+        starts = [0] + [y-first+k for k,y in enumerate([start for _,start in ERAS if first < start <= last],1)]
+    kind = ['总督、河督与漕督','巡抚','将军、都统与大臣'][(v-197)//4]
+    year = first
+    for start,end in zip(starts,starts[1:]+[len(rows)]):
+        size = end-start-1
+        assert size == 1 if paired else size > 0
+        tid = f'qing-shigao-v{v}-{year}'
+        view = []
+        period = str(year) if paired else f'{year}—{year+size-1}'
+        for idx in range(start,end):
+            p,r = ps[idx],rows[idx]
+            loc = p['locator']
+            raw = text[loc['char_start']:loc['char_end']]
+            assert raw == r['text'] and loc['element_paths'] == r['element_paths']
+            assert M.sha(raw.encode()) == loc['raw_excerpt_sha256'] and p['section_id'] == section['id']
+            offset = int(paired and idx != start)
+            cells = grid[idx]
+            assert [c[:3] for c in cells] == [[j,1,2 if paired and j == 0 else 1]
+                for j in range(offset,24 if v == 197 and offset and 1649 <= year <= 1651 else 25)]
+            parts = [''] * 25
+            fragments, covered = [], set()
+            for f in r['cell_fragments']:
+                ri,ci = positions[f['path']]
+                a,b = f['start'], f['end']
+                assert ri == idx
+                parts[ci+offset] += raw[a:b].strip()
+                fragments.append([ci,a,b])
+                covered.update(range(a,b))
+            assert all(ch.isspace() or k in covered for k,ch in enumerate(raw))
+            entry = dict(content_sha256=loc['raw_excerpt_sha256'],table_id=tid,
+                         row_index=idx-start,fragments=fragments)
+            paragraphs[p['id']] = entry
+            if idx == start:
+                width = max(i for i,s in enumerate(parts) if s)+1
+                labels = parts[:width]
+                assert all(labels[1:]) and bool(labels[0]) == paired
+                labels[0] = labels[0] or '年分'
+                if v == 197 and year == 1646:
+                    assert labels[5:] == ['總河','淮揚']
+                    labels[5:] = ['淮揚','總河']
+                    entry['calendar_note'] = '原表末两栏题为总河、淮扬。前后两年均由王文奎督淮扬、杨方兴督河道，依此对调栏题排读。'
+                tables[tid] = dict(id=tid,section_id=section['id'],columns=width,rows=view,
+                    caption=f'疆臣年表 · {kind} · {period}年',column_labels=labels,header_paragraph_ids=[p['id']])
+            elif v == 197 and year == 1645:
+                assert labels[1] == '天津' and '總督淮揚' in parts[1] and parts[7] == '楊方興' and not parts[8]
+                # Keep the missing first column empty. The original text and
+                # excerpt offsets remain unchanged.
+                fragments[:] = [[ci+1,a,b] for ci,a,b in fragments]
+                entry['calendar_note'] = '原表首条写王文奎总督淮扬，却排在天津栏。依七条记载中的辖区及前后年总河任官，天津留空，其余依次右移一栏。'
+            assert not any(parts[width:]) and all(i < width-offset for i,_,_ in fragments)
+            view.append(cells[:width-offset])
+            if idx == start:
+                continue
+            original = labels[0] if paired else parts[0]
+            variant = PROVINCE_VARIANTS.get((v,year))
+            if variant:
+                assert original.startswith(variant)
+                if '月' in variant:
+                    entry.update(calendar_year=year,calendar_note=f'原表作「{variant}」，据前后年次及干支，按「{variant.replace("月","年")}」排读。')
+                else:
+                    entry.update(calendar(year,variant,{year:variant}))
+            else:
+                entry.update(calendar(year,original,{}))
+            year += 1
+    assert year == last+1
+
+
 def build():
     meta = json.loads(INDEX.read_text())
     source = meta['inputs'][0]
@@ -256,7 +342,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {v: [] for v in range(174, 197)}
+    selected = {v: [] for v in range(174, 209)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -275,7 +361,7 @@ def build():
     tables, paragraphs = {}, {}
     with ZipFile(ROOT/source['source_file']) as z:
         for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911),
-                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911)]:
+                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911), *PROVINCES]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
@@ -288,6 +374,10 @@ def build():
             # The source members end with a cell-free <tr>. Never discard an empty cell.
             if grid[-1] == []:
                 grid.pop()
+            if 197 <= v <= 208:
+                assert width == 25
+                province_rows(v, rows, ps, grid, positions, text, sections[v], tables, paragraphs, first, last)
+                continue
             if v == 196:
                 assert width == 60
                 reform_rows(rows, ps, grid, positions, text, sections[v], tables, paragraphs)

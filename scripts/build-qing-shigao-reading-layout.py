@@ -185,6 +185,66 @@ def ministry_rows(v, rows, ps, grid, positions, text, sections, tables, paragrap
     assert year == last+1
 
 
+def reform_rows(rows, ps, grid, positions, text, section, tables, paragraphs):
+    '''The seven headings in vol. 196 each span their first data row.'''
+    assert len(rows) == len(ps) == len(grid) == 18
+    # The EPUB pads all rows to 60 columns. Retain blanks inside each era's offices.
+    for start, first, count, width in [(0,1901,2,51), (3,1903,2,54), (6,1905,1,60),
+                                       (8,1906,3,39), (12,1909,1,39),
+                                       (14,1910,1,40), (16,1911,1,24)]:
+        tid = f'qing-shigao-v196-{first}'
+        last = first + count - 1
+        period = str(first) if count == 1 else f'{first}—{last}'
+        view = []
+        for i in range(count+1):
+            idx = start+i
+            p, r = ps[idx], rows[idx]
+            loc = p['locator']
+            original = text[loc['char_start']:loc['char_end']]
+            assert original == r['text'] and loc['element_paths'] == r['element_paths']
+            assert M.sha(original.encode()) == loc['raw_excerpt_sha256']
+            assert p['section_id'] == section['id']
+            offset = int(i == 1)
+            assert [c[:3] for c in grid[idx]] == [
+                [j,1,2 if i == j == 0 else 1] for j in range(offset,60)]
+            view.append(grid[idx][:width-offset])
+            fragments, covered = [], set()
+            cells = [''] * width
+            for f in r['cell_fragments']:
+                ri, ci = positions[f['path']]
+                assert ri == idx and ci + offset < width
+                a, b = f['start'], f['end']
+                cells[ci+offset] += original[a:b].strip()
+                fragments.append([ci,a,b])
+                covered.update(range(a,b))
+            assert all(ch.isspace() or k in covered for k,ch in enumerate(original))
+            entry = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid,
+                         row_index=i, fragments=fragments)
+            paragraphs[p['id']] = entry
+            if i != 1:
+                calendar(first+max(i-1,0), cells[0].split('，')[0], variants={})
+            if i:
+                entry['calendar_year'] = first+i-1
+                continue
+            labels = cells.copy()
+            if first == 1903:
+                assert labels[33] == labels[35] == '禮部漢右侍郎'
+                labels[33] = '禮部漢左侍郎'
+                entry['calendar_note'] = '礼部两栏都写作汉右侍郎。李绂藻所在的一栏，参照前后的官职次序和光绪三十一年表头，按汉左侍郎排读。'
+            elif first == 1905:
+                assert labels[56:] == ['都察院滿左都御史']*2 + ['都察院漢左都御史']*2
+                labels[56:] = [s.replace('左都','左副都') for s in labels[56:]]
+                entry['calendar_note'] = '末四栏原题左都御史。依据本行台布任左副都御史的小注和上年四栏的任职者，补“副”字。'
+            elif first == 1906:
+                assert labels[3:5] == ['外務部尚書','民政部尚書'] and not labels[-1]
+                labels[4:] = ['吏部尚書', *labels[4:-1]]
+                entry['calendar_note'] = '原表漏列吏部尚书。依据鹿传霖任吏部尚书、徐世昌任民政部尚书的小注和宣统元年表头，在外务部与民政部之间补入此栏。'
+            assert all(labels)
+            tables[tid] = dict(id=tid, section_id=section['id'], columns=width, rows=view,
+                               caption=f'部院大臣年表十 · {period}年', column_labels=labels,
+                               header_paragraph_ids=[p['id']])
+
+
 def build():
     meta = json.loads(INDEX.read_text())
     source = meta['inputs'][0]
@@ -196,7 +256,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {v: [] for v in range(174, 196)}
+    selected = {v: [] for v in range(174, 197)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -215,7 +275,7 @@ def build():
     tables, paragraphs = {}, {}
     with ZipFile(ROOT/source['source_file']) as z:
         for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911),
-                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196))]:
+                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911)]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
@@ -228,6 +288,10 @@ def build():
             # The source members end with a cell-free <tr>. Never discard an empty cell.
             if grid[-1] == []:
                 grid.pop()
+            if v == 196:
+                assert width == 60
+                reform_rows(rows, ps, grid, positions, text, sections[v], tables, paragraphs)
+                continue
             if 178 <= v <= 195:
                 ministry_rows(v, rows, ps, grid, positions, text, sections, tables, paragraphs, first, last)
                 continue

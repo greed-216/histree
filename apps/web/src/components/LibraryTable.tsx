@@ -129,6 +129,22 @@ const guiquanNote = {
   column: 23,
   text: "礼部满右侍郎栏写作“全桂”。据《德宗实录》卷九十五，光绪五年五月调任此职的是桂全。次年八月，他转任左侍郎，左栏也写作“桂全”。",
 };
+const enChengNote = {
+  column: 1,
+  text: "吏部尚书栏的“恩壽”应为恩承。光绪十年，刑部栏记恩承八月乙酉调离，正合本栏任命日期。卷四百四十的恩承传记他由刑部调吏部，次年入阁。",
+};
+const wangNote = {
+  column: 34,
+  text: "工部侍郎汪鸣銮，本栏写作“汪鳴鸞”。光绪二十一年的工部、吏部两栏和卷四百四十二本传都写作“汪鳴鑾”。",
+};
+const qingAnNote = {
+  column: 31,
+  text: "清安由工部调刑部，两栏都记二月甲申，年份相差一年。刑部列在光绪十五年，工部列在十六年。卷一百九十五记前任贵恒在十六年二月壬午升任左都御史，与《德宗实录》所记任免先后相合。",
+};
+const zhiYanNote = {
+  column: 35,
+  text: "本栏的“志和”疑为志颜。《德宗实录》记光绪十九年九月调工部右侍郎志颜为理藩院左侍郎，由英年代理原职。",
+};
 const ministryNotes = new Map<string, { column: number; text: string }[]>([
   ["qing-shigao-99ab36d27b5e-p017504", [liZonghanNote]],
   ["qing-shigao-99ab36d27b5e-p017505", [liZonghanNote]],
@@ -213,6 +229,53 @@ const ministryNotes = new Map<string, { column: number; text: string }[]>([
   ],
   ["qing-shigao-99ab36d27b5e-p017592", [guiquanNote]],
   ["qing-shigao-99ab36d27b5e-p017593", [guiquanNote]],
+  ["qing-shigao-99ab36d27b5e-p017597", [enChengNote]],
+  ["qing-shigao-99ab36d27b5e-p017598", [enChengNote]],
+  ["qing-shigao-99ab36d27b5e-p017601", [{ ...wangNote, column: 36 }]],
+  ["qing-shigao-99ab36d27b5e-p017602", [qingAnNote, wangNote]],
+  [
+    "qing-shigao-99ab36d27b5e-p017603",
+    [{ ...qingAnNote, column: 35 }, wangNote],
+  ],
+  ["qing-shigao-99ab36d27b5e-p017604", [wangNote]],
+  ["qing-shigao-99ab36d27b5e-p017605", [wangNote, zhiYanNote]],
+  [
+    "qing-shigao-99ab36d27b5e-p017606",
+    [
+      {
+        column: 8,
+        text: "许庚身去世，本表记十二月庚戌，卷一百七十七《军机大臣年表》记十一月。",
+      },
+      wangNote,
+      zhiYanNote,
+    ],
+  ],
+  ["qing-shigao-99ab36d27b5e-p017607", [wangNote]],
+  [
+    "qing-shigao-99ab36d27b5e-p017608",
+    [
+      {
+        column: 16,
+        text: "汪鸣銮调任吏部右侍郎，本表吏部、工部两栏均列在光绪二十一年六月。卷四百四十二本传把调任写在二十年事下。两处都记他在二十一年被革职。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017622",
+    [
+      {
+        column: 4,
+        text: "贵恒由刑部升任左都御史，本表记光绪十六年二月壬午。上卷刑部右侍郎栏也记二月壬午，却列在十五年。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017623",
+    [
+      { ...zhiYanNote, column: 2 },
+      { ...zhiYanNote, column: 13 },
+    ],
+  ],
 ]);
 
 /** A lower-volume row contains up to three years but has one source and link set. */

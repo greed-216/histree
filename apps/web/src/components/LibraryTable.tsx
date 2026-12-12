@@ -7,13 +7,21 @@ function Fragment({
   start,
   end,
   query,
+  hideBraces = false,
 }: {
   paragraph: LibraryParagraph;
   start: number;
   end: number;
   query: string;
+  hideBraces?: boolean;
 }) {
   const points = Array.from(paragraph.content);
+  // Keep the original code point indices for quotes, marks and later cells.
+  if (hideBraces) {
+    for (let i = start; i < end; i++) {
+      if (points[i] === "}") points[i] = "";
+    }
+  }
   const ranges: Array<[number, number]> = [];
   if (query)
     for (let offset = 0; offset < paragraph.content.length; ) {
@@ -92,6 +100,14 @@ type TableProps = {
   renderLinks: (paragraph: LibraryParagraph) => ReactNode;
 };
 
+// Stray template delimiters after names in the selected EPUB. Never change
+// the original paragraph used for source dialogs or matching.
+const ministryTemplateRows = new Set([
+  "qing-shigao-99ab36d27b5e-p017230",
+  "qing-shigao-99ab36d27b5e-p017277",
+  "qing-shigao-99ab36d27b5e-p017546",
+]);
+
 /** A lower-volume row contains up to three years but has one source and link set. */
 function MinistryTable({
   paragraphs,
@@ -158,6 +174,7 @@ function MinistryTable({
           const starts = (lower ? [0, 11, 22] : [0]).filter(
             (col) => fragments(col).length,
           );
+          const hideBraces = ministryTemplateRows.has(p.id);
           const content = (col: number) => {
             const parts = fragments(col);
             return parts.length ? (
@@ -174,6 +191,7 @@ function MinistryTable({
                     start={f[1]}
                     end={f[2]}
                     query={needle}
+                    hideBraces={hideBraces}
                   />
                 </span>
               ))
@@ -206,6 +224,11 @@ function MinistryTable({
                   </div>
                 </YearSources>
               </div>
+              {hideBraces && (
+                <p className="library-table-note">
+                  本行人名后的残留花括号已略去，可在“原文与关联”中核对原貌。
+                </p>
+              )}
               {row.calendar_note && (
                 <p className="library-table-note">{row.calendar_note}</p>
               )}

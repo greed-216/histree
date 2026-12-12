@@ -338,13 +338,16 @@ function MinistryTable({
   const heading = headers[0];
   const table = heading.table_row!;
   const lower = table.columns === 32;
-  const titles = table.cells.map((_, i) =>
-    table.fragments
-      .filter(([col]) => col === i)
-      .map(([, a, b]) => Array.from(heading.content).slice(a, b).join(""))
-      .join("")
-      .trim(),
-  );
+  const reform = table.table_id.startsWith("qing-shigao-v196-");
+  const titles =
+    table.column_labels ??
+    table.cells.map((_, i) =>
+      table.fragments
+        .filter(([col]) => col === i)
+        .map(([, a, b]) => Array.from(heading.content).slice(a, b).join(""))
+        .join("")
+        .trim(),
+    );
   const hasHeader = paragraphs.some((p) => p.id === heading.id);
   return (
     <section className="library-ministries" aria-label={table.caption}>
@@ -352,11 +355,16 @@ function MinistryTable({
         {table.caption}
       </h3>
       <p className="library-table-hint">
-        {lower
-          ? "原表同一行并列数年。这里分年排读，同一原行共用一组出处。"
-          : "依六部分组。原表未分左右的同名官职按原序并列，跨部合栏单列。"}
+        {reform
+          ? "各部院依当年表头分列，官制变动见年号下方。"
+          : lower
+            ? "原表同一行并列数年。这里分年排读，同一原行共用一组出处。"
+            : "依六部分组。原表未分左右的同名官职按原序并列，跨部合栏单列。"}
         年份按年号对照，月日用原历。破折号表示空栏。
       </p>
+      {reform && table.calendar_note && (
+        <p className="library-table-note">{table.calendar_note}</p>
+      )}
       <details
         open={
           target === heading.id || (!!query && heading.content.includes(query))
@@ -370,6 +378,7 @@ function MinistryTable({
           query={query}
         />
       </details>
+      {reform && hasHeader && renderLinks(heading)}
       {paragraphs
         .filter((p) => !p.table_row!.is_header)
         .map((p) => {
@@ -389,9 +398,11 @@ function MinistryTable({
           const indices = new Map(row.cells.map(([column], i) => [column, i]));
           const fragments = (column: number) =>
             row.fragments.filter(([i]) => i === indices.get(column));
-          const starts = (lower ? [0, 11, 22] : [0]).filter(
-            (col) => fragments(col).length,
-          );
+          const starts = reform
+            ? [0]
+            : (lower ? [0, 11, 22] : [0]).filter(
+                (col) => fragments(col).length,
+              );
           const notes = ministryNotes.get(p.id);
           const hideBraces = ministryTemplateRows.has(p.id);
           const restorePei = peiRows.has(p.id) && p.content.includes("裴�度");
@@ -464,17 +475,40 @@ function MinistryTable({
               {starts.map((base, order) => {
                 const groups: Record<string, number[]> = {};
                 for (const [col, span] of row.cells) {
-                  if (col <= base || col > base + (lower ? 9 : 36)) continue;
-                  const dept =
-                    span > 1 ? "原表合栏" : titles[col].slice(0, lower ? 3 : 2);
+                  if (
+                    col <= base ||
+                    col > base + (lower ? 9 : table.columns - 1)
+                  )
+                    continue;
+                  const dept = reform
+                    ? (titles[col].match(/^.+?[部院]/)?.[0] ?? titles[col])
+                    : span > 1
+                      ? "原表合栏"
+                      : titles[col].slice(0, lower ? 3 : 2);
                   (groups[dept] ??= []).push(col);
                 }
                 return (
                   <section key={base}>
                     <h4>
-                      {content(base)}
+                      {reform && row.row_index === 1
+                        ? titles[0].split("，")[0]
+                        : content(base)}
                       {lower && <small>公元{year + order}年</small>}
                     </h4>
+                    {reform &&
+                      row.row_index === 1 &&
+                      titles[0].includes("，") && (
+                        <p className="mb-3 text-base leading-8">
+                          <Fragment
+                            paragraph={heading}
+                            start={
+                              Array.from(titles[0].split("，")[0]).length + 1
+                            }
+                            end={Array.from(titles[0]).length}
+                            query={query}
+                          />
+                        </p>
+                      )}
                     <div className="library-office-grid">
                       {Object.entries(groups).map(([dept, cols]) => (
                         <section key={dept}>
@@ -526,7 +560,9 @@ export function LibraryTable(props: TableProps) {
   } = props;
   const table = paragraphs[0].table_row!;
   if (
-    /^qing-shigao-v(?:17[89]|18[0-9]|19[0-5])$/.test(table.table_id) &&
+    /^qing-shigao-v(?:17[89]|18[0-9]|19[0-5]|196-19[01]\d)$/.test(
+      table.table_id,
+    ) &&
     headers.length === 1
   )
     return <MinistryTable {...props} />;

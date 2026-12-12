@@ -308,6 +308,29 @@ describe('Qing ministries', () => {
     expect(verifiedHeaders(layout,[table.id],[])).toEqual({});
   });
 
+  it('binds each late Qing office row to its own reform heading and year', () => {
+    const years: number[] = [];
+    for (const [start, width] of [[1901,51],[1903,54],[1905,60],[1906,39],[1909,39],[1910,40],[1911,24]]) {
+      const t = layout.tables['qing-shigao-v196-'+start];
+      expect(t.header_paragraph_ids).toHaveLength(1);
+      expect(t.column_labels).toHaveLength(width);
+      expect(t.rows[0][0].slice(0,3)).toEqual([0,1,2]);
+      expect(t.rows[1][0][0]).toBe(1);
+      for (const r of Object.values(layout.paragraphs)) {
+        if (r.table_id !== t.id || !r.row_index) continue;
+        years.push(r.calendar_year!);
+        expect(t.rows[r.row_index].at(-1)![0]).toBe(width-1);
+        expect(r.fragments.every(([i]) => i < t.rows[r.row_index].length)).toBe(true);
+      }
+    }
+    expect(years).toEqual(Array.from({length:11},(_,i)=>1901+i));
+    const labels = (y: number) => layout.tables['qing-shigao-v196-'+y].column_labels!;
+    expect(labels(1903)[33]).toBe('禮部漢左侍郎');
+    expect(labels(1905)[56]).toBe('都察院滿左副都御史');
+    expect(labels(1906).slice(3,6)).toEqual(['外務部尚書','吏部尚書','民政部尚書']);
+    expect(labels(1911).at(-1)).toBe('理藩部副大臣');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

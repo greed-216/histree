@@ -121,6 +121,10 @@ const liZonghanNote = {
   column: 34,
   text: "工部漢左侍郎一栏原作“李宗昉”。据《李宗瀚传》，李宗瀚道光八年任工部侍郎，十一年因父丧离任，与本表前后记载相合。此处应指李宗瀚，户部右侍郎仍是李宗昉。",
 };
+const heTongyunNote = {
+  column: 20,
+  text: "户部栏的“何彩雲”疑指何彤云。《许乃普传》写作“何彤雲”。咸丰五年、六年，兵部栏也列何彤云。两栏任期有重叠，是否兼任仍待考。",
+};
 const ministryNotes = new Map([
   ["qing-shigao-99ab36d27b5e-p017504", liZonghanNote],
   ["qing-shigao-99ab36d27b5e-p017505", liZonghanNote],
@@ -137,6 +141,29 @@ const ministryNotes = new Map([
     {
       column: 20,
       text: "户部汉右侍郎栏把“十二月乙未遷。何桂清戶部右侍郎。”连写了两遍。对照兵部同日的迁职记录，应是同一次调任。",
+    },
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017546",
+    {
+      column: heTongyunNote.column,
+      text: `熙麟列在户部满右侍郎栏，原文却写“左侍郎”。同年左栏另列瑞麟，后两年熙麟仍在右栏。${heTongyunNote.text}`,
+    },
+  ],
+  ["qing-shigao-99ab36d27b5e-p017547", heTongyunNote],
+  ["qing-shigao-99ab36d27b5e-p017548", heTongyunNote],
+  [
+    "qing-shigao-99ab36d27b5e-p017557",
+    {
+      column: 28,
+      text: "左副都御史栏写作“戴齡”和“雷以誠”。对照卷一百九十，九月丁未转任工部左侍郎的是载龄，五月辛酉转任刑部右侍郎的是雷以諴。两人本传也分别作“載齡”和“雷以諴”。",
+    },
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017580",
+    {
+      column: 27,
+      text: "齐承彦的职名原作“左副都御史”，但他接替的单懋谦和次年接替他的曹毓瑛都列在汉左都御史栏。这里可能多写了一个“副”字。",
     },
   ],
 ]);

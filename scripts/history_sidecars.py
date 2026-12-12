@@ -68,6 +68,13 @@ def packet_text_matches_snapshot(snapshot_text, para, *, unclaimed=False):
     display=para['text']
     exact=snapshot_text[1:] if snapshot_text.startswith('\ufeff') else snapshot_text
     if exact_text_with_structural_edges(exact,display):return True
+    # 卷一丁亥。Only the packet display joins 洞城 and 城主. Raw library
+    # content, archived bytes, source offsets and all quotes remain exact.
+    if (para.get('book_key') == 'qing-shigao' and para.get('kind') == 'body'
+            and para.get('source_version') == '99ab36d27b5e'
+            and para.get('id') == 'qing-shigao-99ab36d27b5e-p000552'
+            and sha(snapshot_text.encode('utf-8')) == 'cd29852ad33b45d43100900bffb5f3a3f5789ce969560350ff6bafdc649dbd80'):
+        return display == snapshot_text.replace('洞城 城主', '洞城城主', 1)
     if (unclaimed and para.get('book_key') == 'sanguozhi'
             and para.get('source_version') == '631314e0fecb' and para.get('kind') == 'body'
             and re.fullmatch(r'sanguozhi-631314e0fecb-p\d{6}', para.get('id', ''))

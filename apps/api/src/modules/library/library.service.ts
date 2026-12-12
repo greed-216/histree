@@ -217,7 +217,8 @@ export class LibraryService {
       [...visibleParagraphs, ...annotationRows].map((p) => [p.id, p]),
     );
     const showEntryLinks =
-      bookKey === 'shishuo-xinyu' && sections[0].kind === 'chapter';
+      bookKey === 'qing-shigao' ||
+      (bookKey === 'shishuo-xinyu' && sections[0].kind === 'chapter');
     const relatedCounts = new Map<unknown, number>();
     if (showEntryLinks && visibleParagraphs.length) {
       const ids = visibleParagraphs.map((p) => p.id);

@@ -544,11 +544,12 @@ export function LibraryReaderPage() {
                       target={target}
                       quote={quote}
                       query={query}
-                      renderLinks={(p) => (
+                      renderLinks={(p) => p.related_claim_count !== 0 && (
                         <ParagraphLinks
                           book={book}
                           section={section}
                           paragraph={p.id}
+                          relatedClaimCount={p.related_claim_count}
                         />
                       )}
                     />

@@ -26,6 +26,17 @@ describe('Library request boundaries', () => {
     mysql.rows.mockRejectedValue(new Error('database failure'));
     await expect(service.sourceLocation('source')).rejects.toThrow('database failure');
   });
+  it('counts visible Qing claims per paragraph including unlinked rows', async () => {
+    const { service, mysql } = fixture();
+    mysql.rows.mockResolvedValueOnce([{ book_key: 'qing-shigao' }])
+      .mockResolvedValueOnce([{ id: 's0175', kind: 'volume' }])
+      .mockResolvedValueOnce([{ id: 'p1' }, { id: 'p2' }]);
+    const optional = jest.fn().mockResolvedValueOnce([]).mockResolvedValueOnce([{ id: 'p1', total: '11' }]);
+    Object.assign(mysql, { structure: { optional } });
+    const page = await service.section('qing-shigao', 's0175');
+    expect(page.paragraphs.map((p) => p.related_claim_count)).toEqual([11, 0]);
+    expect(optional).toHaveBeenLastCalledWith(expect.stringContaining('COUNT(DISTINCT c.id)'), ['qing-shigao', 's0175', 'p1', 'p2']);
+  });
   it('fails visibly when no reading backend is configured', async () => {
     await expect(fixture(false).service.books()).rejects.toMatchObject({ status: 503 });
   });

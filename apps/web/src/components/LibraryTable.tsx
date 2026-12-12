@@ -125,47 +125,94 @@ const heTongyunNote = {
   column: 20,
   text: "户部栏的“何彩雲”疑指何彤云。《许乃普传》写作“何彤雲”。咸丰五年、六年，兵部栏也列何彤云。两栏任期有重叠，是否兼任仍待考。",
 };
-const ministryNotes = new Map([
-  ["qing-shigao-99ab36d27b5e-p017504", liZonghanNote],
-  ["qing-shigao-99ab36d27b5e-p017505", liZonghanNote],
-  ["qing-shigao-99ab36d27b5e-p017506", liZonghanNote],
+const guiquanNote = {
+  column: 23,
+  text: "礼部满右侍郎栏写作“全桂”。据《德宗实录》卷九十五，光绪五年五月调任此职的是桂全。次年八月，他转任左侍郎，左栏也写作“桂全”。",
+};
+const ministryNotes = new Map<string, { column: number; text: string }[]>([
+  ["qing-shigao-99ab36d27b5e-p017504", [liZonghanNote]],
+  ["qing-shigao-99ab36d27b5e-p017505", [liZonghanNote]],
+  ["qing-shigao-99ab36d27b5e-p017506", [liZonghanNote]],
   [
     "qing-shigao-99ab36d27b5e-p017537",
-    {
-      column: 28,
-      text: "福济的职名原作“左都御史”。他前面的花沙纳和后面的和淳都列在满左副都御史栏，同年满左都御史另列特登额、文庆。这里疑脱一个“副”字。",
-    },
+    [
+      {
+        column: 28,
+        text: "福济的职名原作“左都御史”。他前面的花沙纳和后面的和淳都列在满左副都御史栏，同年满左都御史另列特登额、文庆。这里疑脱一个“副”字。",
+      },
+    ],
   ],
   [
     "qing-shigao-99ab36d27b5e-p017543",
-    {
-      column: 20,
-      text: "户部汉右侍郎栏把“十二月乙未遷。何桂清戶部右侍郎。”连写了两遍。对照兵部同日的迁职记录，应是同一次调任。",
-    },
+    [
+      {
+        column: 20,
+        text: "户部汉右侍郎栏把“十二月乙未遷。何桂清戶部右侍郎。”连写了两遍。对照兵部同日的迁职记录，应是同一次调任。",
+      },
+    ],
   ],
   [
     "qing-shigao-99ab36d27b5e-p017546",
-    {
-      column: heTongyunNote.column,
-      text: `熙麟列在户部满右侍郎栏，原文却写“左侍郎”。同年左栏另列瑞麟，后两年熙麟仍在右栏。${heTongyunNote.text}`,
-    },
+    [
+      {
+        column: heTongyunNote.column,
+        text: `熙麟列在户部满右侍郎栏，原文却写“左侍郎”。同年左栏另列瑞麟，后两年熙麟仍在右栏。${heTongyunNote.text}`,
+      },
+    ],
   ],
-  ["qing-shigao-99ab36d27b5e-p017547", heTongyunNote],
-  ["qing-shigao-99ab36d27b5e-p017548", heTongyunNote],
+  ["qing-shigao-99ab36d27b5e-p017547", [heTongyunNote]],
+  ["qing-shigao-99ab36d27b5e-p017548", [heTongyunNote]],
   [
     "qing-shigao-99ab36d27b5e-p017557",
-    {
-      column: 28,
-      text: "左副都御史栏写作“戴齡”和“雷以誠”。对照卷一百九十，九月丁未转任工部左侍郎的是载龄，五月辛酉转任刑部右侍郎的是雷以諴。两人本传也分别作“載齡”和“雷以諴”。",
-    },
+    [
+      {
+        column: 28,
+        text: "左副都御史栏写作“戴齡”和“雷以誠”。对照卷一百九十，九月丁未转任工部左侍郎的是载龄，五月辛酉转任刑部右侍郎的是雷以諴。两人本传也分别作“載齡”和“雷以諴”。",
+      },
+    ],
   ],
   [
     "qing-shigao-99ab36d27b5e-p017580",
-    {
-      column: 27,
-      text: "齐承彦的职名原作“左副都御史”，但他接替的单懋谦和次年接替他的曹毓瑛都列在汉左都御史栏。这里可能多写了一个“副”字。",
-    },
+    [
+      {
+        column: 27,
+        text: "齐承彦的职名原作“左副都御史”，但他接替的单懋谦和次年接替他的曹毓瑛都列在汉左都御史栏。这里可能多写了一个“副”字。",
+      },
+    ],
   ],
+  [
+    "qing-shigao-99ab36d27b5e-p017583",
+    [
+      {
+        column: 23,
+        text: "这一栏仍写灵桂。上年七月，皂保已接任理藩院尚书，灵桂转任礼部尚书。次年此栏又列皂保，灵桂是否曾回任，仍待考。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017589",
+    [
+      {
+        column: 9,
+        text: "崇实去世的日期，本表记十月癸丑，卷二百零八《疆臣年表》记十月庚辰。《德宗实录》卷四十一在癸丑日记朝廷得知死讯、下旨赐恤，卒日仍待考。",
+      },
+    ],
+  ],
+  [
+    "qing-shigao-99ab36d27b5e-p017591",
+    [
+      {
+        column: 30,
+        text: "刑部汉左侍郎栏里，黄倬、冯誉骥的职名都写成了“右侍郎”。据《德宗实录》卷七十一、七十七，四月黄倬调任刑部左侍郎，七月他调往吏部，由冯誉骥接任刑部左侍郎。",
+      },
+      {
+        column: 33,
+        text: "工部满左侍郎栏的“文徵”疑为文澂。卷一百九十五记文澂在同一天调离左副都御史一职，次年本栏也写作“文澂”。",
+      },
+    ],
+  ],
+  ["qing-shigao-99ab36d27b5e-p017592", [guiquanNote]],
+  ["qing-shigao-99ab36d27b5e-p017593", [guiquanNote]],
 ]);
 
 /** A lower-volume row contains up to three years but has one source and link set. */
@@ -234,7 +281,7 @@ function MinistryTable({
           const starts = (lower ? [0, 11, 22] : [0]).filter(
             (col) => fragments(col).length,
           );
-          const note = ministryNotes.get(p.id);
+          const notes = ministryNotes.get(p.id);
           const hideBraces = ministryTemplateRows.has(p.id);
           const restorePei = peiRows.has(p.id) && p.content.includes("裴�度");
           // One code point for one code point. Keep p intact for source links.
@@ -336,8 +383,12 @@ function MinistryTable({
                               );
                             })}
                           </dl>
-                          {note && cols.includes(note.column) && (
-                            <p className="library-table-note">{note.text}</p>
+                          {notes?.map(({ column, text }) =>
+                            cols.includes(column) ? (
+                              <p key={column} className="library-table-note">
+                                {text}
+                              </p>
+                            ) : null,
                           )}
                         </section>
                       ))}

@@ -366,6 +366,14 @@ describe('Qing ministries', () => {
     }
   });
 
+  it('keeps the river governor separate from the 1684 grain transport note', () => {
+    const p = layout.paragraphs[key+'p017730'];
+    expect(layout.tables[p.table_id].column_labels!.slice(-2)).toEqual(['總漕','總河']);
+    expect(p.fragments.slice(-3)).toEqual([[7,80,82],[8,84,86],[7,86,104]]);
+    expect(p.calendar_note).toContain('罢职的是邵甘');
+    expect(layout.paragraphs[key+'p017746'].calendar_note).toContain('振甲');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

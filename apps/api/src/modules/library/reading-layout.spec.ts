@@ -476,6 +476,18 @@ describe('Qing ministries', () => {
     expect(note('18059')).toContain('调往江宁');
   });
 
+  it('explains gaps, appointments and names in the first twenty Kangxi years', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18061')).toContain('江西巡抚');
+    expect(note('18073')).toContain('张德地');
+    expect(note('18083')).toContain('接到消息');
+    expect(note('18085')).toContain('连续五年');
+    expect(note('18089')).toContain('玛祜');
+    expect(note('18095')).toContain('杨雍建');
+    expect(note('18097')).toContain('山西永宁');
+    expect(note('18099')).toContain('同名');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

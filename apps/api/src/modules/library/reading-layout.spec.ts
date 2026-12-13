@@ -463,6 +463,19 @@ describe('Qing ministries', () => {
     expect(note('18021')).toContain('公历1912年');
   });
 
+  it('explains Shunzhi office changes and disputed dates in the provincial governor table', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18025')).toContain('宋权');
+    expect(note('18033')).toContain('三月辛未');
+    expect(note('18041')).toContain('登莱');
+    expect(note('18045')).toContain('正月');
+    expect(note('18053')).toContain('壬寅');
+    expect(note('18053')).toContain('壬申');
+    expect(note('18053')).toContain('卷178');
+    expect(note('18057')).toContain('不再单列');
+    expect(note('18059')).toContain('调往江宁');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

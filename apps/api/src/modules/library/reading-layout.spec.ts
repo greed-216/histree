@@ -429,6 +429,17 @@ describe('Qing ministries', () => {
     expect(note('17954')).toContain('次年才改元咸丰');
   });
 
+  it('preserves Xianfeng dates, acting posts and the vacant southern river column', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('17958')).toContain('舒兴阿');
+    expect(note('17959')).toContain('徐广缙');
+    expect(note('17960')).toContain('两人都遇难');
+    expect(note('17961')).toContain('正月丁卯');
+    expect(note('17964')).toContain('十二月己未');
+    expect(note('17967')).toContain('东纯');
+    expect(note('17968')).toContain('骆秉章');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

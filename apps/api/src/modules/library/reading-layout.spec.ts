@@ -514,6 +514,21 @@ describe('Qing ministries', () => {
     expect(note('18181')).toContain('次年才改元');
   });
 
+  it('keeps Yongzheng corrections distinct from source cells and dated appointments', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18183')).toContain('裴幰度');
+    expect(note('18185')).toContain('直隶总督');
+    expect(note('18187')).toContain('李绂');
+    expect(note('18191')).toContain('钟保是人名');
+    expect(note('18193')).toContain('郭沭');
+    expect(note('18195')).toContain('闰七月');
+    expect(note('18197')).toContain('陳世倕');
+    expect(note('18199')).toContain('梳浙江巡撫');
+    expect(note('18203')).toContain('八月丁卯');
+    expect(note('18207')).toContain('杨馝');
+    expect(note('18207')).toContain('傅德');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

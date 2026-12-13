@@ -440,6 +440,17 @@ describe('Qing ministries', () => {
     expect(note('17968')).toContain('骆秉章');
   });
 
+  it('keeps Tongzhi chronology variants and distinguishes acting appointments', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('17970')).toContain('河东河道');
+    expect(note('17977')).toContain('还没有动身');
+    expect(note('17978')).toContain('七月');
+    expect(note('17980')).toContain('没有到任漕运总督');
+    expect(note('17981')).toContain('岑毓英');
+    expect(note('17982')).toContain('甲戌');
+    expect(note('17982')).toContain('十二月癸酉');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

@@ -383,6 +383,23 @@ XIANFENG_NOTES = {
 }
 
 
+TONGZHI_NOTES = {
+    1862: '同治朝只列一栏「河道」，指河东河道。麟魁署理陕甘后去世，表记正月戊戌，本纪记己亥。沈兆霖去世，本表与本纪记七月庚子，军机表记乙酉。',
+    1863: '潘铎在云南遇害，本传记在正月，本纪列在三月。劳崇光虽获任云贵总督，当时还没有到云南。',
+    1864: '杨岳斌获任陕甘总督后，朝廷命他暂缓赴任。',
+    1865: '吴棠曾奉命调署两广，后来请留漕运。彭玉麟辞任。张之万调任河东河道总督，河南巡抚栏记四月调动，本纪记九月任命。',
+    1866: '官文被解除湖广总督职务，本表记丁巳，本纪记丁酉。次年才有革职处分。杨岳斌本传记他到次年春才获准回籍。',
+    1867: '李鸿章在这一年获授湖广总督，表到同治八年才记「任」。劳崇光去世，本表记癸丑，本纪记壬子。',
+    1868: '张凯嵩被免职、刘岳昭接任云贵总督，疆臣两表列在二月，本纪列在三月。表中「劉嶽昭」在本传作「劉岳昭」。',
+    1869: '李鸿章十二月奉命赴贵州督师。本传说他还没有动身，朝廷就改派他去陕西。湖广总督由李瀚章署理。',
+    1870: '马新贻遇刺，本表与《穆宗本纪》列在八月丁酉，本传记在七月，说他遇刺后次日去世。魁玉暂署两江，曾国藩奉命从直隶调回。',
+    1871: '文煜兼署闽浙总督，十一月李鹤年接任。张兆栋转任广东巡抚，疆臣两表记同治十年，本传记十一年。',
+    1872: '曾国藩去世后，何璟先署两江，十月因父丧离任，张树声接署。漕运栏的「未任」是说张树声没有到任漕运总督。',
+    1873: '岑毓英兼署云贵总督，本表和本纪记同治十二年，本传记十三年。文彬十月调署山东巡抚，不久回任漕运总督。',
+    1874: '李宗羲因病离任，刘坤一署两江总督。总督表和巡抚表把交接列在十二月癸酉，本纪则记在甲戌。',
+}
+
+
 def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraphs, first, last):
     paired = v in (197,201)
     assert len(ps) == len(rows) == len(grid)
@@ -528,6 +545,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = DAOGUANG_NOTES[year]
             if v == 200 and year in XIANFENG_NOTES:
                 entry['calendar_note'] = XIANFENG_NOTES[year]
+            if v == 200 and year in TONGZHI_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + TONGZHI_NOTES[year]
             year += 1
     assert year == last+1
 

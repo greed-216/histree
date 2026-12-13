@@ -451,6 +451,18 @@ describe('Qing ministries', () => {
     expect(note('17982')).toContain('十二月癸酉');
   });
 
+  it('keeps late Qing variants, the Xuantong column change and year boundary', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('17984')).toContain('东三省');
+    expect(note('17997')).toContain('合龙');
+    expect(note('18007')).toContain('九月恢复');
+    expect(note('18010')).toContain('沈瑜庆');
+    expect(note('18011')).toContain('吳重熹');
+    expect(note('18019')).toContain('第六栏');
+    expect(note('18021')).toContain('江寧');
+    expect(note('18021')).toContain('公历1912年');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

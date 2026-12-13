@@ -488,6 +488,19 @@ describe('Qing ministries', () => {
     expect(note('18099')).toContain('同名');
   });
 
+  it('distinguishes names, changed headings and disputed deaths in mid-Kangxi rows', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18109')).toContain('振甲');
+    expect(note('18111')).toContain('表头还写江宁');
+    expect(note('18113')).toContain('很難巡撫');
+    expect(note('18113')).toContain('五月自缢');
+    expect(note('18115')).toContain('改为江苏');
+    expect(note('18121')).toContain('年遐龄');
+    expect(note('18133')).toContain('李鈵');
+    expect(note('18137')).toContain('尚未到任');
+    expect(note('18139')).toContain('马如龙');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

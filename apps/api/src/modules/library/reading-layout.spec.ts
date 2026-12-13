@@ -416,6 +416,19 @@ describe('Qing ministries', () => {
     expect(note('17923')).toContain('成龄');
   });
 
+  it('preserves Daoguang variants, overlapping appointments and changes of reign', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('17928')).toContain('十二與戊辰');
+    expect(note('17932')).toContain('杨遇春');
+    expect(note('17937')).toContain('麟庆');
+    expect(note('17943')).toContain('陈銮');
+    expect(note('17946')).toContain('廖鸿荃');
+    expect(note('17948')).toContain('调任两广');
+    expect(note('17949')).toContain('陕西巡抚');
+    expect(note('17951')).toContain('三月乙未');
+    expect(note('17954')).toContain('次年才改元咸丰');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

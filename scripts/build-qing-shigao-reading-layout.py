@@ -536,6 +536,23 @@ KANGXI_LATE_PATROL_NOTES = {
 }
 
 
+YONGZHENG_PATROL_NOTES = {
+    1723: '表头仍用湖广、偏沅，格内已称湖北、湖南。江西栏裴姓巡抚姓名中间的缺字，据卷二百九十二本传补读为裴幰度。',
+    1724: '十月直隶巡抚改为直隶总督，李维钧随之改任。田文镜在河南，本纪和本传都说是署理。甘肃栏的胡斯恒，年羹尧传作胡期恒。',
+    1725: '直隶改设总督后，巡抚表从江苏起列。甘肃栏末尾追记正月的事，湖北栏末尾追记三月的事。广西栏「李馥」据总督表和蔡珽传应读作李绂，他从广西升任直隶总督。',
+    1726: '伊都立从山西调往江西，法敏从四川调往陕西。山东栏记塞楞额署理巡抚，本传还记他在雍正二年就曾署理此职。',
+    1727: '甘肃栏「鍾保護甘肅巡撫」中，钟保是人名，护指暂管巡抚印务，见《朱批谕旨》卷一百三十六。宪德与马会伯在湖北、四川互调。',
+    1728: '广西栏记五月癸丑金鉷任巡抚，本传也记他这年由广西布政使升任，本纪同日却写郭沭。沈廷正调往云南后仍留署贵州。',
+    1729: '江苏栏七月罢的是王玑，江西栏张坦麟来京在闰七月。湖北栏十一月迁任的是马会伯，兵部表在同日记前任调离，由他接任尚书。赵弘恩此前已调湖南。',
+    1730: '福建栏从今年到雍正十一年都写「陳世倕」。《世宗实录》卷九十四记河南布政使赵国麟升任福建巡抚，赵国麟本传也记他由福建调往安徽。这里保留表文，相关任命可在赵国麟名下查到。',
+    1731: '浙江栏「梳浙江巡撫」的「梳」应读作「署」。江苏栏同日记王国栋调离，本传明记他先后署理江苏、浙江巡抚。蔡仕舢仍列浙江，本传却说他上年已被降调。',
+    1732: '广东栏「楊允斌」在下一年和本传都写作杨永斌。本传记他春天署理，秋天正式任职。贵州栏元展成也是先署理，十二月才正式任职。',
+    1733: '高其倬署江苏巡抚、赵弘恩署两江总督，两份年表记九月己卯，本纪记八月丁卯。王士俊兼管河南巡抚，本传在上年升任河东总督时已提到。',
+    1734: '赵国麟从福建调安徽，福建栏记十月己未调离，安徽栏在十一月己未王纮迁任后列他接任，月份有出入。卢焯接任福建巡抚。',
+    1735: '湖北、四川两栏的杨馥，鄂昌传和下一卷写作杨馝。河南栏的富德，高宗本纪和王士俊传都写作傅德。高宗已经即位，十一月、十二月仍用雍正十三年。',
+}
+
+
 def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraphs, first, last):
     paired = v in (197,201)
     assert len(ps) == len(rows) == len(grid)
@@ -693,6 +710,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + KANGXI_MIDDLE_PATROL_NOTES[year]
             if v == 201 and year in KANGXI_LATE_PATROL_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + KANGXI_LATE_PATROL_NOTES[year]
+            if v == 201 and year in YONGZHENG_PATROL_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + YONGZHENG_PATROL_NOTES[year]
             year += 1
     assert year == last+1
 

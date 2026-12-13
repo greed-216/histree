@@ -501,6 +501,19 @@ describe('Qing ministries', () => {
     expect(note('18139')).toContain('马如龙');
   });
 
+  it('keeps late Kangxi office changes and conflicting dates on their own rows', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18141')).toContain('马如龙');
+    expect(note('18145')).toContain('五月辛酉');
+    expect(note('18153')).toContain('蒋陈锡');
+    expect(note('18157')).toContain('王昭度');
+    expect(note('18159')).toContain('未能赴任');
+    expect(note('18163')).toContain('湖南巡抚');
+    expect(note('18169')).toContain('闰三月');
+    expect(note('18173')).toContain('兼管巡抚');
+    expect(note('18181')).toContain('次年才改元');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

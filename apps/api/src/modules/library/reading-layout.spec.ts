@@ -919,6 +919,20 @@ describe('Qing ministries', () => {
     expect(note('18571')).toContain('十二月癸亥');
   });
 
+  it('keeps mid Daoguang garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18572')).toContain('印登额');
+    expect(note('18573')).toContain('巴里坤总兵');
+    expect(note('18574')).toContain('果齐斯欢');
+    expect(note('18575')).toContain('壁昌');
+    expect(note('18576')).toContain('玉英');
+    expect(note('18577')).toContain('移驻叶尔羌');
+    expect(note('18578')).toContain('喀什噶尔领队');
+    expect(note('18579')).toContain('对调');
+    expect(note('18580')).toContain('文蔚');
+    expect(note('18581')).toContain('奇明保');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

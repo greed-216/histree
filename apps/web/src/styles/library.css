@@ -213,3 +213,61 @@
 .library-office-empty { color: #aaa995; }
 .library-ministry-row [id] { scroll-margin-top: 7rem; }
 .library-ministry-row .is-target { background: #eee6bb; }
+
+.library-lineage {
+  margin-block: 1rem 2rem;
+  overflow-wrap: anywhere;
+}
+.library-lineage h3 {
+  margin: 0;
+  font-size: 1.1em;
+  color: #315748;
+}
+.library-lineage article {
+  padding-block: .85em;
+  border-bottom: 1px solid #dadaca;
+}
+.library-lineage dl,
+.library-lineage dd {
+  margin: 0;
+}
+.library-lineage dl > div {
+  display: grid;
+  grid-template-columns: 4.4em minmax(0, 1fr);
+  margin-bottom: .45em;
+}
+.library-lineage dt {
+  color: #58745f;
+  font: 500 .8em/2.1 system-ui, sans-serif;
+}
+.library-lineage dd .library-table-fragment {
+  display: inline;
+  scroll-margin-top: 7rem;
+}
+.library-lineage dd strong {
+  margin-inline-end: .65em;
+  font-weight: 600;
+  color: #25483b;
+}
+.library-lineage dd .library-table-fragment > span {
+  color: #555d4f;
+  font-size: .9em;
+}
+.library-lineage dd small {
+  color: #766349;
+  font-size: .7em;
+  margin-right: .5em;
+}
+.library-lineage details {
+  font-size: .83em;
+}
+.library-lineage summary {
+  color: #285d51;
+  cursor: pointer;
+}
+.library-lineage pre {
+  white-space: pre-wrap;
+  font: inherit;
+  background: #f5f4e9;
+  padding: .5em .75em;
+}

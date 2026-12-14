@@ -891,6 +891,20 @@ describe('Qing ministries', () => {
     expect(note('18550')).toContain('成林调往伊犁');
   });
 
+  it('keeps mid Jiaqing garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18551')).toContain('壬戌');
+    expect(note('18552')).toContain('公峨');
+    expect(note('18553')).toContain('两天后');
+    expect(note('18554')).toContain('斌静');
+    expect(note('18555')).toContain('改设');
+    expect(note('18556')).toContain('隐瞒灾情');
+    expect(note('18557')).toContain('帮办大臣');
+    expect(note('18558')).toContain('次年二月');
+    expect(note('18559')).toContain('十二月丙午');
+    expect(note('18560')).toContain('长龄传');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

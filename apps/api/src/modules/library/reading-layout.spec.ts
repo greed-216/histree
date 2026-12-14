@@ -975,6 +975,23 @@ describe('Qing ministries', () => {
     expect(note('18610')).toContain('景纶');
   });
 
+  it('keeps Tongzhi garrison dates and acting appointments traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18612')).toContain('未任');
+    expect(note('18613')).toContain('文兴');
+    expect(note('18614')).toContain('文永');
+    expect(note('18615')).toContain('闰五月');
+    expect(note('18616')).toContain('六月');
+    expect(note('18617')).toContain('布伦托海');
+    expect(note('18618')).toContain('额勒和布');
+    expect(note('18619')).toContain('十一月丁丑');
+    expect(note('18620')).toContain('豫师');
+    expect(note('18621')).toContain('景廉');
+    expect(note('18622')).toContain('常顺');
+    expect(note('18623')).toContain('承继');
+    expect(note('18624')).toContain('丰绅');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

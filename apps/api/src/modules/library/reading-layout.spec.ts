@@ -933,6 +933,20 @@ describe('Qing ministries', () => {
     expect(note('18581')).toContain('奇明保');
   });
 
+  it('keeps late Daoguang garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18582')).toContain('富呢扬阿');
+    expect(note('18583')).toContain('祥康');
+    expect(note('18584')).toContain('四川总督');
+    expect(note('18585')).toContain('廉敬调成都');
+    expect(note('18586')).toContain('联顺');
+    expect(note('18587')).toContain('奕兴和奕湘');
+    expect(note('18588')).toContain('九月才正式任命');
+    expect(note('18589')).toContain('禄普');
+    expect(note('18590')).toContain('大理寺少卿书元');
+    expect(note('18591')).toContain('因病未能赴任');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

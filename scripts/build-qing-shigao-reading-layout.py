@@ -909,6 +909,16 @@ GUANGXU_GARRISON_HANDOFF_NOTES = {
     1894: '长顺出师，恩泽代署吉林。依克唐阿出师后，增祺代办黑龙江事务。十月依克唐阿革职，恩泽获任黑龙江将军，增祺继续代办。次年十月长顺回任吉林，恩泽才接办黑龙江。',
 }
 
+LATE_GUANGXU_GARRISON_NOTES = {
+    1895: '恩泽上年已获任黑龙江将军，还在代署吉林。十月长顺回任吉林，恩泽交卸署职，才从增祺手里接办黑龙江。盛京将军裕禄调福州，依克唐阿接任盛京。',
+    1896: '连顺七月获任科布多参赞，九月改任库伦办事大臣，宝昌接办科布多。延茂本年署吉林，《延茂传》另在二十四年记升任。驻藏一栏的文海，是费莫氏，字仲瀛。',
+    1897: '西宁办事大臣奎顺遇丧，联魁署理。乌里雅苏台栏十一月丙申记崇欢因病离任，戊戌记贵恒接任。《德宗实录》卷四百十二把两件事都记在戊戌。',
+    1898: '库伦的连顺调任乌里雅苏台将军，将军栏记九月辛酉，库伦栏和《德宗实录》卷四百二十九记癸亥。热河新任都统色楞额此前任正黄旗满洲副都统，伊犁的同名将军已在十六年去世。',
+    1899: '盛京将军依克唐阿去世后，盛京礼部侍郎文兴暂代，三月增祺从福州调来。科布多栏的「留」指崇勋留京当差。接任者，原表写海洵，《德宗实录》卷四百五十和此后多次奏报都写瑞洵。',
+    1900: '黑龙江栏的綽布哈，《德宗实录》写作綽哈布。表注明未任。驻藏栏先写文海二月去世，再写庆善正月获任，原次序照录。裕钢接办，年表记九月辛巳，本纪记甲申。',
+    1901: '绥远城栏的「自裁」指永德自尽。崇善获任后，奎成署理，《德宗实录》卷四百七十八写作奎诚。二月崇善与江宁将军信恪互调。信恪和三十四年署理绥远城的信勤是两人。',
+}
+
 JIAQING_PATROL_NOTES = {
     1796: '六月张诚基从江苏调安徽，八月又调广东。朱珪从两广总督降任安徽巡抚，本表记八月辛巳，总督表记辛丑。广西栏「成寧」承上卷，本纪及当年官员奏档均作成林。',
     1797: '朱珪三月奉调，本传记他先后任兵部、吏部尚书，仍管安徽。表把万宁暂署列在安徽栏，万宁六月的交印题本却写他暂护江西巡抚。台布从江西转署广西，接替表中写作「成寧」的成林。',
@@ -1222,6 +1232,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + GUANGXU_XINJIANG_GARRISON_NOTES[year]
             if v == 208 and year in GUANGXU_GARRISON_HANDOFF_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + GUANGXU_GARRISON_HANDOFF_NOTES[year]
+            if v == 208 and year in LATE_GUANGXU_GARRISON_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + LATE_GUANGXU_GARRISON_NOTES[year]
             year += 1
     assert year == last+1
 

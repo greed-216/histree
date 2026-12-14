@@ -553,6 +553,21 @@ YONGZHENG_PATROL_NOTES = {
 }
 
 
+QIANLONG_EARLY_PATROL_NOTES = {
+    1736: '表头有贵州一栏，原文从元年到十一年都只排到云南，贵州留空。湖南栏钟保调湖北、高其倬接任，表记六月戊午，本纪记七月戊午。河南栏「富德」在本纪写作傅德。',
+    1737: '杨永斌先从广东调到湖北，再调江苏。调江苏，表记八月乙未，本纪记九月乙未。甘肃栏只列刘于义，本纪九月已记元展成出任甘肃巡抚。',
+    1738: '甘肃栏今年才列元展成。三月崔纪和张楷互调，本纪称陕西巡抚为西安巡抚。九月裁撤浙江总督，恢复设置浙江巡抚，卢焯从福建调来。',
+    1739: '徐士林奉命代管江苏巡抚事务，本传记他因母亲病重未能前往。四川栏在方显之前列杨馝，本纪记从四川调到山东的是硕色。河南栏「雅爾度」在本纪写作雅尔图。',
+    1740: '江西栏的「包括」是人名。杨超曾传提到江西巡抚包括，下一年本表又记他回到原职。广东栏王谟奉召，表记十一月己酉，本纪记己卯。',
+    1741: '江苏栏徐士林名下写「免」，本纪记准假省亲。陈大受六月先署理，九月正式受任。陈宏谋从甘肃调江西，表记九月乙亥，本纪记甲戌。',
+    1742: '喀尔吉善在山西、安徽两栏都出现了。据本纪，十二月张楷奉召回京，喀尔吉善从山西调任安徽。山西栏到下一年才写「迁」。',
+    1743: '刘于义从福建调往山西，两栏分别写二月庚午、二月甲午。孙嘉淦本传说他奉命署理福建巡抚，却没有赴任。硕色调河南、纪山接四川，表记闰四月，本纪记五月。',
+    1744: '山西栏从九年到十一年都写「傅恆」。本纪八年十月记阿里衮出任山西巡抚，十一年九月又记他因病由班第代署。这里保留表文。湖北栏许容的任命在二月撤回，晏斯盛留任。',
+    1745: '山西栏仍写「傅恆」，与本纪和阿里衮传所记的山西任职有出入。四月准泰从安徽调广东，策楞从广东巡抚升任两广总督，魏定国接任安徽巡抚。',
+    1746: '山西栏爱必达之前写「傅恆」，本纪记调往山东的是阿里衮。江苏栏安宁是署理。陈宏谋九月由陕西调江西，十月再与湖北巡抚开泰互调，表记己卯，本纪列在戊寅条下。',
+}
+
+
 def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraphs, first, last):
     paired = v in (197,201)
     assert len(ps) == len(rows) == len(grid)
@@ -712,6 +727,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + KANGXI_LATE_PATROL_NOTES[year]
             if v == 201 and year in YONGZHENG_PATROL_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + YONGZHENG_PATROL_NOTES[year]
+            if v == 202 and year in QIANLONG_EARLY_PATROL_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + QIANLONG_EARLY_PATROL_NOTES[year]
             year += 1
     assert year == last+1
 

@@ -529,6 +529,22 @@ describe('Qing ministries', () => {
     expect(note('18207')).toContain('傅德');
   });
 
+  it('separates early Qianlong appointments and readings from the provincial cells', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18211')).toContain('贵州留空');
+    expect(note('18212')).toContain('元展成');
+    expect(note('18213')).toContain('西安巡抚');
+    expect(note('18214')).toContain('徐士林');
+    expect(note('18215')).toContain('是人名');
+    expect(note('18216')).toContain('准假省亲');
+    expect(note('18217')).toContain('从山西调任安徽');
+    expect(note('18218')).toContain('没有赴任');
+    for (const id of ['18219', '18220', '18221']) {
+      expect(note(id)).toContain('傅恆');
+      expect(note(id)).toContain('阿里衮');
+    }
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

@@ -1024,6 +1024,17 @@ describe('Qing ministries', () => {
     expect(note('18645')).toContain('恩泽才接办黑龙江');
   });
 
+  it('keeps late Guangxu transfers and variant names traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18646')).toContain('增祺手里接办黑龙江');
+    expect(note('18647')).toContain('费莫氏');
+    expect(note('18648')).toContain('联魁署理');
+    expect(note('18649')).toContain('正黄旗满洲副都统');
+    expect(note('18650')).toContain('都写瑞洵');
+    expect(note('18651')).toContain('庆善正月获任');
+    expect(note('18652')).toContain('江宁将军信恪');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

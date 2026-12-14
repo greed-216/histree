@@ -1116,6 +1116,18 @@ describe('Qing ministries', () => {
     expect(note('19089')).toContain('两人');
   });
 
+  it('checks incoming-envoy-names against the cross-row notes', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('19098')).toContain('卢嘉德');
+    expect(note('19101')).toContain('島田胤則');
+    expect(note('19105')).toContain('恭思当');
+    expect(note('19115')).toContain('闊雷明');
+    expect(note('19116')).toContain('阔雷明');
+    expect(note('19121')).toContain('橋口直右衛門');
+    expect(note('19124')).toContain('Llaberia');
+    expect(note('19125')).toContain('林董');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

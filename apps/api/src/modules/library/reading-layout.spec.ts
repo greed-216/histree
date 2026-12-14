@@ -1053,6 +1053,40 @@ describe('Qing ministries', () => {
     expect(note('18663')).toContain('1912年三月');
   });
 
+  it('anchors envoy continuations to the year cell across page boundaries', () => {
+    for (const [volume, first, count, continued] of [[212, 1875, 73, 35], [213, 1861, 115, 62]]) {
+      const t = layout.tables['qing-shigao-v' + volume];
+      const rows = Object.values(layout.paragraphs).filter(p => p.table_id === t.id);
+      expect(rows.length).toBe(count);
+      expect(rows.filter(p => p.context_cells)).toHaveLength(continued);
+      expect(rows.filter(p => p.calendar_year && !p.context_cells).map(p => p.calendar_year))
+        .toEqual(Array.from({length: 1912 - first}, (_, i) => first + i));
+      for (const row of rows) {
+        const owner = row.context_cells?.[0];
+        if (!owner) continue;
+        const anchor = layout.paragraphs[owner.paragraph_id];
+        expect(anchor.calendar_year).toBe(row.calendar_year);
+        expect(t.rows[row.row_index][0][0]).toBe(1);
+        expect(row.row_index + owner.rowspan).toBe(anchor.row_index + t.rows[anchor.row_index][0][2]);
+      }
+    }
+  });
+
+  it('distinguishes Spain and Japan and preserves a shared Swedish and Norwegian header', () => {
+    const sent = layout.tables['qing-shigao-v212'];
+    const received = layout.tables['qing-shigao-v213'];
+    expect(received.header_paragraph_ids).toEqual([key + 'p019045', key + 'p019046']);
+    expect(received.column_labels![6]).toBe('瑞典、挪威');
+    expect(received.column_labels![9]).toBe('西班牙');
+    expect(sent.column_labels![7]).toBe('西班牙');
+    expect(sent.column_labels![11]).toBe('日本');
+    expect(layout.paragraphs[key + 'p018972'].context_cells![0].paragraph_id).toBe(key + 'p018971');
+    expect(layout.paragraphs[key + 'p018974'].fragments.map(([ci]) => sent.rows[4][ci][0])).toEqual([2,11]);
+    expect(layout.paragraphs[key + 'p018979'].calendar_note).toContain('己卯');
+    expect(layout.paragraphs[key + 'p019035'].calendar_note).toContain('戊申');
+    expect(layout.paragraphs[key + 'p019087'].calendar_note).toContain('缺字');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

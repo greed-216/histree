@@ -434,6 +434,7 @@ const ministryNotes = new Map<string, { column: number; text: string }[]>([
 /** A lower-volume row contains up to three years but has one source and link set. */
 function MinistryTable({
   paragraphs,
+  contexts = {},
   headers,
   target,
   quote,
@@ -445,6 +446,8 @@ function MinistryTable({
   const lower = table.columns === 32;
   const reform = table.table_id.startsWith("qing-shigao-v196-");
   const province = /^qing-shigao-v(?:19[7-9]|20[0-8])-/.test(table.table_id);
+  const diplomatic = /^qing-shigao-v21[23]$/.test(table.table_id);
+  const byColumn = province || diplomatic;
   const paired = province && table.cells[0][2] === 2;
   const titles =
     table.column_labels ??
@@ -462,7 +465,14 @@ function MinistryTable({
       <h3 id={visibleHeader ? "paragraph-" + heading.id : undefined}>
         {table.caption}
       </h3>
-      {province ? (
+      {diplomatic ? (
+        <p className="library-table-hint">
+          {headers.length === 2 ? "按派使国分栏" : "按驻在国分栏"}
+          ，只列本行有记载的国家。续行沿用同一年分，月日用原历。原表的「日」指西班牙，「和」指荷兰，「日本」另有一栏。
+          {headers.length === 2 &&
+            "原表的「瑞」「那」分成两段，合在一栏，指瑞典和挪威。"}
+        </p>
+      ) : province ? (
         (!paired || table.table_id.endsWith("-1644")) && (
           <p className="library-table-hint">
             按当年辖区和职务分栏。年份按年号对照，月日用原历。破折号表示空栏。
@@ -494,7 +504,33 @@ function MinistryTable({
           query={query}
         />
       </details>
-      {(province || reform) && visibleHeader && renderLinks(visibleHeader)}
+      {(byColumn || reform) && visibleHeader && renderLinks(visibleHeader)}
+      {diplomatic &&
+        headers.slice(1).map((second) => {
+          const visible = paragraphs.find((p) => p.id === second.id);
+          return (
+            <div
+              key={second.id}
+              id={visible ? "paragraph-" + second.id : undefined}
+            >
+              <details
+                open={
+                  target === second.id ||
+                  (!!query && second.content.includes(query))
+                }
+              >
+                <summary>原表表头（续）</summary>
+                <Fragment
+                  paragraph={second}
+                  start={0}
+                  end={Array.from(second.content).length}
+                  query={query}
+                />
+              </details>
+              {visible && renderLinks(visible)}
+            </div>
+          );
+        })}
       {paragraphs
         .filter((p) => !p.table_row!.is_header)
         .map((p) => {
@@ -515,7 +551,7 @@ function MinistryTable({
           const fragments = (column: number) =>
             row.fragments.filter(([i]) => i === indices.get(column));
           const starts =
-            province || reform
+            byColumn || reform
               ? [0]
               : (lower ? [0, 11, 22] : [0]).filter(
                   (col) => fragments(col).length,
@@ -553,6 +589,8 @@ function MinistryTable({
               </span>
             );
           };
+          const carried = diplomatic && row.context_cells?.[0];
+          const owner = carried && contexts[carried.paragraph_id];
           const end = year + starts.length - 1;
           return (
             <article key={p.id} className="library-ministry-row">
@@ -597,7 +635,8 @@ function MinistryTable({
                     col > base + (lower ? 9 : table.columns - 1)
                   )
                     continue;
-                  const dept = province
+                  if (diplomatic && !fragments(col).length) continue;
+                  const dept = byColumn
                     ? String(col)
                     : reform
                       ? (titles[col].match(/^.+?[部院]/)?.[0] ?? titles[col])
@@ -609,7 +648,17 @@ function MinistryTable({
                 return (
                   <section key={base}>
                     <h4>
-                      {paired ? (
+                      {carried && owner ? (
+                        <>
+                          <Fragment
+                            paragraph={owner}
+                            start={carried.start}
+                            end={carried.end}
+                            query={query}
+                          />
+                          （续）
+                        </>
+                      ) : paired ? (
                         <Fragment
                           paragraph={heading}
                           start={0}
@@ -639,7 +688,7 @@ function MinistryTable({
                       )}
                     <div className="library-office-grid">
                       {Object.entries(groups).map(([dept, cols]) =>
-                        province ? (
+                        byColumn ? (
                           <section key={dept}>
                             <h5>{titles[cols[0]]}</h5>
                             <div className="px-3 py-2 whitespace-pre-wrap leading-8">
@@ -699,10 +748,12 @@ export function LibraryTable(props: TableProps) {
   } = props;
   const table = paragraphs[0].table_row!;
   if (
-    /^qing-shigao-v(?:17[89]|18[0-9]|19[0-5]|196-19[01]\d|(?:19[7-9]|20[0-8])-\d{4})$/.test(
+    (/^qing-shigao-v(?:17[89]|18[0-9]|19[0-5]|196-19[01]\d|(?:19[7-9]|20[0-8])-\d{4})$/.test(
       table.table_id,
     ) &&
-    headers.length === 1
+      headers.length === 1) ||
+    (table.table_id === "qing-shigao-v212" && headers.length === 1) ||
+    (table.table_id === "qing-shigao-v213" && headers.length === 2)
   )
     return <MinistryTable {...props} />;
   const council = /^qing-shigao-v17[67]$/.test(table.table_id);

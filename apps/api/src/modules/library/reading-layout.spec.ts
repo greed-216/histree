@@ -863,6 +863,20 @@ describe('Qing ministries', () => {
     expect(note('18527')).toContain('佛住');
   });
 
+  it('keeps last Qianlong transfers and corrections in the Tibet column traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18528')).toContain('改设参赞大臣');
+    expect(note('18529')).toContain('列早了一年');
+    expect(note('18530')).toContain('接替普福');
+    expect(note('18531')).toContain('伍弥乌逊');
+    expect(note('18532')).toContain('雅满泰赴藏');
+    expect(note('18533')).toContain('佛住');
+    expect(note('18534')).toContain('普福');
+    expect(note('18535')).toContain('吉林副都统');
+    expect(note('18536')).toContain('十二與');
+    expect(note('18537')).toContain('图桑阿');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

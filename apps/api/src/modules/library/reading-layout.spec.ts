@@ -796,6 +796,18 @@ describe('Qing ministries', () => {
     expect(note('18474')).toContain('署理');
   });
 
+  it('keeps early Qianlong garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18478')).toContain('二十四个职官栏');
+    expect(note('18479')).toContain('归化新城');
+    expect(note('18480')).toContain('驻防哈密总统提督');
+    expect(note('18481')).toContain('《杭奕禄传》');
+    expect(note('18482')).toContain('伊勒慎');
+    expect(note('18483')).toContain('鄂尔达');
+    expect(note('18485')).toContain('傅森');
+    expect(note('18486')).toContain('次日丁酉');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

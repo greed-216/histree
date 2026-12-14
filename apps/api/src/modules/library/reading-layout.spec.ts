@@ -905,6 +905,20 @@ describe('Qing ministries', () => {
     expect(note('18560')).toContain('长龄传');
   });
 
+  it('keeps Jiaqing and Daoguang garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18561')).toContain('成书');
+    expect(note('18562')).toContain('纳尔松阿');
+    expect(note('18563')).toContain('秀宁');
+    expect(note('18564')).toContain('嵩安');
+    expect(note('18565')).toContain('长庆');
+    expect(note('18567')).toContain('马兰镇总兵');
+    expect(note('18568')).toContain('松箖');
+    expect(note('18569')).toContain('祭葬');
+    expect(note('18570')).toContain('仓场侍郎');
+    expect(note('18571')).toContain('十二月癸亥');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

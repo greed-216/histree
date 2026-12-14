@@ -877,6 +877,20 @@ describe('Qing ministries', () => {
     expect(note('18537')).toContain('图桑阿');
   });
 
+  it('keeps early Jiaqing garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18541')).toContain('九月戊午调任');
+    expect(note('18542')).toContain('将军图桑阿');
+    expect(note('18543')).toContain('鄂奇泰');
+    expect(note('18544')).toContain('奎舒短暂接任');
+    expect(note('18545')).toContain('本年闰四月');
+    expect(note('18546')).toContain('八品领催');
+    expect(note('18547')).toContain('多善');
+    expect(note('18548')).toContain('秀林调回吉林');
+    expect(note('18549')).toContain('四月戊子');
+    expect(note('18550')).toContain('成林调往伊犁');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

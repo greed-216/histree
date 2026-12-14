@@ -1095,6 +1095,15 @@ describe('Qing ministries', () => {
     expect(note('18997')).toContain('侍讲');
   });
 
+  it('checks late-envoy-annotations against the cross-row notes', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('19015')).toContain('张亨嘉');
+    expect(note('19024')).toContain('西班牙');
+    expect(note('19040')).toContain('四月辛卯');
+    expect(note('19041')).toContain('陆征祥');
+    expect(note('19042')).toContain('劉鏡人');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

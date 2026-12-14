@@ -645,6 +645,25 @@ describe('Qing ministries', () => {
     expect(note('18298')).toContain('帅承瀛');
   });
 
+  it('keeps Daoguang patrol names, acting terms and dates traceable in years 1 to 15', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18300')).toContain('孙尔准回安徽');
+    expect(note('18301')).toContain('恢复程姓');
+    expect(note('18302')).toContain('嵩溥');
+    expect(note('18303')).toContain('福緜');
+    expect(note('18304')).toContain('吴荣光请假');
+    expect(note('18305')).toContain('正式任命');
+    expect(note('18306')).toContain('贺长龄');
+    expect(note('18307')).toContain('热河都统');
+    expect(note('18308')).toContain('吴光悦');
+    expect(note('18309')).toContain('阿勒精阿');
+    expect(note('18310')).toContain('史谱');
+    expect(note('18311')).toContain('邱鸣泰被降职');
+    expect(note('18312')).toContain('次日壬寅');
+    expect(note('18313')).toContain('栗毓美');
+    expect(note('18314')).toContain('八月庚辰');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

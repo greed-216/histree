@@ -1258,6 +1258,92 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
     assert year == last+1
 
 
+ENVOY_LABELS = {
+    212: ('俄 英 法 美 德 和 日 比 義 奧 日本 秘魯 朝鮮 墨西哥 古巴',
+          '俄国 英国 法国 美国 德国 荷兰 西班牙 比利时 意大利 奥地利 日本 秘鲁 朝鲜 墨西哥 古巴'),
+    213: ('俄 英 法 美 德 瑞那 丹 和 日 比 義 奧 日本 秘魯 巴西 葡 剛果 韓 墨',
+          '俄国 英国 法国 美国 德国 瑞典、挪威 丹麦 荷兰 西班牙 比利时 意大利 奥地利 日本 秘鲁 巴西 葡萄牙 刚果 朝鲜 墨西哥'),
+}
+ENVOY_NOTES = {
+    18971: '年分栏的「美、日、秘」指美国、西班牙、秘鲁，三国由陈兰彬一人兼使。日本另列一栏。驻英副使许钤身见本年续行。',
+    18973: '许钤身从驻英副使改派日本。续行分别记英国副使的交接，以及何如璋由驻日副使改任正使。',
+    18976: '本年裁撤驻英副使。刘锡鸿从驻英副使改派德国。',
+    18977: '郭嵩焘在英国、法国两栏都有记载。二月他兼使法国，七月奉召回国，接任英法两国使职的曾纪泽在续行。',
+    18979: '原表作「乙卯」。按光绪五年和前后干支，应为己卯。',
+    18991: '此处只记光绪十二年，按年次为丙戌。',
+    19035: '原表作「戊寅」。按光绪三十四年和前后干支，应为戊申。',
+}
+
+
+def envoy_rows(v, rows, ps, grid, positions, text, section, tables, paragraphs, first, last):
+    # The second header paragraph starts inside the 瑞那 cell in volume 213.
+    header_count = 1 if v == 212 else 2
+    assert len(ps) == len(rows) == len(grid) + header_count - 1
+    short, names = (s.split() for s in ENVOY_LABELS[v])
+    width = len(short) + 1
+    assert width == len(names) + 1
+    labels = [''] * width
+    tid = f'qing-shigao-v{v}'
+    caption = '交聘年表一 · 中国派驻各国的使节' if v == 212 else '交聘年表二 · 各国派驻中国的使节'
+    tables[tid] = dict(id=tid, section_id=section['id'], columns=width, rows=grid,
+                       caption=f'{caption} · {first}—{last}年', column_labels=['年分', *names],
+                       header_paragraph_ids=[p['id'] for p in ps[:header_count]])
+    year = first - 1
+    end = 1
+    for index, (r, p) in enumerate(zip(rows, ps)):
+        ri = max(0, index + 1 - header_count)
+        cells = grid[ri]
+        loc = p['locator']
+        raw = text[loc['char_start']:loc['char_end']]
+        assert p['section_id'] == section['id'] and raw == r['text']
+        assert loc['element_paths'] == r['element_paths'] and M.sha(raw.encode()) == loc['raw_excerpt_sha256']
+        fragments, covered = [], set()
+        for f in r['cell_fragments']:
+            row, ci = positions[f['path']]
+            assert row == ri
+            a, b = f['start'], f['end']
+            fragments.append([ci, a, b])
+            covered.update(range(a, b))
+            if not ri:
+                labels[cells[ci][0]] += raw[a:b].strip()
+        assert all(ch.isspace() or k in covered for k, ch in enumerate(raw))
+        pid = p['id']
+        entry = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid, row_index=ri,
+                     fragments=fragments)
+        paragraphs[pid] = entry
+        if not ri:
+            assert [c[:3] for c in cells] == [[j, 1, 1] for j in range(width)]
+            continue
+        if ri == end:
+            year += 1
+            span = cells[0][2]
+            assert 1 <= span <= 4 and cells[0][:2] == [0, 1]
+            end = ri + span
+            assert end <= len(grid)
+            left, right = min(a for ci, a, _ in fragments if ci == 0), max(b for ci, _, b in fragments if ci == 0)
+            stamp = raw[left:right].strip().split('〈')[0]
+            anomaly = {1879: '光緒五年乙卯', 1886: '光緒十二年', 1908: '光緒三十四年戊寅'} if v == 212 else {}
+            if year in anomaly:
+                assert stamp == anomaly[year] and int(pid[-6:]) in ENVOY_NOTES
+            else:
+                calendar(year, stamp, {})
+            owner = dict(column=0, colspan=1, paragraph_id=pid, start=left, end=left + len(stamp))
+            offset = 0
+        else:
+            assert ri < end
+            entry['context_cells'] = [dict(owner, rowspan=end - ri)]
+            offset = 1
+        assert [c[:3] for c in cells[1 - offset:]] == [[j, 1, 1] for j in range(1, width)]
+        entry['calendar_year'] = year
+        number = int(pid[-6:])
+        if number in ENVOY_NOTES:
+            entry['calendar_note'] = ENVOY_NOTES[number]
+        if '�' in raw:
+            assert number in (19087, 19089, 19091, 19093, 19115, 19116)
+            entry['calendar_note'] = entry.get('calendar_note', '') + '本行人名有缺字，原文用「�」标出。'
+    assert year == last and end == len(grid) and labels == ['', *short]
+
+
 def build():
     meta = json.loads(INDEX.read_text())
     source = meta['inputs'][0]
@@ -1269,7 +1355,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {v: [] for v in range(174, 209)}
+    selected = {v: [] for v in (*range(174, 209), 212, 213)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -1288,7 +1374,7 @@ def build():
     tables, paragraphs = {}, {}
     with ZipFile(ROOT/source['source_file']) as z:
         for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911),
-                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911), *PROVINCES]:
+                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911), *PROVINCES, (212,1875,1911), (213,1861,1911)]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
@@ -1301,6 +1387,10 @@ def build():
             # The source members end with a cell-free <tr>. Never discard an empty cell.
             if grid[-1] == []:
                 grid.pop()
+            if v in ENVOY_LABELS:
+                assert width == (16 if v == 212 else 20)
+                envoy_rows(v, rows, ps, grid, positions, text, sections[v], tables, paragraphs, first, last)
+                continue
             if 197 <= v <= 208:
                 assert width == 25
                 province_rows(v, rows, ps, grid, positions, text, sections[v], tables, paragraphs, first, last)

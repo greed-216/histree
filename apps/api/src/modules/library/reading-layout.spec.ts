@@ -1035,6 +1035,17 @@ describe('Qing ministries', () => {
     expect(note('18652')).toContain('江宁将军信恪');
   });
 
+  it('keeps final Guangxu garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18653')).toContain('归化城副都统文瑞');
+    expect(note('18654')).toContain('先记三月癸亥');
+    expect(note('18655')).toContain('锡恒担任这个新职');
+    expect(note('18656')).toContain('本纪记己酉');
+    expect(note('18657')).toContain('新疆巡抚名叫联魁');
+    expect(note('18658')).toContain('赵尔巽、达桂到五月才交卸');
+    expect(note('18659')).toContain('前三栏留空');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

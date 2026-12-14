@@ -38,6 +38,7 @@ export interface LibraryTableRow {
     [column: number, colspan: number, rowspan: number, header: boolean]
   >;
   fragments: Array<[cell: number, start: number, end: number]>;
+  note_spans?: Array<[start: number, end: number]>;
   column_labels?: string[];
   calendar_year?: number;
   calendar_note?: string;

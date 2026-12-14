@@ -736,6 +736,184 @@ function MinistryTable({
   );
 }
 
+// A paragraph may end one cell and start another. Only join by the EPUB
+// coordinates, never by a presumed family relationship between neighbours.
+function LineageTable({
+  paragraphs,
+  headers,
+  contexts = {},
+  target,
+  quote,
+  query,
+  renderLinks,
+}: TableProps) {
+  const layout = paragraphs[0].table_row!;
+  const header = headers[0];
+  const visible = new Set(paragraphs.map((p) => p.id));
+  const groups = new Map<number, LibraryParagraph[]>();
+  for (const p of paragraphs) {
+    if (p.table_row!.is_header) continue;
+    const i = p.table_row!.row_index;
+    groups.set(i, [...(groups.get(i) || []), p]);
+  }
+  return (
+    <section className="library-lineage" aria-label={layout.caption}>
+      <h3>{layout.caption}</h3>
+      <details className="lineage-heading" open={header.id === target}>
+        <summary
+          id={visible.has(header.id) ? "paragraph-" + header.id : undefined}
+        >
+          查看原表世次栏
+        </summary>
+        <pre>{header.content}</pre>
+      </details>
+      {[...groups].map(([row, parts]) => {
+        type Piece = {
+          p: LibraryParagraph;
+          start: number;
+          end: number;
+          carried: boolean;
+        };
+        const columns = new Map<number, Piece[]>();
+        function add(
+          column: number,
+          p: LibraryParagraph,
+          start: number,
+          end: number,
+          carried: boolean,
+        ) {
+          const items = columns.get(column) || [];
+          if (!items.some((item) => p.id === item.p.id && item.start === start))
+            items.push({ p, start, end, carried });
+          columns.set(column, items);
+        }
+        for (const p of parts) {
+          const r = p.table_row!;
+          for (const [cell, start, end] of r.fragments)
+            add(r.cells[cell][0], p, start, end, false);
+          for (const context of r.context_cells || []) {
+            const owner = contexts[context.paragraph_id];
+            if (owner && !visible.has(owner.id))
+              add(context.column, owner, context.start, context.end, true);
+          }
+        }
+        const count = parts.reduce(
+          (total, p) => total + (p.related_claim_count || 0),
+          0,
+        );
+        return (
+          <article key={row}>
+            <dl>
+              {[...columns]
+                .sort(([a], [b]) => a - b)
+                .map(([column, pieces]) => {
+                  const label = layout.column_labels![column];
+                  return (
+                    <div key={column} data-column={column}>
+                      <dt>
+                        {/^\d+$/.test(label)
+                          ? "第 " + label + " 世"
+                          : label + " 栏"}
+                      </dt>
+                      <dd>
+                        {pieces
+                          .sort(
+                            (a, b) =>
+                              a.p.id.localeCompare(b.p.id) || a.start - b.start,
+                          )
+                          .map(({ p, start, end, carried }) => {
+                            const needle =
+                              target === p.id &&
+                              quote &&
+                              p.content.includes(quote)
+                                ? quote
+                                : query;
+                            const found = needle
+                              ? p.content.indexOf(needle)
+                              : -1;
+                            const offset =
+                              found < 0
+                                ? 0
+                                : Array.from(p.content.slice(0, found)).length;
+                            const focus =
+                              p.table_row!.fragments.find(
+                                ([, , right]) => right > offset,
+                              ) || p.table_row!.fragments[0];
+                            const spans = p.table_row!.note_spans || [];
+                            const cuts = [
+                              start,
+                              ...new Set(
+                                spans
+                                  .flat()
+                                  .filter((i) => start < i && i < end),
+                              ),
+                              end,
+                            ];
+                            return (
+                              <span
+                                key={p.id + "-" + start}
+                                id={
+                                  !carried && focus[1] === start
+                                    ? "paragraph-" + p.id
+                                    : undefined
+                                }
+                                className={
+                                  "library-table-fragment" +
+                                  (target === p.id ? " is-target" : "")
+                                }
+                                data-source={p.id}
+                                data-start={start}
+                                data-context={carried || undefined}
+                              >
+                                {carried && <small>邻页</small>}
+                                {cuts.slice(1).map((right, i) => {
+                                  const Tag = spans.some(
+                                    ([a, b]) => a <= cuts[i] && right <= b,
+                                  )
+                                    ? "span"
+                                    : "strong";
+                                  return (
+                                    <Tag key={right}>
+                                      <Fragment
+                                        paragraph={p}
+                                        start={cuts[i]}
+                                        end={right}
+                                        query={needle}
+                                      />
+                                    </Tag>
+                                  );
+                                })}
+                              </span>
+                            );
+                          })}
+                      </dd>
+                    </div>
+                  );
+                })}
+            </dl>
+            <details>
+              <summary>
+                原文与关联{count > 0 && "（" + count + " 条出处）"}
+                {parts.some((p) => p.review?.disposition === "deferred") &&
+                  " · 待考"}
+              </summary>
+              {parts.map((p) => (
+                <div key={p.id}>
+                  <pre data-original={p.id}>{p.content}</pre>
+                  {p.review?.disposition === "deferred" && (
+                    <p>{p.review.reason}</p>
+                  )}
+                  {renderLinks(p)}
+                </div>
+              ))}
+            </details>
+          </article>
+        );
+      })}
+    </section>
+  );
+}
+
 export function LibraryTable(props: TableProps) {
   const {
     paragraphs,
@@ -747,6 +925,12 @@ export function LibraryTable(props: TableProps) {
     renderLinks,
   } = props;
   const table = paragraphs[0].table_row!;
+  if (
+    /^qing-shigao-v16[1-3]-/.test(table.table_id) &&
+    headers.length === 1 &&
+    table.column_labels
+  )
+    return <LineageTable {...props} />;
   if (
     (/^qing-shigao-v(?:17[89]|18[0-9]|19[0-5]|196-19[01]\d|(?:19[7-9]|20[0-8])-\d{4})$/.test(
       table.table_id,

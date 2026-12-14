@@ -259,6 +259,28 @@ describe('Qing grand secretaries', () => {
     expect(verifiedHeaders(layout,[row.table_id],[])).toEqual({});
   });
 
+  it('joins princely lineages only within the same original cell', () => {
+    const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
+    expect(rows).toHaveLength(1175);
+    for (const row of rows) {
+      const grid = layout.tables[row.table_id].rows[row.row_index];
+      for (const ref of row.context_cells || []) {
+        const other = layout.paragraphs[ref.paragraph_id];
+        expect(other.table_id).toBe(row.table_id);
+        expect(other.row_index).toBe(row.row_index);
+        expect(row.fragments.some(([i]) => grid[i][0] === ref.column)).toBe(true);
+        expect(other.fragments.some(([i,a,b]) => grid[i][0] === ref.column && a === ref.start && b === ref.end)).toBe(true);
+      }
+    }
+    const p = {id:key+'p013574', kind:'table_row', content:'肇祖第一子。 \t妥羅'};
+    const r = readingRow(p,layout,key+'s0162')!;
+    expect(r.note_spans).toEqual([[0,6]]);
+    expect(r.fragments).toEqual([[0,0,6],[1,8,10]]);
+    expect(r.context_cells!.map(c => c.paragraph_id)).toEqual([key+'p013573',key+'p013575']);
+    expect(readingRow({...p,content:p.content.trim()+'。'},layout)).toBeUndefined();
+    expect(layout.tables['qing-shigao-v163-2'].column_labels![0]).toBe('玄');
+  });
+
   it('checks both volumes continuously and flags only reviewed year discrepancies', () => {
     const rows = Object.values(layout.paragraphs).filter(r => r.calendar_year && /^qing-shigao-v17[45]$/.test(r.table_id));
     expect(rows.map(r => r.calendar_year)).toEqual(Array.from({length:276},(_,i)=>1636+i));

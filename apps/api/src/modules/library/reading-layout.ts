@@ -64,6 +64,7 @@ type Layout = {
       table_id: string;
       row_index: number;
       fragments: LibraryTableRow['fragments'];
+      note_spans?: LibraryTableRow['note_spans'];
       context_cells?: LibraryTableRow['context_cells'];
       calendar_year?: number;
       calendar_note?: string;
@@ -250,6 +251,7 @@ export function readingRow(
     row_index: row.row_index,
     cells,
     fragments: row.fragments,
+    ...(row.note_spans ? { note_spans: row.note_spans } : {}),
     is_header: table.header_paragraph_ids.includes(paragraph.id),
     ...(table.column_labels ? { column_labels: table.column_labels } : {}),
     ...(row.context_cells ? { context_cells: row.context_cells } : {}),

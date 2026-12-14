@@ -1427,6 +1427,66 @@ def envoy_rows(v, rows, ps, grid, positions, text, section, tables, paragraphs, 
     assert year == last and end == len(grid) and labels == ['', *short]
 
 
+LINEAGES = {
+    161: ['肇祖系', '兴祖系', '景祖系', '显祖系'],
+    162: ['太祖系'],
+    163: ['太宗系', '世祖系'],
+}
+
+
+def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
+    """Keep each original cell, even across a paragraph or page boundary."""
+    assert len(rows) == len(ps)
+    groups = {}
+    for r, p in zip(rows, ps):
+        prefix, = {f['path'].split('/tr[')[0] for f in r['cell_fragments']}
+        groups.setdefault(prefix, []).append((r, p))
+    assert len(groups) == len(LINEAGES[v])
+    for n, (prefix, pairs) in enumerate(groups.items(), 1):
+        grid, positions, width = M.grid([(k,e) for k,e in paths.items()
+            if k.startswith(prefix+'/tr[') and M.tag(e)=='tr'])
+        if not grid[-1]:
+            grid.pop()
+        assert all(c[2] == 1 for line in grid for c in line)
+        labels = [s.strip() for s in pairs[0][0]['text'].split('\t')]
+        assert labels == ([str(i+1) for i in range(width)] if v != 163 else
+                          list('福玄胤弘永綿奕載溥毓恆啟燾闓')[n-1:])
+        tid = f'qing-shigao-v{v}-{n}'
+        tables[tid] = dict(id=tid, section_id=section['id'], columns=width, rows=grid,
+            caption='皇子世表'+'一二三'[v-161]+' · '+LINEAGES[v][n-1],
+            column_labels=labels, header_paragraph_ids=[pairs[0][1]['id']])
+        occupants = {}
+        for r, p in pairs:
+            loc = p['locator']
+            original = text[loc['char_start']:loc['char_end']]
+            assert original == r['text'] and loc['element_paths'] == r['element_paths']
+            assert M.sha(original.encode()) == loc['raw_excerpt_sha256']
+            assert p['section_id'] == section['id']
+            parts, covered, indices = [], set(), set()
+            for f in r['cell_fragments']:
+                ri, ci = positions[f['path']]
+                indices.add(ri)
+                a, b = f['start'], f['end']
+                parts.append([ci, a, b])
+                covered.update(range(a, b))
+                occupants.setdefault((ri, ci), []).append((p['id'], a, b))
+            row_index, = indices
+            assert all(ch.isspace() or k in covered for k,ch in enumerate(original))
+            item = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid,
+                        row_index=row_index, fragments=parts)
+            if r.get('annotation_fragments'):
+                item['note_spans'] = r['annotation_fragments']
+            paragraphs[p['id']] = item
+        for (ri, ci), parts in occupants.items():
+            column, colspan, rowspan, _ = grid[ri][ci]
+            for pid, _, _ in parts:
+                for owner, a, b in parts:
+                    if owner != pid:
+                        paragraphs[pid].setdefault('context_cells', []).append(dict(
+                            paragraph_id=owner, column=column, start=a, end=b,
+                            colspan=colspan, rowspan=rowspan))
+
+
 def build():
     meta = json.loads(INDEX.read_text())
     source = meta['inputs'][0]
@@ -1438,7 +1498,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {v: [] for v in (*range(174, 209), 212, 213)}
+    selected = {v: [] for v in (*LINEAGES, *range(174, 209), 212, 213)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -1457,7 +1517,8 @@ def build():
     tables, paragraphs = {}, {}
     with ZipFile(ROOT/source['source_file']) as z:
         for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911),
-                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911), *PROVINCES, (212,1875,1911), (213,1861,1911)]:
+                *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911), *PROVINCES, (212,1875,1911), (213,1861,1911),
+                *((v,None,None) for v in LINEAGES)]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
@@ -1470,6 +1531,9 @@ def build():
             # The source members end with a cell-free <tr>. Never discard an empty cell.
             if grid[-1] == []:
                 grid.pop()
+            if v in LINEAGES:
+                lineage_rows(v, rows, ps, paths, text, sections[v], tables, paragraphs)
+                continue
             if v in ENVOY_LABELS:
                 assert width == (16 if v == 212 else 20)
                 envoy_rows(v, rows, ps, grid, positions, text, sections[v], tables, paragraphs, first, last)

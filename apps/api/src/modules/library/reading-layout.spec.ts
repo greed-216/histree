@@ -611,6 +611,25 @@ describe('Qing ministries', () => {
     expect(note('18270')).toContain('没有赴任');
   });
 
+  it('preserves the distinction between row year and appointment in early Jiaqing', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18274')).toContain('辛丑');
+    expect(note('18275')).toContain('暂护江西');
+    expect(note('18276')).toContain('高杞');
+    expect(note('18277')).toContain('嘉庆五年二月壬寅');
+    expect(note('18278')).toContain('琅玕');
+    expect(note('18279')).toContain('和瑛');
+    expect(note('18280')).toContain('九月乙亥');
+    expect(note('18281')).toContain('请假探亲');
+    expect(note('18282')).toContain('孙玉庭回广西');
+    expect(note('18283')).toContain('闰六月癸未');
+    expect(note('18284')).toContain('因病推辞');
+    expect(note('18285')).toContain('次年才抵达');
+    expect(note('18286')).toContain('还没到贵州');
+    expect(note('18287')).toContain('「丁午」不合干支');
+    expect(note('18288')).toContain('回任浙江巡抚');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

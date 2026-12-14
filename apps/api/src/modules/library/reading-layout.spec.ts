@@ -734,6 +734,22 @@ describe('Qing ministries', () => {
     expect(note('18370')).toContain('阿克达春');
   });
 
+  it('keeps mid Guangxu patrol names, dates and interim appointments traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18371')).toContain('李秉衡仍');
+    expect(note('18372')).toContain('刚毅从山西');
+    expect(note('18373')).toContain('沈晋祥');
+    expect(note('18374')).toContain('五月十五日');
+    expect(note('18375')).toContain('劉錦棠代');
+    expect(note('18376')).toContain('刘树堂');
+    expect(note('18377')).toContain('二月二十八日');
+    expect(note('18378')).toContain('谭中丞奏稿');
+    expect(note('18379')).toContain('新疆图志');
+    expect(note('18380')).toContain('上年获任');
+    expect(note('18381')).toContain('嵩昆');
+    expect(note('18382')).toContain('九月戊辰复设');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

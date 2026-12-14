@@ -899,6 +899,16 @@ GUANGXU_XINJIANG_GARRISON_NOTES = {
     1887: '九月塔尔巴哈台参赞大臣春满被免，额尔庆额暂代。西宁栏在这一年空着。《德宗实录》卷二百三十三记上年准李慎回旗守丧，保留原职，由福裕暂署。这一格没有注明李慎何时回任。',
 }
 
+GUANGXU_GARRISON_HANDOFF_NOTES = {
+    1888: '吉林将军希元调福州，长顺接任。文硕正月奉召，《德宗本纪》二月才记革职。西宁栏的萨凌阿与年表同治三年记在库车殉难的同名者分开看。',
+    1889: '奎斌从湖北调任察哈尔都统，这里记十一月甲子，卷204和《德宗实录》卷二百七十七记丁卯。科布多的双寿虽获任，原表明写「未任」。',
+    1890: '长庚从驻藏调伊犁，两栏都写五月乙亥，与《德宗实录》相合。升泰接办驻藏事务，本纪与实录记在次日丙子。科布多栏虽列双寿，沙克都林扎布仍以参赞大臣身份上奏。',
+    1891: '奎斌从察哈尔调往热河，德铭接察哈尔，廷雍暂代的是热河。萨凌阿遇丧获准回旗，保留西宁原职，奎顺暂署。科布多栏接在双寿卒后的是魁福的任命。',
+    1892: '奎顺上年暂署，九月萨凌阿因病卸任，奎顺才接任。升泰卒于仁进冈。奎焕八月已奉命商议印藏商约，表把接任驻藏大臣记在九月。科布多栏又列沙克都林扎布，交接日期待考。',
+    1893: '热河栏只写廷雍六月丙辰署理。对读《德宗实录》卷三百二十五，次日丁巳朝廷就任命庆裕。《庆裕传》也记在这一年，下一行热河栏因此直接从庆裕调走写起。',
+    1894: '长顺出师，恩泽代署吉林。依克唐阿出师后，增祺代办黑龙江事务。十月依克唐阿革职，恩泽获任黑龙江将军，增祺继续代办。次年十月长顺回任吉林，恩泽才接办黑龙江。',
+}
+
 JIAQING_PATROL_NOTES = {
     1796: '六月张诚基从江苏调安徽，八月又调广东。朱珪从两广总督降任安徽巡抚，本表记八月辛巳，总督表记辛丑。广西栏「成寧」承上卷，本纪及当年官员奏档均作成林。',
     1797: '朱珪三月奉调，本传记他先后任兵部、吏部尚书，仍管安徽。表把万宁暂署列在安徽栏，万宁六月的交印题本却写他暂护江西巡抚。台布从江西转署广西，接替表中写作「成寧」的成林。',
@@ -1210,6 +1220,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + EARLY_GUANGXU_GARRISON_NOTES[year]
             if v == 208 and year in GUANGXU_XINJIANG_GARRISON_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + GUANGXU_XINJIANG_GARRISON_NOTES[year]
+            if v == 208 and year in GUANGXU_GARRISON_HANDOFF_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + GUANGXU_GARRISON_HANDOFF_NOTES[year]
             year += 1
     assert year == last+1
 

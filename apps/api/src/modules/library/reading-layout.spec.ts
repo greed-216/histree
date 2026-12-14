@@ -1013,6 +1013,17 @@ describe('Qing ministries', () => {
     expect(note('18638')).toContain('保留原职');
   });
 
+  it('keeps Guangxu handoffs and simultaneous postings traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18639')).toContain('库车殉难');
+    expect(note('18640')).toContain('双寿虽获任');
+    expect(note('18641')).toContain('次日丙子');
+    expect(note('18642')).toContain('奎顺暂署');
+    expect(note('18643')).toContain('仁进冈');
+    expect(note('18644')).toContain('任命庆裕');
+    expect(note('18645')).toContain('恩泽才接办黑龙江');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

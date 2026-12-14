@@ -545,6 +545,20 @@ describe('Qing ministries', () => {
     }
   });
 
+  it('keeps disputed destinations and temporary appointments visible in Qianlong years 12 to 21', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18222')).toContain('贵州一格');
+    expect(note('18223')).toContain('准泰调山东，阿里衮调山西');
+    expect(note('18224')).toContain('衛哲治山東巡撫');
+    expect(note('18225')).toContain('留在安徽');
+    expect(note('18226')).toContain('庚寅');
+    expect(note('18227')).toContain('胡宝瑔');
+    expect(note('18228')).toContain('定常');
+    expect(note('18229')).toContain('四川栏');
+    expect(note('18230')).toContain('还没动身');
+    expect(note('18231')).toContain('蒋炳署理湖南');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

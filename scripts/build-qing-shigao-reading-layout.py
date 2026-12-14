@@ -880,6 +880,15 @@ TONGZHI_GARRISON_NOTES = {
     1874: '四月长顺去职，额勒和布从察哈尔调乌里雅苏台，庆春接察哈尔，表记壬辰，本纪记辛卯。黑龙江将军丰绅字汉文，出身吉林驻防。善庆调绥远城，表中记七月，《善庆传》记在光绪改元时。',
 }
 
+EARLY_GUANGXU_GARRISON_NOTES = {
+    1875: '崇实正月赴奉天，二月己卯才署理盛京将军。吉林将军奕榕六月被革职，由穆图善署理。景廉奉召、金顺接任乌鲁木齐都统，年表记三月丙寅，《德宗本纪》记乙丑。',
+    1876: '盛京栏记崇实十月庚辰去世，卷194记癸丑，《德宗实录》卷四十一在癸丑记赐恤。荣全奉召、金顺调伊犁，年表和实录记乙卯，本纪记甲寅。英翰接办乌鲁木齐，实录写署理，《英翰传》还记本年实授。',
+    1877: '四月庆春调福州，瑞联由察哈尔转绥远城，春福接察哈尔。七月恒训接替额勒和布，八月又调成都。春福随即由察哈尔调往乌里雅苏台，穆图善接任察哈尔都统。',
+    1878: '豫师从西宁调署乌鲁木齐都统，到任前由金运昌暂代。十月恭镗署理，《恭镗传》到次年才写升任都统。吉林栏的「銘安尋回」指铭安不久便回任，崇绮只是暂署。',
+    1879: '丰绅调绥远城，黑龙江栏写十月丁亥，绥远城栏写十一月丁亥。希元未到任，丰绅尚未交卸。察哈尔栏另记十月戊午景丰调走、祥亨接任。《德宗实录》卷一百四把这组调任都记在十一月丁亥。',
+    1880: '喜昌由西宁调乌里雅苏台，参赞栏写六月丙午，西宁栏写丁未。《德宗实录》卷一百十四记丙午任命喜昌，次日命福锟接办西宁事务。七月喜昌奉派赴吉林协防，桂祥代署参赞。',
+}
+
 JIAQING_PATROL_NOTES = {
     1796: '六月张诚基从江苏调安徽，八月又调广东。朱珪从两广总督降任安徽巡抚，本表记八月辛巳，总督表记辛丑。广西栏「成寧」承上卷，本纪及当年官员奏档均作成林。',
     1797: '朱珪三月奉调，本传记他先后任兵部、吏部尚书，仍管安徽。表把万宁暂署列在安徽栏，万宁六月的交印题本却写他暂护江西巡抚。台布从江西转署广西，接替表中写作「成寧」的成林。',
@@ -1187,6 +1196,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + LATE_XIANFENG_GARRISON_NOTES[year]
             if v == 208 and year in TONGZHI_GARRISON_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + TONGZHI_GARRISON_NOTES[year]
+            if v == 208 and year in EARLY_GUANGXU_GARRISON_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + EARLY_GUANGXU_GARRISON_NOTES[year]
             year += 1
     assert year == last+1
 

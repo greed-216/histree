@@ -992,6 +992,16 @@ describe('Qing ministries', () => {
     expect(note('18624')).toContain('丰绅');
   });
 
+  it('keeps early Guangxu garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18626')).toContain('三月丙寅');
+    expect(note('18627')).toContain('本年实授');
+    expect(note('18628')).toContain('恒训接替额勒和布');
+    expect(note('18629')).toContain('金运昌暂代');
+    expect(note('18630')).toContain('丰绅尚未交卸');
+    expect(note('18631')).toContain('桂祥代署参赞');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

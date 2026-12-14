@@ -1002,6 +1002,17 @@ describe('Qing ministries', () => {
     expect(note('18631')).toContain('桂祥代署参赞');
   });
 
+  it('keeps Xinjiang reorganization and Guangxu garrison notes traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18632')).toContain('岐元调成都');
+    expect(note('18633')).toContain('李愼就是李慎');
+    expect(note('18634')).toContain('继格到任前');
+    expect(note('18635')).toContain('喀喇沙尔在八年');
+    expect(note('18636')).toContain('锡纶从塔尔巴哈台');
+    expect(note('18637')).toContain('十四年才实授');
+    expect(note('18638')).toContain('保留原职');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

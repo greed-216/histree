@@ -1128,6 +1128,17 @@ describe('Qing ministries', () => {
     expect(note('19125')).toContain('林董');
   });
 
+  it('checks late-incoming-envoys against the cross-row notes', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('19127')).toContain('脱漏');
+    expect(note('19129')).toContain('海靖');
+    expect(note('19139')).toContain('1900年');
+    expect(note('19141')).toContain('韩国');
+    expect(note('19153')).toContain('瑞典使臣');
+    expect(note('19156')).toContain('1909年');
+    expect(note('19158')).toContain('比利时');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

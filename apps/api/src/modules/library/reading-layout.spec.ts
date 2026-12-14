@@ -771,6 +771,18 @@ describe('Qing ministries', () => {
     expect(note('18396')).toContain('1912年');
   });
 
+  it('keeps Kangxi garrison appointments and namesakes traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18400')).toContain('1659年');
+    expect(note('18416')).toContain('安珠护');
+    expect(note('18421')).toContain('伊巴汉');
+    expect(note('18427')).toContain('已经是六月');
+    expect(note('18434')).toContain('宗室费扬固');
+    expect(note('18436')).toContain('苏努署理');
+    expect(note('18437')).toContain('晚列了一年');
+    expect(note('18439')).toContain('沙纳海');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

@@ -684,6 +684,21 @@ describe('Qing ministries', () => {
     expect(note('18329')).toContain('病逝于潮州');
   });
 
+  it('keeps Xianfeng patrol names, dates and interim appointments traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18333')).toContain('王植五月');
+    expect(note('18334')).toContain('李僡');
+    expect(note('18335')).toContain('刘裕鉁');
+    expect(note('18336')).toContain('解除署任');
+    expect(note('18337')).toContain('陆元烺');
+    expect(note('18338')).toContain('暂护');
+    expect(note('18339')).toContain('江国霖');
+    expect(note('18340')).toContain('徐之铭');
+    expect(note('18341')).toContain('瑞璸');
+    expect(note('18342')).toContain('黄赞汤');
+    expect(note('18343')).toContain('李续宜调回安徽');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

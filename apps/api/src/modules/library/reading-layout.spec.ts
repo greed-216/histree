@@ -574,6 +574,22 @@ describe('Qing ministries', () => {
     expect(note('18242')).toContain('十一月又调回湖北');
   });
 
+  it('distinguishes the dates of the outgoing and incoming governors in Qianlong years 33 to 44', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18243')).toContain('改派文绶');
+    expect(note('18244')).toContain('六月丙辰');
+    expect(note('18245')).toContain('吴达善');
+    expect(note('18246')).toContain('三月戊午');
+    expect(note('18247')).toContain('勒尔谨');
+    expect(note('18248')).toContain('十一月壬申');
+    expect(note('18249')).toContain('荣柱继续照管');
+    expect(note('18250')).toContain('走到贵州');
+    expect(note('18251')).toContain('次日癸丑');
+    expect(note('18252')).toContain('回原任');
+    expect(note('18253')).toContain('礼部侍郎');
+    expect(note('18254')).toContain('七月乙未');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

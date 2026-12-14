@@ -839,6 +839,14 @@ LATE_DAOGUANG_GARRISON_NOTES = {
     1845: '《麟庆传》说麟庆获任库伦办事大臣后因病未能赴任，三月改派成凯。盛京交接本纪记在八月，年表和《宣宗实录》卷四百二十一记在九月。奕山和舒兴阿对调，伊犁栏写丙午，和阗栏和实录写丙寅。',
 }
 
+LAST_DAOGUANG_GARRISON_NOTES = {
+    1846: '热河和乌里雅苏台两栏都写桂轮。上年和下年热河栏写桂良，《桂良传》也记他任热河都统，二十八年回京。桂轮另有其人。十一月他和杭州将军特依顺对调，《宣宗本纪》把他的去处写作荆州，《长龄传》和《宣宗实录》卷四百三十六都写杭州。',
+    1847: '四月英隆从江宁调绥远城，十一月转黑龙江。成玉接任绥远城将军，盛埙署理。奕山八月从伊犁调往叶尔羌，随后奉差协助布彦泰，吉明署理叶尔羌参赞。表中赛什雅拉泰，本纪写作赛什雅勒泰。',
+    1848: '叶尔羌栏的「補」是正式任命。吉明上年署理参赞，到本年三月才实授，奕山回伊犁任参赞。绥远城栏写十一月甲午托明阿接任，《宣宗实录》卷四百六十一同日记他和成玉对调，《宣宗本纪》则记丁酉。',
+    1849: '六月己丑毓书获任热河都统，第二天便与乌鲁木齐都统惟勤对调。惟勤到任前由明训署理。十月奉召的是明训，接替他的人表写庆福，《宣宗本纪》和《宣宗实录》卷四百七十三都写赓福，日期也从己丑变为庚寅。',
+    1850: '这一年仍用道光年号。宣宗正月去世，之后的任免可查《文宗本纪》。奕山由伊犁参赞大臣升任将军，年表和《文宗本纪》都记三十年十一月戊戌，《奕山传》记二十九年。前任萨迎阿本年奉召，本传在咸丰元年记召回授职。',
+}
+
 JIAQING_PATROL_NOTES = {
     1796: '六月张诚基从江苏调安徽，八月又调广东。朱珪从两广总督降任安徽巡抚，本表记八月辛巳，总督表记辛丑。广西栏「成寧」承上卷，本纪及当年官员奏档均作成林。',
     1797: '朱珪三月奉调，本传记他先后任兵部、吏部尚书，仍管安徽。表把万宁暂署列在安徽栏，万宁六月的交印题本却写他暂护江西巡抚。台布从江西转署广西，接替表中写作「成寧」的成林。',
@@ -1138,6 +1146,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + MID_DAOGUANG_GARRISON_NOTES[year]
             if v == 207 and year in LATE_DAOGUANG_GARRISON_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + LATE_DAOGUANG_GARRISON_NOTES[year]
+            if v == 207 and year in LAST_DAOGUANG_GARRISON_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + LAST_DAOGUANG_GARRISON_NOTES[year]
             year += 1
     assert year == last+1
 

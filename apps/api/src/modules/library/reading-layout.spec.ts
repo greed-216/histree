@@ -590,6 +590,27 @@ describe('Qing ministries', () => {
     expect(note('18254')).toContain('七月乙未');
   });
 
+  it('keeps variant readings and acting appointments distinct in Qianlong years 45 to 60', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18255')).toContain('颜希深');
+    expect(note('18256')).toContain('仍暂管湖南');
+    expect(note('18257')).toContain('国泰');
+    expect(note('18258')).toContain('广西巡抚朱椿');
+    expect(note('18259')).toContain('陆耀');
+    expect(note('18260')).toContain('次日又改调湖南');
+    expect(note('18261')).toContain('正式升任');
+    expect(note('18262')).toContain('麟書');
+    expect(note('18263')).toContain('鄭源璹辛巳海寧');
+    expect(note('18264')).toContain('次日癸酉');
+    expect(note('18265')).toContain('十一月丁丑');
+    expect(note('18266')).toContain('郑源璹护理');
+    expect(note('18267')).toContain('十二月再调浙江');
+    expect(note('18268')).toContain('八月庚午');
+    expect(note('18269')).toContain('姚棻尋回');
+    expect(note('18270')).toContain('都写成林');
+    expect(note('18270')).toContain('没有赴任');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

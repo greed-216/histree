@@ -855,6 +855,15 @@ EARLY_XIANFENG_GARRISON_NOTES = {
     1855: '十二月奕湘由乌里雅苏台调盛京，英隆由盛京调热河，柏葰由热河调户部。《文宗本纪》把三项任命都记在乙巳，盛京栏写己巳。奕山接任黑龙江将军，本纪记丙午，表中前任奕格病免记丁未。',
 }
 
+LATE_XIANFENG_GARRISON_NOTES = {
+    1856: '盛京由承志暂代，三月才改任庆祺。十月常清从叶尔羌调任伊犁将军，庆英由和阗接叶尔羌。十二月裕瑞从喀喇沙尔调到喀什噶尔，格内称办事大臣，表头仍写领队大臣。',
+    1857: '盛京将军庆祺二月请假，承志署理，六月庆祺回任。「任」在这里指回到原职。伊犁将军扎拉芬泰上年奉召，四月又接替常清。驻藏大臣的交接在闰五月。',
+    1858: '《文宗本纪》七月丁丑才记喀什噶尔领队大臣升为办事大臣，表内从三年起已用新称。六月玉明赴盛京，疆臣表作己酉署任，卷190记辛酉调离礼部，本纪则在庚申记玉明任盛京将军。',
+    1859: '特普钦正月署吉林将军，景淳不久回任。八月奕山奉召，特普钦又署黑龙江将军。伊犁参赞景廉的任命，《景廉传》记在上年。驻藏栏记崇实获任，次年七月本纪记他署理四川总督，任命和到任要分开看。',
+    1860: '乌鲁木齐栏七月己酉调离的是常清，对读伊犁栏可知他改任伊犁将军。法福礼先署理，后接任都统。库伦、库车都写十一月甲午任命景纹。次年景纹从库车调出，库伦仍列色克通阿，不能据此认定景纹兼任两地。',
+    1861: '吉林将军景淳改名景纶，下一行仍是同一人。七月文宗去世，此后任命可查《穆宗本纪》。景纹调驻藏，本纪记七月戊申，库车栏记七月庚戌。驻藏栏十月丁丑写的是崇实调离。',
+}
+
 JIAQING_PATROL_NOTES = {
     1796: '六月张诚基从江苏调安徽，八月又调广东。朱珪从两广总督降任安徽巡抚，本表记八月辛巳，总督表记辛丑。广西栏「成寧」承上卷，本纪及当年官员奏档均作成林。',
     1797: '朱珪三月奉调，本传记他先后任兵部、吏部尚书，仍管安徽。表把万宁暂署列在安徽栏，万宁六月的交印题本却写他暂护江西巡抚。台布从江西转署广西，接替表中写作「成寧」的成林。',
@@ -1158,6 +1167,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + LAST_DAOGUANG_GARRISON_NOTES[year]
             if v == 208 and year in EARLY_XIANFENG_GARRISON_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + EARLY_XIANFENG_GARRISON_NOTES[year]
+            if v == 208 and year in LATE_XIANFENG_GARRISON_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + LATE_XIANFENG_GARRISON_NOTES[year]
             year += 1
     assert year == last+1
 

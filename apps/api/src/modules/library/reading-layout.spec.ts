@@ -965,6 +965,16 @@ describe('Qing ministries', () => {
     expect(note('18604')).toContain('柏葰');
   });
 
+  it('keeps late Xianfeng garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18605')).toContain('领队大臣');
+    expect(note('18606')).toContain('闰五月');
+    expect(note('18607')).toContain('七月丁丑');
+    expect(note('18608')).toContain('特普钦');
+    expect(note('18609')).toContain('景纹');
+    expect(note('18610')).toContain('景纶');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

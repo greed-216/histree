@@ -664,6 +664,26 @@ describe('Qing ministries', () => {
     expect(note('18314')).toContain('八月庚辰');
   });
 
+  it('preserves variant names and distinguishes appointments from arrival in Daoguang years 16 to 30', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18315')).toContain('汤金钊');
+    expect(note('18316')).toContain('龚绶');
+    expect(note('18317')).toContain('赵炳言');
+    expect(note('18318')).toContain('也没赴任');
+    expect(note('18319')).toContain('程楙采');
+    expect(note('18320')).toContain('都写湖北');
+    expect(note('18321')).toContain('孙善宝');
+    expect(note('18322')).toContain('管遹群');
+    expect(note('18323')).toContain('王笃');
+    expect(note('18324')).toContain('陕甘总督');
+    expect(note('18325')).toContain('陆荫奎');
+    expect(note('18325')).toContain('杨以增');
+    expect(note('18326')).toContain('张澧中');
+    expect(note('18327')).toContain('刘喜海');
+    expect(note('18328')).toContain('守丧期满');
+    expect(note('18329')).toContain('病逝于潮州');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

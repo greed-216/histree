@@ -808,6 +808,19 @@ describe('Qing ministries', () => {
     expect(note('18486')).toContain('次日丁酉');
   });
 
+  it('keeps Qianlong garrison replacements and acting officers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18488')).toContain('「七十」');
+    expect(note('18489')).toContain('达尔党阿');
+    expect(note('18490')).toContain('古北口');
+    expect(note('18491')).toContain('八十五是人名');
+    expect(note('18492')).toContain('还没到');
+    expect(note('18493')).toContain('永兴');
+    expect(note('18494')).toContain('卒讯');
+    expect(note('18496')).toContain('先署理盛京将军');
+    expect(note('18497')).toContain('十月丙寅');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

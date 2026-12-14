@@ -718,6 +718,22 @@ describe('Qing ministries', () => {
     expect(layout.tables['qing-shigao-v204-1875'].column_labels!.slice(12, 14)).toEqual(['湖北','湖南']);
   });
 
+  it('keeps early Guangxu patrol names, dates and interim appointments traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18359')).toContain('陕西巡抚');
+    expect(note('18360')).toContain('李文敏');
+    expect(note('18361')).toContain('葛品连');
+    expect(note('18362')).toContain('吴赞诚');
+    expect(note('18363')).toContain('李明墀');
+    expect(note('18364')).toContain('葆亨');
+    expect(note('18365')).toContain('黎培敬');
+    expect(note('18366')).toContain('任道镕');
+    expect(note('18367')).toContain('徐延旭');
+    expect(note('18368')).toContain('暂缓交卸');
+    expect(note('18369')).toContain('改设台湾巡抚');
+    expect(note('18370')).toContain('阿克达春');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

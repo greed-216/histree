@@ -835,6 +835,20 @@ describe('Qing ministries', () => {
     expect(note('18507')).toContain('闰二月辛亥');
   });
 
+  it('keeps Qianlong Ili appointments and Dihua office changes traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18508')).toContain('乌勒登');
+    expect(note('18509')).toContain('舍图肯');
+    expect(note('18510')).toContain('尹勒图');
+    expect(note('18511')).toContain('伊尔图');
+    expect(note('18512')).toContain('青海办事大臣');
+    expect(note('18513')).toContain('改设参赞大臣');
+    expect(note('18514')).toContain('车布登扎布');
+    expect(note('18515')).toContain('实麟去库车');
+    expect(note('18516')).toContain('阿克苏栏仍空着');
+    expect(note('18517')).toContain('申保仍协助办事');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

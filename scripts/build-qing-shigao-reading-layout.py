@@ -929,6 +929,12 @@ FINAL_GUANGXU_GARRISON_NOTES = {
     1908: '东三省改设督抚后，前三栏留空。绥远城将军贻谷被捕，信勤署理，胡孚宸暂管印务。表记四月乙卯，本纪列在丙辰。胡孚宸和三十一年暂管西宁事务的胡孚骏是两人。',
 }
 
+XUANTONG_GARRISON_NOTES = {
+    1909: '从这里起改排十三职。前两栏是伊犁和绥远城。科布多参赞大臣、办事大臣分列第七和第十栏。八月诚勋从察哈尔调热河，溥良从礼部调察哈尔。库伦一栏的三多此时署理，后来才正式获任。',
+    1910: '广福上年署伊犁，本纪在本年三月记正式授职。堃岫调绥远城，奎芳接乌里雅苏台将军，年表与本纪记九月乙巳，《宣统政纪》卷四十二记丙午。科布多办事大臣锡恒还兼署塔尔巴哈台参赞，七月去世。',
+    1911: '察哈尔栏先写十月，再写九月。本纪在十月先记黄懋澄兼署，后记冯国璋获任。《宣统政纪》卷六十六说冯国璋赴任前由何宗莲署理。伊犁志锐遇害，表记十月，本纪记十一月。乌里雅苏台参赞与科布多办事大臣两栏都写桂芳，是否同人待考。驻藏栏的「明年三月」指1912年三月。川滇边务栏两处「未任」先指王人文，后指赵尔丰。',
+}
+
 JIAQING_PATROL_NOTES = {
     1796: '六月张诚基从江苏调安徽，八月又调广东。朱珪从两广总督降任安徽巡抚，本表记八月辛巳，总督表记辛丑。广西栏「成寧」承上卷，本纪及当年官员奏档均作成林。',
     1797: '朱珪三月奉调，本传记他先后任兵部、吏部尚书，仍管安徽。表把万宁暂署列在安徽栏，万宁六月的交印题本却写他暂护江西巡抚。台布从江西转署广西，接替表中写作「成寧」的成林。',
@@ -1246,6 +1252,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + LATE_GUANGXU_GARRISON_NOTES[year]
             if v == 208 and year in FINAL_GUANGXU_GARRISON_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + FINAL_GUANGXU_GARRISON_NOTES[year]
+            if v == 208 and year in XUANTONG_GARRISON_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + XUANTONG_GARRISON_NOTES[year]
             year += 1
     assert year == last+1
 

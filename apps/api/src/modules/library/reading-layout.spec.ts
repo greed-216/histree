@@ -1046,6 +1046,13 @@ describe('Qing ministries', () => {
     expect(note('18659')).toContain('前三栏留空');
   });
 
+  it('keeps Xuantong garrison offices and cross-year annotations traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18661')).toContain('第七和第十栏');
+    expect(note('18662')).toContain('上年署伊犁');
+    expect(note('18663')).toContain('1912年三月');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

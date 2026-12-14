@@ -761,6 +761,16 @@ describe('Qing ministries', () => {
     expect(note('18389')).toContain('岑春蓂');
   });
 
+  it('keeps final Qing patrol names, dates and interim appointments traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18390')).toContain('岑春蓂');
+    expect(note('18391')).toContain('程德全');
+    expect(note('18392')).toContain('继昌');
+    expect(note('18394')).toContain('早列了一年');
+    expect(note('18395')).toContain('沈秉堃');
+    expect(note('18396')).toContain('1912年');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

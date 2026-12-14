@@ -699,6 +699,25 @@ describe('Qing ministries', () => {
     expect(note('18343')).toContain('李续宜调回安徽');
   });
 
+  it('keeps Tongzhi patrol names, dates and interim appointments traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18345')).toContain('三月署理');
+    expect(note('18346')).toContain('仍留在军中');
+    expect(note('18347')).toContain('唐训方');
+    expect(note('18348')).toContain('赵长龄');
+    expect(note('18349')).toContain('蒋益澧');
+    expect(note('18350')).toContain('郭柏荫');
+    expect(note('18351')).toContain('三月癸丑');
+    expect(note('18352')).toContain('初三日');
+    expect(note('18353')).toContain('二十二日');
+    expect(note('18354')).toContain('闽浙总督');
+    expect(note('18355')).toContain('恩锡');
+    expect(note('18356')).toContain('王凯泰');
+    expect(note('18357')).toContain('调安徽');
+    expect(note('18358')).toContain('原表');
+    expect(layout.tables['qing-shigao-v204-1875'].column_labels!.slice(12, 14)).toEqual(['湖北','湖南']);
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

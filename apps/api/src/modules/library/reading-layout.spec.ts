@@ -559,6 +559,21 @@ describe('Qing ministries', () => {
     expect(note('18231')).toContain('蒋炳署理湖南');
   });
 
+  it('shows changes of office and variant names in Qianlong years 22 to 32', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18232')).toContain('劉慥暫護');
+    expect(note('18233')).toContain('吴士功');
+    expect(note('18234')).toContain('七月');
+    expect(note('18235')).toContain('常钧署理江西');
+    expect(note('18236')).toContain('託庸關係巡撫');
+    expect(note('18237')).toContain('浙江海塘');
+    expect(note('18238')).toContain('阿尔泰接任');
+    expect(note('18239')).toContain('移驻兰州');
+    expect(note('18240')).toContain('闰二月戊辰');
+    expect(note('18241')).toContain('次日接任');
+    expect(note('18242')).toContain('十一月又调回湖北');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

@@ -847,6 +847,14 @@ LAST_DAOGUANG_GARRISON_NOTES = {
     1850: '这一年仍用道光年号。宣宗正月去世，之后的任免可查《文宗本纪》。奕山由伊犁参赞大臣升任将军，年表和《文宗本纪》都记三十年十一月戊戌，《奕山传》记二十九年。前任萨迎阿本年奉召，本传在咸丰元年记召回授职。',
 }
 
+EARLY_XIANFENG_GARRISON_NOTES = {
+    1851: '恒春这一年先后担任三个职务。二月他从刑部右侍郎调任察哈尔都统，后来又任刑部尚书。这里记他八月戊辰调离，卷190则把前任尚书病免记在闰八月。库伦栏的纳勒亨额，次年起写作讷勒亨额。',
+    1852: '文蔚的调动要横读两栏。《文蔚传》记他先任喀喇沙尔办事大臣，后调哈密。表中先后写己亥、戊戌和丁酉，干支顺序有疑。乌里雅苏台七月由参赞大臣善焘暂代将军，十二月奉召一事记在参赞栏。',
+    1853: '二月绥远城栏写乐斌接替托明阿，乌鲁木齐栏同日也写乐斌调离。《文宗本纪》二月壬辰却写文斌，八月调成都才写乐斌。喀什噶尔表头仍称领队大臣，九月接任的常清在格内已称办事大臣。',
+    1854: '哈密栏从「癸未保恆遷」起，接的是塔尔巴哈台的交接。二月癸未保恒和春熙对调，可对读乌什栏。十月哈密由色克通阿接明谊，塔尔巴哈台由英秀接舒兴阿，次年两栏正好分列这两人。「英俊署」归属待考。喀什噶尔栏与乌里雅苏台栏都写扎拉芬泰，是否同一人尚未确定。',
+    1855: '十二月奕湘由乌里雅苏台调盛京，英隆由盛京调热河，柏葰由热河调户部。《文宗本纪》把三项任命都记在乙巳，盛京栏写己巳。奕山接任黑龙江将军，本纪记丙午，表中前任奕格病免记丁未。',
+}
+
 JIAQING_PATROL_NOTES = {
     1796: '六月张诚基从江苏调安徽，八月又调广东。朱珪从两广总督降任安徽巡抚，本表记八月辛巳，总督表记辛丑。广西栏「成寧」承上卷，本纪及当年官员奏档均作成林。',
     1797: '朱珪三月奉调，本传记他先后任兵部、吏部尚书，仍管安徽。表把万宁暂署列在安徽栏，万宁六月的交印题本却写他暂护江西巡抚。台布从江西转署广西，接替表中写作「成寧」的成林。',
@@ -1148,6 +1156,8 @@ def province_rows(v, rows, ps, grid, positions, text, section, tables, paragraph
                 entry['calendar_note'] = entry.get('calendar_note', '') + LATE_DAOGUANG_GARRISON_NOTES[year]
             if v == 207 and year in LAST_DAOGUANG_GARRISON_NOTES:
                 entry['calendar_note'] = entry.get('calendar_note', '') + LAST_DAOGUANG_GARRISON_NOTES[year]
+            if v == 208 and year in EARLY_XIANFENG_GARRISON_NOTES:
+                entry['calendar_note'] = entry.get('calendar_note', '') + EARLY_XIANFENG_GARRISON_NOTES[year]
             year += 1
     assert year == last+1
 

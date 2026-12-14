@@ -849,6 +849,20 @@ describe('Qing ministries', () => {
     expect(note('18517')).toContain('申保仍协助办事');
   });
 
+  it('keeps later Qianlong garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18518')).toContain('巴林王巴图');
+    expect(note('18519')).toContain('恒山保');
+    expect(note('18520')).toContain('暂管');
+    expect(note('18521')).toContain('克勤郡王');
+    expect(note('18522')).toContain('乌什哈达');
+    expect(note('18523')).toContain('巴图暂署');
+    expect(note('18524')).toContain('佟佳氏');
+    expect(note('18525')).toContain('图思义');
+    expect(note('18526')).toContain('苏木克');
+    expect(note('18527')).toContain('佛住');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

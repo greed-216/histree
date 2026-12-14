@@ -783,6 +783,19 @@ describe('Qing ministries', () => {
     expect(note('18439')).toContain('沙纳海');
   });
 
+  it('keeps later Kangxi and Yongzheng garrison records traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18449')).toContain('礼部尚书');
+    expect(note('18453')).toContain('去世的消息');
+    expect(note('18458')).toContain('陈太');
+    expect(note('18462')).toContain('乌里雅苏台');
+    expect(note('18469')).toContain('哈达');
+    expect(note('18471')).toContain('塔尔岱');
+    expect(note('18472')).toContain('杜赉');
+    expect(note('18473')).toContain('阿尔逊');
+    expect(note('18474')).toContain('署理');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

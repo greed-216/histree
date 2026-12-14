@@ -821,6 +821,20 @@ describe('Qing ministries', () => {
     expect(note('18497')).toContain('十月丙寅');
   });
 
+  it('keeps mid Qianlong garrison transfers traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18498')).toContain('保云');
+    expect(note('18499')).toContain('萨拉善');
+    expect(note('18500')).toContain('扎隆阿');
+    expect(note('18501')).toContain('德舒');
+    expect(note('18502')).toContain('对调');
+    expect(note('18503')).toContain('察哈尔都统');
+    expect(note('18504')).toContain('伊犁将军');
+    expect(note('18505')).toContain('七十五是人名');
+    expect(note('18506')).toContain('伍弥泰');
+    expect(note('18507')).toContain('闰二月辛亥');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

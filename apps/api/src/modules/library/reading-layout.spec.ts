@@ -947,6 +947,15 @@ describe('Qing ministries', () => {
     expect(note('18591')).toContain('因病未能赴任');
   });
 
+  it('keeps final Daoguang garrison assignments traceable', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18592')).toContain('桂良传');
+    expect(note('18593')).toContain('盛埙署理');
+    expect(note('18594')).toContain('三月才实授');
+    expect(note('18595')).toContain('奉召的是明训');
+    expect(note('18596')).toContain('文宗本纪');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

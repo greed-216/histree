@@ -630,6 +630,21 @@ describe('Qing ministries', () => {
     expect(note('18288')).toContain('回任浙江巡抚');
   });
 
+  it('keeps names, leave and conflicting dates clear in Jiaqing years 16 to 25', () => {
+    const note = (id: string) => layout.paragraphs[key + 'p0' + id].calendar_note;
+    expect(note('18289')).toContain('没到任');
+    expect(note('18290')).toContain('景敏');
+    expect(note('18291')).toContain('李奕畴');
+    expect(note('18292')).toContain('「陳豫」指陈预');
+    expect(note('18292')).toContain('陈大文');
+    expect(note('18293')).toContain('兵部栏记戊戌');
+    expect(note('18294')).toContain('六月又调回湖北');
+    expect(note('18295')).toContain('留任云南');
+    expect(note('18296')).toContain('临海案');
+    expect(note('18297')).toContain('没有赴任');
+    expect(note('18298')).toContain('帅承瀛');
+  });
+
   it('covers both 1644–1900 series without filling unused year groups', () => {
     for (const lower of [0,1]) {
       const years: number[] = [];

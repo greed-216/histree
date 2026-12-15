@@ -433,6 +433,18 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015103'].calendar_note).toContain('策凌');
   });
 
+  it('keeps alternate years and adoptive parents beside the relevant princesses', () => {
+    expect(layout.paragraphs[key+'p015098'].calendar_note).toContain('三十一年十月己亥');
+    expect(layout.paragraphs[key+'p015105'].calendar_note).toContain('闰四月');
+    expect(layout.paragraphs[key+'p015106'].calendar_note).toContain('苍津');
+    expect(layout.paragraphs[key+'p015107'].calendar_note).toContain('孙承迈');
+    expect(layout.paragraphs[key+'p015114'].calendar_note).toContain('常宁');
+    expect(layout.paragraphs[key+'p015117'].calendar_note).toContain('未進月');
+    expect(layout.paragraphs[key+'p015119'].calendar_note).toContain('胤礽');
+    expect(layout.paragraphs[key+'p015120'].calendar_note).toContain('允祥');
+    expect(layout.paragraphs[key+'p015121'].calendar_note).toContain('允禄');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

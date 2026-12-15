@@ -318,6 +318,19 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014567'].calendar_note).toContain('岳希');
   });
 
+  it('anchors variant readings to the relevant family and office', () => {
+    expect(layout.paragraphs[key+'p014569'].calendar_note).toContain('噶布喇');
+    expect(layout.paragraphs[key+'p014580'].calendar_note).toContain('黑龙江将军');
+    expect(layout.paragraphs[key+'p014593'].calendar_note).toContain('伯尔逊');
+    expect(layout.paragraphs[key+'p014601'].calendar_note).toContain('劳亲');
+    expect(layout.paragraphs[key+'p014603'].calendar_note).toContain('过继');
+    expect(layout.paragraphs[key+'p014605'].calendar_note).toContain('二等辅国将军');
+    expect(layout.paragraphs[key+'p014617'].calendar_note).toContain('八年加');
+    expect(layout.paragraphs[key+'p014622'].calendar_note).toContain('生父是盛照');
+    expect(layout.paragraphs[key+'p014632'].calendar_note).toContain('积善阿');
+    expect(layout.paragraphs[key+'p014642'].calendar_note).toContain('普奇首次革爵');
+  });
+
   it('joins princely lineages only within the same original cell', () => {
     const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
     expect(rows).toHaveLength(1175);

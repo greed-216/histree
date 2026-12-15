@@ -345,9 +345,27 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014747'].calendar_note).toContain('排行');
   });
 
+  it('keeps all six first rows without headings and respects occupied columns', () => {
+    const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
+    const first = [14761,14939,14970,15029,15036,15055];
+    const headers = verifiedHeaders(layout,ids,[]);
+    ids.forEach((id,i) => {
+      expect(headers[id]).toEqual([]);
+      expect(layout.paragraphs[key+'p0'+first[i]]).toMatchObject({table_id:id,row_index:0});
+      expect(layout.tables[id].column_labels![0]).toBe('1');
+    });
+    const table = layout.tables[ids[0]];
+    expect(table.rows[0][0].slice(0,3)).toEqual([0,1,3]);
+    expect(table.rows[1][0][0]).toBe(1);
+    expect(table.rows[2][0][0]).toBe(7);
+    const p = {id:key+'p015055', kind:'table_row', content:'憫郡王〈文宗第二子。未命名，早薨，咸豐十一年追封〉'};
+    expect(readingRow(p,layout)?.is_header).toBe(false);
+    expect(readingRow({...p,content:p.content+'。'},layout)).toBeUndefined();
+  });
+
   it('joins princely lineages only within the same original cell', () => {
-    const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
-    expect(rows).toHaveLength(1175);
+    const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-5]-/.test(r.table_id));
+    expect(rows).toHaveLength(1463);
     for (const row of rows) {
       const grid = layout.tables[row.table_id].rows[row.row_index];
       for (const ref of row.context_cells || []) {

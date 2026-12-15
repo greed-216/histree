@@ -599,6 +599,18 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015241'].calendar_note).toContain('初袭和复袭');
   });
 
+  it('checks the last nine peerage notes in volume 168', () => {
+    expect(layout.paragraphs[key+'p015242'].calendar_note).toContain('从子');
+    expect(layout.paragraphs[key+'p015243'].calendar_note).toContain('阿尔塔西迪');
+    expect(layout.paragraphs[key+'p015244'].calendar_note).toContain('岳瀞');
+    expect(layout.paragraphs[key+'p015245'].calendar_note).toContain('文煇');
+    expect(layout.paragraphs[key+'p015246'].calendar_note).toContain('荣堃');
+    expect(layout.paragraphs[key+'p015247'].calendar_note).toContain('一等总兵官');
+    expect(layout.paragraphs[key+'p015248'].calendar_note).toContain('田宅');
+    expect(layout.paragraphs[key+'p015249'].calendar_note).toContain('白绘');
+    expect(layout.paragraphs[key+'p015250'].calendar_note).toContain('十五年三月');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

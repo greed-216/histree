@@ -581,6 +581,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015229'].calendar_note).toContain('惠伦');
   });
 
+  it('checks the six lines from Agui through both Weiyong titles', () => {
+    expect(layout.paragraphs[key+'p015230'].calendar_note).toContain('四月遣戍');
+    expect(layout.paragraphs[key+'p015231'].calendar_note).toContain('安成');
+    expect(layout.paragraphs[key+'p015232'].calendar_note).toContain('散秩大臣');
+    expect(layout.paragraphs[key+'p015233'].calendar_note).toContain('轻车都尉');
+    expect(layout.paragraphs[key+'p015234'].calendar_note).toContain('哈哴阿');
+    expect(layout.paragraphs[key+'p015235'].calendar_note).toContain('二月丁丑');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

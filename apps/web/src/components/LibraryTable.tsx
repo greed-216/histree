@@ -891,6 +891,14 @@ function LineageTable({
                   );
                 })}
             </dl>
+            {parts.map((p) =>
+              p.table_row?.calendar_note ? (
+                <p className="lineage-note" key={p.id} data-note-for={p.id}>
+                  <span>校读</span>
+                  {p.table_row.calendar_note}
+                </p>
+              ) : null,
+            )}
             <details>
               <summary>
                 原文与关联{count > 0 && "（" + count + " 条出处）"}

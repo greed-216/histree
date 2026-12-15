@@ -420,6 +420,19 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015081'].calendar_note).toContain('同母姐妹');
   });
 
+  it('pairs family names and disputed dates with the relevant princesses', () => {
+    expect(layout.paragraphs[key+'p015082'].calendar_note).toContain('吴应熊');
+    expect(layout.paragraphs[key+'p015084'].calendar_note).toContain('缺年数');
+    expect(layout.paragraphs[key+'p015086'].calendar_note).toContain('讷尔杜');
+    expect(layout.paragraphs[key+'p015089'].calendar_note).toContain('母氏不同');
+    expect(layout.paragraphs[key+'p015092'].calendar_note).toContain('达尔汉亲王');
+    expect(layout.paragraphs[key+'p015093'].calendar_note).toContain('1673年');
+    expect(layout.paragraphs[key+'p015096'].calendar_note).toContain('纳木达克');
+    expect(layout.paragraphs[key+'p015099'].calendar_note).toContain('乾隆八年');
+    expect(layout.paragraphs[key+'p015101'].calendar_note).toContain('闰八月');
+    expect(layout.paragraphs[key+'p015103'].calendar_note).toContain('策凌');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

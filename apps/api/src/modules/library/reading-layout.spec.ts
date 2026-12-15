@@ -345,6 +345,16 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014747'].calendar_note).toContain('排行');
   });
 
+  it('shows the conflicting dates, ranks and family links beside the correct households', () => {
+    expect(layout.paragraphs[key+'p014764'].calendar_note).toContain('八年五月');
+    expect(layout.paragraphs[key+'p014784'].calendar_note).toContain('载龄');
+    expect(layout.paragraphs[key+'p014790'].calendar_note).toContain('五十三年');
+    expect(layout.paragraphs[key+'p014796'].calendar_note).toContain('三十七年三月');
+    expect(layout.paragraphs[key+'p014802'].calendar_note).toContain('奕楓第三子');
+    expect(layout.paragraphs[key+'p014809'].calendar_note).toContain('塞思黑');
+    expect(layout.paragraphs[key+'p014814'].calendar_note).toContain('嗣父是弘暾');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

@@ -381,6 +381,21 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014999'].calendar_note).toContain('庆亲王');
   });
 
+  it('distinguishes adoptive lines, posthumous ranks and dates through the last prince table', () => {
+    expect(layout.paragraphs[key+'p015000'].calendar_note).toContain('载锐');
+    expect(layout.paragraphs[key+'p015020'].calendar_note).toContain('永璂');
+    expect(layout.paragraphs[key+'p015025'].calendar_note).toContain('绵性');
+    expect(layout.paragraphs[key+'p015030'].calendar_note).toContain('嘉庆二十五年');
+    expect(layout.paragraphs[key+'p015031'].calendar_note).toContain('道光三十年');
+    expect(layout.paragraphs[key+'p015036'].calendar_note).toContain('载中');
+    expect(layout.paragraphs[key+'p015041'].calendar_note).toContain('十五年');
+    expect(layout.paragraphs[key+'p015045'].calendar_note).toContain('载滢');
+    expect(layout.paragraphs[key+'p015050'].calendar_note).toContain('癸酉');
+    expect(layout.paragraphs[key+'p015051'].calendar_note).toContain('奕谟');
+    expect(layout.paragraphs[key+'p015052'].calendar_note).toContain('嗣孙');
+    expect(layout.paragraphs[key+'p015055'].calendar_note).toContain('追封年');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

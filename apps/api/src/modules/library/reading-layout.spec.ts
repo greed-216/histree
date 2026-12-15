@@ -308,6 +308,16 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014551'].calendar_note).toContain('文昭');
   });
 
+  it('keeps 布蘭泰 in the note for 恆明 and distinguishes the year of the ruling', () => {
+    const row = layout.paragraphs[key+'p014557'];
+    expect(row.fragments[6]).toEqual([7, 220, 246]);
+    expect(row.note_spans[6]).toEqual([222, 246]);
+    expect(layout.paragraphs[key+'p014413'].calendar_note).toContain('三十九年十二月追降');
+    expect(layout.paragraphs[key+'p014555'].calendar_note).toContain('五月再次');
+    expect(layout.paragraphs[key+'p014556'].calendar_note).toContain('十二年四月');
+    expect(layout.paragraphs[key+'p014567'].calendar_note).toContain('岳希');
+  });
+
   it('joins princely lineages only within the same original cell', () => {
     const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
     expect(rows).toHaveLength(1175);

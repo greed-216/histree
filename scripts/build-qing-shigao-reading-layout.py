@@ -1939,6 +1939,31 @@ LINEAGES = {
 }
 
 
+SUCCESSIONS = {
+    167: '外戚表',
+    **{v: '诸臣封爵世表' + part for v, part in
+       enumerate(('一', '二', '三', '四', '五上', '五下'), 168)},
+    **{v: '藩部世表' + part for v, part in enumerate('一二三', 209)},
+}
+
+
+def succession_columns(v, header, width, text):
+    labels = [word.strip() for word in text.split('\t')]
+    if v == 167:
+        assert width == 12 and labels == [n+'世' for n in (*'一二三四五六七八九十', '十一', '十二')]
+        assert [c[:2] for c in header] == [[i, 1] for i in range(width)]
+        return labels
+    # The Qing officials' 初封 heading spans the title and the name.
+    # The frontier tables instead have an empty heading over the division.
+    assert width == (20 if v <= 173 else 18)
+    assert header[0][:2] == [0, 2 if v <= 173 else 1]
+    assert [c[:2] for c in header[-(width-2):]] == [[i, 1] for i in range(2, width)]
+    numbers = [*'一二三四五六七八九十', *('十'+n for n in '一二三四五六七八')]
+    assert labels == ['初封'] + [n+'次襲' for n in numbers[:width-2]]
+    return ['爵号' if v <= 173 else '部属与爵号', '初封'] + [
+        '第 '+str(i)+' 次承袭' for i in range(1, width-1)]
+
+
 def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
     """Keep each original cell, even across a paragraph or page boundary."""
     assert len(rows) == len(ps)
@@ -1946,13 +1971,18 @@ def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
     for r, p in zip(rows, ps):
         prefix, = {f['path'].split('/tr[')[0] for f in r['cell_fragments']}
         groups.setdefault(prefix, []).append((r, p))
-    assert len(groups) == len(LINEAGES[v])
+    assert len(groups) == (1 if v in SUCCESSIONS else len(LINEAGES[v]))
     for n, (prefix, pairs) in enumerate(groups.items(), 1):
         grid, positions, width = M.grid([(k,e) for k,e in paths.items()
             if k.startswith(prefix+'/tr[') and M.tag(e)=='tr'])
         if not grid[-1]:
             grid.pop()
-        if v >= 164:
+        if v in SUCCESSIONS:
+            assert len(grid) == len(pairs)
+            assert all(cell[1] == 1 for line in grid[1:] for cell in line)
+            labels = succession_columns(v, grid[0], width, pairs[0][0]['text'])
+            headers = [pairs[0][1]['id']]
+        elif v >= 164:
             # The six tables start with a son, not a heading. A rowspan
             # reserves a column; it does not repeat the owner's text.
             assert len(grid) == len(pairs) and grid[0][0][0] == 0
@@ -1966,9 +1996,9 @@ def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
             assert labels == ([str(i+1) for i in range(width)] if v != 163 else
                               list('福玄胤弘永綿奕載溥毓恆啟燾闓')[n-1:])
             headers = [pairs[0][1]['id']]
-        tid = f'qing-shigao-v{v}-{n}'
+        tid = f'qing-shigao-v{v}' if v in SUCCESSIONS else f'qing-shigao-v{v}-{n}'
         tables[tid] = dict(id=tid, section_id=section['id'], columns=width, rows=grid,
-            caption='皇子世表'+'一二三四五'[v-161]+' · '+LINEAGES[v][n-1],
+            caption=SUCCESSIONS[v] if v in SUCCESSIONS else '皇子世表'+'一二三四五'[v-161]+' · '+LINEAGES[v][n-1],
             column_labels=labels, header_paragraph_ids=headers)
         occupants = {}
         for r, p in pairs:
@@ -1985,11 +2015,15 @@ def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
                 parts.append([ci, a, b])
                 covered.update(range(a, b))
                 occupants.setdefault((ri, ci), []).append((p['id'], a, b))
-            if v >= 164:
+            if v in (164, 165):
                 assert r['annotation_fragments'] == [
                     [original.index('〈', a, b), b] for _, a, b in parts]
                 assert all(original[b-1] == '〉' for _, a, b in parts)
             row_index, = indices
+            if v in SUCCESSIONS:
+                assert pairs[row_index][1]['id'] == p['id']
+                for a, b in r.get('annotation_fragments', []):
+                    assert any(left <= a < b <= right for _, left, right in parts)
             assert all(ch.isspace() or k in covered for k,ch in enumerate(original))
             item = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid,
                         row_index=row_index, fragments=parts)
@@ -2018,6 +2052,16 @@ def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
             paragraphs[p['id']] = item
         for (ri, ci), parts in occupants.items():
             column, colspan, rowspan, _ = grid[ri][ci]
+            if v in SUCCESSIONS and rowspan > 1:
+                # Context belongs to the original row. The new branch has
+                # no claim or anchor on the earlier family or title cell.
+                (owner, a, b), = parts
+                for child in range(ri+1, ri+rowspan):
+                    assert all(c[0] != column for c in grid[child])
+                    entry = paragraphs[pairs[child][1]['id']]
+                    entry.setdefault('context_cells', []).append(dict(
+                        paragraph_id=owner, column=column, start=a, end=b,
+                        colspan=colspan, rowspan=rowspan))
             for pid, _, _ in parts:
                 for owner, a, b in parts:
                     if owner != pid:
@@ -2037,7 +2081,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {v: [] for v in (*LINEAGES, 166, *range(174, 209), 212, 213)}
+    selected = {v: [] for v in range(161, 214)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -2057,7 +2101,8 @@ def build():
     with ZipFile(ROOT/source['source_file']) as z:
         for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911),
                 *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911), *PROVINCES, (212,1875,1911), (213,1861,1911),
-                *((v,None,None) for v in LINEAGES), (166, None, None)]:
+                *((v,None,None) for v in LINEAGES), (166, None, None),
+                *((v,None,None) for v in SUCCESSIONS)]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
@@ -2074,7 +2119,7 @@ def build():
                 assert width == 8
                 princess_rows(rows, ps, grid, positions, text, sections[v], tables, paragraphs)
                 continue
-            if v in LINEAGES:
+            if v in LINEAGES or v in SUCCESSIONS:
                 lineage_rows(v, rows, ps, paths, text, sections[v], tables, paragraphs)
                 continue
             if v in ENVOY_LABELS:

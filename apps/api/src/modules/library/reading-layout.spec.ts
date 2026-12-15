@@ -445,6 +445,19 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015121'].calendar_note).toContain('允禄');
   });
 
+  it('distinguishes princesses who shared dates, names or titles under Qianlong and Jiaqing', () => {
+    expect(layout.paragraphs[key+'p015124'].calendar_note).toContain('双俸');
+    expect(layout.paragraphs[key+'p015125'].calendar_note).toContain('三月下嫁');
+    expect(layout.paragraphs[key+'p015128'].calendar_note).toContain('超勇亲王');
+    expect(layout.paragraphs[key+'p015131'].calendar_note).toContain('两次');
+    expect(layout.paragraphs[key+'p015132'].calendar_note).toContain('养父');
+    expect(layout.paragraphs[key+'p015133'].calendar_note).toContain('四月三十日');
+    expect(layout.paragraphs[key+'p015135'].calendar_note).toContain('弟弟的儿子');
+    expect(layout.paragraphs[key+'p015136'].calendar_note).toContain('庄敬');
+    expect(layout.paragraphs[key+'p015137'].calendar_note).toContain('卷340');
+    expect(layout.paragraphs[key+'p015141'].calendar_note).toContain('卷306');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

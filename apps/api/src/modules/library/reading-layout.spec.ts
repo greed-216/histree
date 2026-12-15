@@ -396,6 +396,17 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015055'].calendar_note).toContain('追封年');
   });
 
+  it('preserves the eight princess columns without shifting missing names or dates', () => {
+    const table = layout.tables['qing-shigao-v166'];
+    expect(table.column_labels).toEqual(['屬','母','名','封','下嫁','生薨','額駙事略','附載']);
+    expect(table.rows).toHaveLength(96);
+    expect(table.header_paragraph_ids).toEqual([key+'p015058']);
+    expect(layout.paragraphs[key+'p015059'].fragments.map(f => f[0])).toEqual([0,1,4,6,7]);
+    expect(layout.paragraphs[key+'p015060'].fragments.map(f => f[0])).toEqual([0,1,2,3,4,5,6]);
+    expect(layout.paragraphs[key+'p015062'].calendar_note).toContain('卷209');
+    expect(layout.paragraphs[key+'p015153'].row_index).toBe(95);
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

@@ -1799,6 +1799,47 @@ LINEAGE_NOTES = {
 }
 
 
+PRINCESS_NOTES = {
+    15059: '“屬”点明公主是哪一家的女儿。宣皇后所生的长女嫁给葛哈善哈斯虎，卷227写作噶哈善哈思虎。附载另记了嫁给扬书和额亦都的女子，不能把三段婚事都算到这位长女名下。癸未为明万历十一年（1583年）。',
+    15060: '东果格格生于戊寅年（1578年），戊子年（1588年）嫁给何和礼。表中的七十五岁按虚岁算。何和礼在卷225有传。',
+    15061: '丁亥为1587年。“天命初”只说婚事发生在天命初年。卷227还记载，达尔汉是扬书的儿子，也是努尔哈赤的外甥。',
+    15062: '下嫁栏写瑣木諾杜棱，额驸事略写瑣諾木杜棱。卷209敖汉部世表作索諾木杜稜。天聪九年九月，《太宗本纪》记众人提议处分夫妻二人，太宗当时予以宽免。十二月的谋逆案另有记载。',
+    15063: '附载开头的布爾泰与下嫁栏的布占泰指同一个人。戊申年（1608年）布占泰向努尔哈赤求婚，壬子年（1612年）《太祖本纪》提到他用鸣镝射向努尔哈赤的女儿。',
+}
+
+
+def princess_rows(rows, ps, grid, positions, text, section, tables, paragraphs):
+    """Keep the eight original columns even where an entire cell has no text."""
+    labels = ['屬', '母', '名', '封', '下嫁', '生薨', '額駙事略', '附載']
+    assert len(rows) == len(ps) == len(grid) == 96
+    assert ps[0]['id'].endswith('p015058') and ps[-1]['id'].endswith('p015153')
+    tid = 'qing-shigao-v166'
+    tables[tid] = dict(id=tid, section_id=section['id'], columns=len(labels), rows=grid,
+                       caption='公主表', column_labels=labels, header_paragraph_ids=[ps[0]['id']])
+    for i, (p, row) in enumerate(zip(ps, rows)):
+        assert grid[i] == [[k, 1, 1, i == 0] for k in range(len(labels))]
+        loc = p['locator']
+        original = text[loc['char_start']:loc['char_end']]
+        assert original == row['text'] and loc['element_paths'] == row['element_paths']
+        assert p['section_id'] == section['id'] and M.sha(original.encode()) == loc['raw_excerpt_sha256']
+        fragments, end = [], 0
+        for f in row['cell_fragments']:
+            ri, cell = positions[f['path']]
+            start, stop = f['start'], f['end']
+            assert ri == i and (not fragments or cell > fragments[-1][0])
+            assert end <= start < stop <= len(original) and not original[end:start].strip()
+            fragments.append([cell, start, stop])
+            end = stop
+        assert fragments and not original[end:].strip() and not row.get('annotation_fragments')
+        if i == 0:
+            assert [original[a:b] for _, a, b in fragments] == labels
+        item = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid, row_index=i, fragments=fragments)
+        number = int(p['id'][-6:])
+        if number in PRINCESS_NOTES:
+            item['calendar_note'] = PRINCESS_NOTES[number]
+        paragraphs[p['id']] = item
+
+
 LINEAGES = {
     161: ['肇祖系', '兴祖系', '景祖系', '显祖系'],
     162: ['太祖系'],
@@ -1906,7 +1947,7 @@ def build():
         assert M.sha((ROOT/path).read_bytes()) == digest, path
     text = (ROOT/source['mapped_source_file']).read_bytes().decode()
     sections = json.loads((ROOT/meta['sections_file']).read_text())
-    selected = {v: [] for v in (*LINEAGES, *range(174, 209), 212, 213)}
+    selected = {v: [] for v in (*LINEAGES, 166, *range(174, 209), 212, 213)}
     contents = {}
     with gzip.open(ROOT/meta['paragraph_file'],'rt') as stream:
         for line in stream:
@@ -1926,7 +1967,7 @@ def build():
     with ZipFile(ROOT/source['source_file']) as z:
         for v, first, last in [(174,1636,1795),(175,1796,1911),(176,1729,1820),(177,1821,1911),
                 *((v,*MINISTRIES[(v-178)//2]) for v in range(178,196)), (196,1901,1911), *PROVINCES, (212,1875,1911), (213,1861,1911),
-                *((v,None,None) for v in LINEAGES)]:
+                *((v,None,None) for v in LINEAGES), (166, None, None)]:
             ps = selected[v]
             member = sections[v]['epub_member']
             raw = z.read(member)
@@ -1939,6 +1980,10 @@ def build():
             # The source members end with a cell-free <tr>. Never discard an empty cell.
             if grid[-1] == []:
                 grid.pop()
+            if v == 166:
+                assert width == 8
+                princess_rows(rows, ps, grid, positions, text, sections[v], tables, paragraphs)
+                continue
             if v in LINEAGES:
                 lineage_rows(v, rows, ps, paths, text, sections[v], tables, paragraphs)
                 continue

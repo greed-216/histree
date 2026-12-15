@@ -736,6 +736,10 @@ function MinistryTable({
   );
 }
 
+function successionTable(id: string) {
+  return /^qing-shigao-v(?:16[7-9]|17[0-3]|209|21[01])$/.test(id);
+}
+
 // A paragraph may end one cell and start another. Only join by the EPUB
 // coordinates, never by a presumed family relationship between neighbours.
 function LineageTable({
@@ -749,6 +753,7 @@ function LineageTable({
 }: TableProps) {
   const layout = paragraphs[0].table_row!;
   const princess = layout.table_id === "qing-shigao-v166";
+  const succession = successionTable(layout.table_id);
   const header = headers[0];
   const visible = new Set(paragraphs.map((p) => p.id));
   const groups = new Map<number, LibraryParagraph[]>();
@@ -765,7 +770,11 @@ function LineageTable({
           <summary
             id={visible.has(header.id) ? "paragraph-" + header.id : undefined}
           >
-            {princess ? "查看公主表原栏名" : "查看原表世次栏"}
+            {princess
+              ? "查看公主表原栏名"
+              : succession && layout.table_id !== "qing-shigao-v167"
+                ? "查看原表承袭栏"
+                : "查看原表世次栏"}
           </summary>
           <pre>{header.content}</pre>
         </details>
@@ -800,7 +809,7 @@ function LineageTable({
             add(r.cells[cell][0], p, start, end, false);
           for (const context of r.context_cells || []) {
             const owner = contexts[context.paragraph_id];
-            if (owner && !visible.has(owner.id))
+            if (owner && (succession || !visible.has(owner.id)))
               add(context.column, owner, context.start, context.end, true);
           }
         }
@@ -815,11 +824,13 @@ function LineageTable({
                 .sort(([a], [b]) => a - b)
                 .map(([column, pieces]) => {
                   const label = layout.column_labels![column];
-                  const title = princess
-                    ? ["世系", "生母", "名字", "封号", "下嫁", "生卒", "额驸事略", "附载"][column]
-                    : /^\d+$/.test(label)
-                      ? "第 " + label + " 世"
-                      : label + " 栏";
+                  const title = succession
+                    ? label
+                    : princess
+                      ? ["世系", "生母", "名字", "封号", "下嫁", "生卒", "额驸事略", "附载"][column]
+                      : /^\d+$/.test(label)
+                        ? "第 " + label + " 世"
+                        : label + " 栏";
                   return (
                     <div key={column} data-column={column}>
                       <dt>{title}</dt>
@@ -873,7 +884,9 @@ function LineageTable({
                                 data-start={start}
                                 data-context={carried || undefined}
                               >
-                                {carried && <small>邻页</small>}
+                                {carried && (
+                                  <small>{visible.has(p.id) ? "承上" : "邻页"}</small>
+                                )}
                                 {cuts.slice(1).map((right, i) => {
                                   const Tag = (princess && column !== 0 && column !== 2) || spans.some(
                                     ([a, b]) => a <= cuts[i] && right <= b,
@@ -942,7 +955,8 @@ export function LibraryTable(props: TableProps) {
   } = props;
   const table = paragraphs[0].table_row!;
   if (
-    ((table.table_id === "qing-shigao-v166" && headers.length === 1) ||
+    (((table.table_id === "qing-shigao-v166" || successionTable(table.table_id)) &&
+        headers.length === 1) ||
       (/^qing-shigao-v16[1-3]-/.test(table.table_id) && headers.length === 1) ||
       (/^qing-shigao-v16[45]-/.test(table.table_id) && headers.length === 0)) &&
     table.column_labels

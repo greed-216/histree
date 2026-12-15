@@ -471,6 +471,36 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015153'].calendar_note).toContain('指志端');
   });
 
+  it('carries only the occupied generations into a new in-law branch', () => {
+    const table = layout.tables['qing-shigao-v167'];
+    expect(table.column_labels).toHaveLength(12);
+    expect(table.column_labels?.[11]).toBe('十二世');
+    const branch = layout.paragraphs[key+'p015168'];
+    const cells = table.rows[branch.row_index];
+    expect(branch.context_cells?.map(c => c.column)).toEqual([0, 1, 2, 3, 4]);
+    expect(branch.context_cells?.every(c => c.paragraph_id === key+'p015167')).toBe(true);
+    expect(cells[branch.fragments[0][0]][0]).toBe(5);
+  });
+
+  it('distinguishes the combined first grant header from the empty frontier heading', () => {
+    for (const [v, n] of [[168, 43], [169, 26], [170, 36], [171, 103], [172, 100],
+      [173, 86], [209, 93], [210, 104], [211, 99]]) {
+      const table = layout.tables['qing-shigao-v'+v];
+      expect(table.rows.length).toBe(n);
+      expect(table.columns).toBe(v < 209 ? 20 : 18);
+      expect(table.column_labels?.slice(0, 3)).toEqual([
+        v < 209 ? '爵号' : '部属与爵号', '初封', '第 1 次承袭',
+      ]);
+      expect(table.rows[0][0][1]).toBe(v < 209 ? 2 : 1);
+      expect(layout.paragraphs[table.header_paragraph_ids[0]].fragments[0][0]).toBe(v < 209 ? 0 : 1);
+    }
+    const row = layout.paragraphs[key+'p015255'];
+    expect(row.context_cells).toEqual([expect.objectContaining({
+      paragraph_id: key+'p015254', column: 0, rowspan: 2,
+    })]);
+    expect(layout.tables[row.table_id].rows[row.row_index][row.fragments[0][0]][0]).toBe(1);
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

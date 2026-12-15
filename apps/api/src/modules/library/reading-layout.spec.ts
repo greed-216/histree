@@ -289,6 +289,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014454'].calendar_note).toContain('嘉庆只有二十五年');
   });
 
+  it('documents the title succession and personal names in the Li and Kang branches', () => {
+    expect(layout.paragraphs[key+'p014456'].calendar_note).toContain('苏芳之子');
+    expect(layout.paragraphs[key+'p014463'].calendar_note).toContain('顺治元年');
+    expect(layout.paragraphs[key+'p014468'].calendar_note).toContain('四十三年');
+    expect(layout.paragraphs[key+'p014487'].calendar_note).toContain('兄弟');
+    expect(layout.paragraphs[key+'p014492'].calendar_note).toContain('康亲正');
+    expect(layout.paragraphs[key+'p014493'].calendar_note).toContain('二十年十二月');
+  });
+
   it('joins princely lineages only within the same original cell', () => {
     const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
     expect(rows).toHaveLength(1175);

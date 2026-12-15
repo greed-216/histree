@@ -514,6 +514,22 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015174'].calendar_note).toContain('前八世');
   });
 
+  it('checks consort titles and disputed dates without changing the transcription', () => {
+    expect(layout.paragraphs[key+'p015175'].calendar_note).toContain('襄壮');
+    expect(layout.paragraphs[key+'p015176'].calendar_note).toContain('图巴');
+    expect(layout.paragraphs[key+'p015177'].calendar_note).toContain('噶布喇');
+    expect(layout.paragraphs[key+'p015178'].calendar_note).toContain('弟弟的儿子');
+    expect(layout.paragraphs[key+'p015179'].calendar_note).toContain('叔父');
+    expect(layout.paragraphs[key+'p015180'].calendar_note).toContain('禄丰');
+    expect(layout.paragraphs[key+'p015181'].calendar_note).toContain('二十七年');
+    expect(layout.paragraphs[key+'p015182'].calendar_note).toContain('第十六子');
+    expect(layout.paragraphs[key+'p015183'].calendar_note).toContain('追赠太傅');
+    expect(layout.paragraphs[key+'p015184'].calendar_note).toContain('停袭');
+    expect(layout.paragraphs[key+'p015185'].calendar_note).toContain('咸丰五年');
+    expect(layout.paragraphs[key+'p015186'].calendar_note).toContain('正黄旗');
+    expect(layout.paragraphs[key+'p015187'].calendar_note).toContain('下未');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

@@ -259,6 +259,18 @@ describe('Qing grand secretaries', () => {
     expect(verifiedHeaders(layout,[row.table_id],[])).toEqual({});
   });
 
+  it('binds lineage notes to the matching source without substituting its characters', () => {
+    const p = {id:key+'p013582', kind:'table_row', content:'褚晏'};
+    const row = readingRow(p,layout,key+'s0162')!;
+    expect(row.calendar_note).toContain('褚宴');
+    expect(p.content).toBe('褚晏');
+    expect(readingRow({...p,content:'褚宴'},layout,key+'s0162')).toBeUndefined();
+    expect(layout.paragraphs[key+'p014078'].calendar_note).toContain('乾隆四十九年');
+    expect(layout.paragraphs[key+'p014220'].calendar_note).toContain('康熙十五年');
+    expect(layout.paragraphs[key+'p014236'].calendar_note).toContain('繼峯');
+    expect(layout.paragraphs[key+'p013574'].calendar_note).toBeUndefined();
+  });
+
   it('joins princely lineages only within the same original cell', () => {
     const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
     expect(rows).toHaveLength(1175);

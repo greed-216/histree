@@ -611,6 +611,14 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015250'].calendar_note).toContain('十五年三月');
   });
 
+  it('keeps disputed dates and kinship in the opening rows of volume 169', () => {
+    expect(layout.paragraphs[key+'p015254'].calendar_note).toContain('巴珲岱');
+    expect(layout.paragraphs[key+'p015255'].calendar_note).toContain('马官正');
+    expect(layout.paragraphs[key+'p015256'].calendar_note).toContain('张承勋');
+    expect(layout.paragraphs[key+'p015257'].calendar_note).toContain('图巴');
+    expect(layout.paragraphs[key+'p015258'].calendar_note).toContain('九年四月');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

@@ -530,6 +530,27 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015187'].calendar_note).toContain('下未');
   });
 
+  it('checks the last eighteen consort notes on titles and succession', () => {
+    expect(layout.paragraphs[key+'p015188'].calendar_note).toContain('在任');
+    expect(layout.paragraphs[key+'p015189'].calendar_note).toContain('侄子');
+    expect(layout.paragraphs[key+'p015190'].calendar_note).toContain('庄悫');
+    expect(layout.paragraphs[key+'p015191'].calendar_note).toContain('哥哥');
+    expect(layout.paragraphs[key+'p015192'].calendar_note).toContain('傅玉');
+    expect(layout.paragraphs[key+'p015193'].calendar_note).toContain('曾孙');
+    expect(layout.paragraphs[key+'p015194'].calendar_note).toContain('仍保留');
+    expect(layout.paragraphs[key+'p015195'].calendar_note).toContain('辛巳');
+    expect(layout.paragraphs[key+'p015196'].calendar_note).toContain('勤悫');
+    expect(layout.paragraphs[key+'p015197'].calendar_note).toContain('锡敏');
+    expect(layout.paragraphs[key+'p015198'].calendar_note).toContain('书明阿');
+    expect(layout.paragraphs[key+'p015199'].calendar_note).toContain('孙子');
+    expect(layout.paragraphs[key+'p015200'].calendar_note).toContain('弟弟');
+    expect(layout.paragraphs[key+'p015201'].calendar_note).toContain('朴玉');
+    expect(layout.paragraphs[key+'p015202'].calendar_note).toContain('恩焘');
+    expect(layout.paragraphs[key+'p015203'].calendar_note).toContain('辛未');
+    expect(layout.paragraphs[key+'p015204'].calendar_note).toContain('嗣孙');
+    expect(layout.paragraphs[key+'p015205'].calendar_note).toContain('隆裕');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

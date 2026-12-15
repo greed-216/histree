@@ -561,6 +561,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015215'].calendar_note).toContain('博端');
   });
 
+  it('checks ranks and succession in the six ducal families from Yanguli to Huang Wu', () => {
+    expect(layout.paragraphs[key+'p015216'].calendar_note).toContain('塔瞻');
+    expect(layout.paragraphs[key+'p015217'].calendar_note).toContain('辉塞');
+    expect(layout.paragraphs[key+'p015218'].calendar_note).toContain('庆玉');
+    expect(layout.paragraphs[key+'p015219'].calendar_note).toContain('心裕');
+    expect(layout.paragraphs[key+'p015220'].calendar_note).toContain('博尔屯');
+    expect(layout.paragraphs[key+'p015221'].calendar_note).toContain('黄懋澄');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

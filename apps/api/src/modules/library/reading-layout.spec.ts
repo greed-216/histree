@@ -271,6 +271,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p013574'].calendar_note).toBeUndefined();
   });
 
+  it('keeps the full parent name in the note beside 玉廣', () => {
+    const row = layout.paragraphs[key+'p014377'];
+    expect(row.note_spans).toEqual([[3, 29], [33, 57]]);
+    expect(row.fragments[1]).toEqual([8, 31, 57]);
+    expect(layout.paragraphs[key+'p014277'].calendar_note).toContain('1615');
+    expect(layout.paragraphs[key+'p014336'].calendar_note).toContain('顺治二年');
+    expect(layout.paragraphs[key+'p014364'].calendar_note).toContain('旭昇');
+  });
+
   it('joins princely lineages only within the same original cell', () => {
     const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
     expect(rows).toHaveLength(1175);

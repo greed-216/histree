@@ -501,6 +501,19 @@ describe('Qing grand secretaries', () => {
     expect(layout.tables[row.table_id].rows[row.row_index][row.fragments[0][0]][0]).toBe(1);
   });
 
+  it('checks the first ten consort family notes against lineage and reigns', () => {
+    expect(layout.paragraphs[key+'p015165'].calendar_note).toContain('杨吉砮');
+    expect(layout.paragraphs[key+'p015166'].calendar_note).toContain('七月庚寅');
+    expect(layout.paragraphs[key+'p015167'].calendar_note).toContain('巴图鲁称号');
+    expect(layout.paragraphs[key+'p015168'].calendar_note).toContain('从第六世');
+    expect(layout.paragraphs[key+'p015169'].calendar_note).toContain('道光三年');
+    expect(layout.paragraphs[key+'p015170'].calendar_note).toContain('第九世');
+    expect(layout.paragraphs[key+'p015171'].calendar_note).toContain('康熙十六年');
+    expect(layout.paragraphs[key+'p015172'].calendar_note).toContain('雍正三年二月');
+    expect(layout.paragraphs[key+'p015173'].calendar_note).toContain('乾隆四十三年');
+    expect(layout.paragraphs[key+'p015174'].calendar_note).toContain('前八世');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

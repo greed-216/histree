@@ -570,6 +570,17 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015221'].calendar_note).toContain('黄懋澄');
   });
 
+  it('checks the dates and heirs of the eight ducal lines from Tuhai to Mingrui', () => {
+    expect(layout.paragraphs[key+'p015222'].calendar_note).toContain('玛尔赛');
+    expect(layout.paragraphs[key+'p015223'].calendar_note).toContain('一等侯');
+    expect(layout.paragraphs[key+'p015224'].calendar_note).toContain('二年三月');
+    expect(layout.paragraphs[key+'p015225'].calendar_note).toContain('十二月');
+    expect(layout.paragraphs[key+'p015226'].calendar_note).toContain('四十九年');
+    expect(layout.paragraphs[key+'p015227'].calendar_note).toContain('二十九日');
+    expect(layout.paragraphs[key+'p015228'].calendar_note).toContain('准噶尔');
+    expect(layout.paragraphs[key+'p015229'].calendar_note).toContain('惠伦');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

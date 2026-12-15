@@ -748,6 +748,7 @@ function LineageTable({
   renderLinks,
 }: TableProps) {
   const layout = paragraphs[0].table_row!;
+  const princess = layout.table_id === "qing-shigao-v166";
   const header = headers[0];
   const visible = new Set(paragraphs.map((p) => p.id));
   const groups = new Map<number, LibraryParagraph[]>();
@@ -764,7 +765,7 @@ function LineageTable({
           <summary
             id={visible.has(header.id) ? "paragraph-" + header.id : undefined}
           >
-            查看原表世次栏
+            {princess ? "查看公主表原栏名" : "查看原表世次栏"}
           </summary>
           <pre>{header.content}</pre>
         </details>
@@ -814,13 +815,14 @@ function LineageTable({
                 .sort(([a], [b]) => a - b)
                 .map(([column, pieces]) => {
                   const label = layout.column_labels![column];
+                  const title = princess
+                    ? ["世系", "生母", "名字", "封号", "下嫁", "生卒", "额驸事略", "附载"][column]
+                    : /^\d+$/.test(label)
+                      ? "第 " + label + " 世"
+                      : label + " 栏";
                   return (
                     <div key={column} data-column={column}>
-                      <dt>
-                        {/^\d+$/.test(label)
-                          ? "第 " + label + " 世"
-                          : label + " 栏"}
-                      </dt>
+                      <dt>{title}</dt>
                       <dd>
                         {pieces
                           .sort(
@@ -873,7 +875,7 @@ function LineageTable({
                               >
                                 {carried && <small>邻页</small>}
                                 {cuts.slice(1).map((right, i) => {
-                                  const Tag = spans.some(
+                                  const Tag = (princess && column !== 0 && column !== 2) || spans.some(
                                     ([a, b]) => a <= cuts[i] && right <= b,
                                   )
                                     ? "span"
@@ -940,7 +942,8 @@ export function LibraryTable(props: TableProps) {
   } = props;
   const table = paragraphs[0].table_row!;
   if (
-    ((/^qing-shigao-v16[1-3]-/.test(table.table_id) && headers.length === 1) ||
+    ((table.table_id === "qing-shigao-v166" && headers.length === 1) ||
+      (/^qing-shigao-v16[1-3]-/.test(table.table_id) && headers.length === 1) ||
       (/^qing-shigao-v16[45]-/.test(table.table_id) && headers.length === 0)) &&
     table.column_labels
   )

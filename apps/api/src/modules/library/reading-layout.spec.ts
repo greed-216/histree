@@ -551,6 +551,16 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015205'].calendar_note).toContain('隆裕');
   });
 
+  it('checks the first seven rows of official titles against the annals and biographies', () => {
+    expect(layout.paragraphs[key+'p015209'].calendar_note).toContain('廷训');
+    expect(layout.paragraphs[key+'p015210'].calendar_note).toContain('怀顺王');
+    expect(layout.paragraphs[key+'p015211'].calendar_note).toContain('长子');
+    expect(layout.paragraphs[key+'p015212'].calendar_note).toContain('壬戌');
+    expect(layout.paragraphs[key+'p015213'].calendar_note).toContain('清端');
+    expect(layout.paragraphs[key+'p015214'].calendar_note).toContain('闰四月');
+    expect(layout.paragraphs[key+'p015215'].calendar_note).toContain('博端');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

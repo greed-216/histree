@@ -355,6 +355,18 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014814'].calendar_note).toContain('嗣父是弘暾');
   });
 
+  it('keeps the later Shengzu notes with the named branch and its original row', () => {
+    expect(layout.paragraphs[key+'p014831'].calendar_note).toContain('宣统帝');
+    expect(layout.paragraphs[key+'p014835'].calendar_note).toContain('同治三年晋一等');
+    expect(layout.paragraphs[key+'p014870'].calendar_note).toContain('嗣父是永瑺');
+    expect(layout.paragraphs[key+'p014877'].calendar_note).toContain('道光十八年');
+    expect(layout.paragraphs[key+'p014898'].calendar_note).toContain('嗣孙');
+    expect(layout.paragraphs[key+'p014901'].calendar_note).toContain('嘉庆十五年');
+    expect(layout.paragraphs[key+'p014914'].calendar_note).toContain('諴');
+    expect(layout.paragraphs[key+'p014925'].calendar_note).toContain('承瑞');
+    expect(layout.paragraphs[key+'p014933'].calendar_note).toContain('允䄔');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

@@ -367,6 +367,20 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014933'].calendar_note).toContain('允䄔');
   });
 
+  it('explains succession, conflicting ranks and courtesy titles on their own rows', () => {
+    expect(layout.paragraphs[key+'p014812'].calendar_note).toContain('嗣孙');
+    expect(layout.paragraphs[key+'p014895'].calendar_note).toContain('嗣孙');
+    expect(layout.paragraphs[key+'p014942'].calendar_note).toContain('三十五年');
+    expect(layout.paragraphs[key+'p014956'].calendar_note).toContain('二等辅国将军');
+    expect(layout.paragraphs[key+'p014967'].calendar_note).toContain('皇八子');
+    expect(layout.paragraphs[key+'p014970'].calendar_note).toContain('三十七年九月');
+    expect(layout.paragraphs[key+'p014978'].calendar_note).toContain('永瑆');
+    expect(layout.paragraphs[key+'p014984'].calendar_note).toContain('奕绮');
+    expect(layout.paragraphs[key+'p014987'].calendar_note).toContain('荣郡王');
+    expect(layout.paragraphs[key+'p014996'].calendar_note).toContain('仍是贝勒');
+    expect(layout.paragraphs[key+'p014999'].calendar_note).toContain('庆亲王');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

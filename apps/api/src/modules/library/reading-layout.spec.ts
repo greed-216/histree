@@ -298,6 +298,16 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014493'].calendar_note).toContain('二十年十二月');
   });
 
+  it('explains ambiguous names and separate succession dates for the sons of Taizu', () => {
+    expect(layout.paragraphs[key+'p014497'].calendar_note).toContain('人名');
+    expect(layout.paragraphs[key+'p014513'].calendar_note).toContain('出嗣');
+    expect(layout.paragraphs[key+'p014524'].calendar_note).toContain('镇国将军');
+    expect(layout.paragraphs[key+'p014534'].calendar_note).toContain('班布尔善');
+    expect(layout.paragraphs[key+'p014545'].calendar_note).toContain('十年追谥');
+    expect(layout.paragraphs[key+'p014547'].calendar_note).toContain('五年九月');
+    expect(layout.paragraphs[key+'p014551'].calendar_note).toContain('文昭');
+  });
+
   it('joins princely lineages only within the same original cell', () => {
     const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
     expect(rows).toHaveLength(1175);

@@ -590,6 +590,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015235'].calendar_note).toContain('二月丁丑');
   });
 
+  it('checks the six lines from Engguldai through Xinyong', () => {
+    expect(layout.paragraphs[key+'p015236'].calendar_note).toContain('宜图');
+    expect(layout.paragraphs[key+'p015237'].calendar_note).toContain('程尼');
+    expect(layout.paragraphs[key+'p015238'].calendar_note).toContain('朋春');
+    expect(layout.paragraphs[key+'p015239'].calendar_note).toContain('另赏一等子');
+    expect(layout.paragraphs[key+'p015240'].calendar_note).toContain('阿尔泰');
+    expect(layout.paragraphs[key+'p015241'].calendar_note).toContain('初袭和复袭');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

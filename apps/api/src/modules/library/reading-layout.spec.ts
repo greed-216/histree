@@ -280,6 +280,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p014364'].calendar_note).toContain('旭昇');
   });
 
+  it('keeps the competing titles, names and dates on their own lineage rows', () => {
+    expect(layout.paragraphs[key+'p014394'].calendar_note).toContain('四十四年四月');
+    expect(layout.paragraphs[key+'p014405'].calendar_note).toContain('奉恩将军');
+    expect(layout.paragraphs[key+'p014410'].calendar_note).toContain('庆宁');
+    expect(layout.paragraphs[key+'p014422'].calendar_note).toContain('数字 0');
+    expect(layout.paragraphs[key+'p014452'].calendar_note).toContain('充保');
+    expect(layout.paragraphs[key+'p014454'].calendar_note).toContain('嘉庆只有二十五年');
+  });
+
   it('joins princely lineages only within the same original cell', () => {
     const rows = Object.values(layout.paragraphs).filter(r => /^qing-shigao-v16[1-3]-/.test(r.table_id));
     expect(rows).toHaveLength(1175);

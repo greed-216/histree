@@ -1658,6 +1658,12 @@ LINEAGE_NOTES = {
     14752: '福格是对清额的第八子。下一行的奇臣是第九子，两人同年受封，爵位不同。',
     14753: '卷207《疆臣年表》记奇臣在嘉庆十一年十月卸任乌鲁木齐都统。次年被革去的是三等奉国将军爵位。',
     14756: '富尔祜伦承袭纯亲王后不久去世。卷219记他没有儿子，也没有立嗣，纯亲王的爵位随之撤除。',
+    14761: '胤禔在下行写作允禔。弘昉卒年原表只写“十七年”，不能接上文的雍正年号。《皇朝文献通考》卷247记乾隆三十七年，次年永扬袭爵。',
+    14762: '弘响在卷220写作弘晌。世表记承袭的是永多，《皇朝文献通考》卷249写作永铎。奕章是永多的孙子。',
+    14763: '毓英是溥麟的儿子，过继给溥瑞。上行的毓荃是溥瑞的第三子。',
+    14764: '胤礽初次被废，本表作康熙四十六年，《圣祖本纪》记在四十七年九月。弘晳初封理郡王，本表作雍正元年，《世宗本纪》记在康熙六十一年十二月，卷220也记在世宗即位时。',
+    14765: '世表说弘晋去世时按辅国公品级治丧，卷220把他列入受封辅国公的诸子。卒年本表作康熙五十六年，《皇朝文献通考》卷247作五十二年。',
+    14766: '永玮是弘曣的长子。卷220记他先后担任广州、黑龙江和盛京将军。这里的辅国公是他承袭的爵位。',
 }
 
 
@@ -1665,6 +1671,8 @@ LINEAGES = {
     161: ['肇祖系', '兴祖系', '景祖系', '显祖系'],
     162: ['太祖系'],
     163: ['太宗系', '世祖系'],
+    164: ['圣祖系'],
+    165: ['世宗系', '高宗系', '仁宗系', '宣宗系', '文宗系'],
 }
 
 
@@ -1681,14 +1689,24 @@ def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
             if k.startswith(prefix+'/tr[') and M.tag(e)=='tr'])
         if not grid[-1]:
             grid.pop()
-        assert all(c[2] == 1 for line in grid for c in line)
-        labels = [s.strip() for s in pairs[0][0]['text'].split('\t')]
-        assert labels == ([str(i+1) for i in range(width)] if v != 163 else
-                          list('福玄胤弘永綿奕載溥毓恆啟燾闓')[n-1:])
+        if v >= 164:
+            # The six tables start with a son, not a heading. A rowspan
+            # reserves a column; it does not repeat the owner's text.
+            assert len(grid) == len(pairs) and grid[0][0][0] == 0
+            assert pairs[0][0]['text'].startswith(
+                ('胤禔', '弘暉', '永璜', '穆郡王', '奕緯', '憫郡王')[0 if v == 164 else n])
+            labels = [str(i+1) for i in range(width)]
+            headers = []
+        else:
+            assert all(c[2] == 1 for line in grid for c in line)
+            labels = [s.strip() for s in pairs[0][0]['text'].split('\t')]
+            assert labels == ([str(i+1) for i in range(width)] if v != 163 else
+                              list('福玄胤弘永綿奕載溥毓恆啟燾闓')[n-1:])
+            headers = [pairs[0][1]['id']]
         tid = f'qing-shigao-v{v}-{n}'
         tables[tid] = dict(id=tid, section_id=section['id'], columns=width, rows=grid,
-            caption='皇子世表'+'一二三'[v-161]+' · '+LINEAGES[v][n-1],
-            column_labels=labels, header_paragraph_ids=[pairs[0][1]['id']])
+            caption='皇子世表'+'一二三四五'[v-161]+' · '+LINEAGES[v][n-1],
+            column_labels=labels, header_paragraph_ids=headers)
         occupants = {}
         for r, p in pairs:
             loc = p['locator']
@@ -1704,6 +1722,10 @@ def lineage_rows(v, rows, ps, paths, text, section, tables, paragraphs):
                 parts.append([ci, a, b])
                 covered.update(range(a, b))
                 occupants.setdefault((ri, ci), []).append((p['id'], a, b))
+            if v >= 164:
+                assert r['annotation_fragments'] == [
+                    [original.index('〈', a, b), b] for _, a, b in parts]
+                assert all(original[b-1] == '〉' for _, a, b in parts)
             row_index, = indices
             assert all(ch.isspace() or k in covered for k,ch in enumerate(original))
             item = dict(content_sha256=loc['raw_excerpt_sha256'], table_id=tid,

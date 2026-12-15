@@ -759,14 +759,20 @@ function LineageTable({
   return (
     <section className="library-lineage" aria-label={layout.caption}>
       <h3>{layout.caption}</h3>
-      <details className="lineage-heading" open={header.id === target}>
-        <summary
-          id={visible.has(header.id) ? "paragraph-" + header.id : undefined}
-        >
-          查看原表世次栏
-        </summary>
-        <pre>{header.content}</pre>
-      </details>
+      {header ? (
+        <details className="lineage-heading" open={header.id === target}>
+          <summary
+            id={visible.has(header.id) ? "paragraph-" + header.id : undefined}
+          >
+            查看原表世次栏
+          </summary>
+          <pre>{header.content}</pre>
+        </details>
+      ) : (
+        <p className="library-table-note">
+          原表从皇子起列，未标世次。这里按原表栏位编号，皇子为第一世。
+        </p>
+      )}
       {[...groups].map(([row, parts]) => {
         type Piece = {
           p: LibraryParagraph;
@@ -934,8 +940,8 @@ export function LibraryTable(props: TableProps) {
   } = props;
   const table = paragraphs[0].table_row!;
   if (
-    /^qing-shigao-v16[1-3]-/.test(table.table_id) &&
-    headers.length === 1 &&
+    ((/^qing-shigao-v16[1-3]-/.test(table.table_id) && headers.length === 1) ||
+      (/^qing-shigao-v16[45]-/.test(table.table_id) && headers.length === 0)) &&
     table.column_labels
   )
     return <LineageTable {...props} />;

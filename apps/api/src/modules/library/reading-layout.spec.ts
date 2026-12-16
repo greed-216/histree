@@ -629,6 +629,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015265'].calendar_note).toContain('1912年1月26日');
   });
 
+  it('separates death, succession and title dates for Tian Xiong through Shi Lang', () => {
+    expect(layout.paragraphs[key+'p015266'].calendar_note).toContain('田象坤');
+    expect(layout.paragraphs[key+'p015267'].calendar_note).toContain('十四年');
+    expect(layout.paragraphs[key+'p015268'].calendar_note).toContain('左景祜');
+    expect(layout.paragraphs[key+'p015269'].calendar_note).toContain('诸兰泰的弟弟');
+    expect(layout.paragraphs[key+'p015270'].calendar_note).toContain('十五年七月');
+    expect(layout.paragraphs[key+'p015271'].calendar_note).toContain('九月初十');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

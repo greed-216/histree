@@ -663,6 +663,14 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015290'].calendar_note).toContain('官文继子');
   });
 
+  it('checks disputed kinship and the Dunhui title in volume 170', () => {
+    expect(layout.paragraphs[key+'p015291'].calendar_note).toContain('伊尔登兄孙');
+    expect(layout.paragraphs[key+'p015292'].calendar_note).toContain('在卷173称孙');
+    expect(layout.paragraphs[key+'p015293'].calendar_note).toContain('喜柱、七玺、朱亮');
+    expect(layout.paragraphs[key+'p015294'].calendar_note).toContain('穆尔泰之子奇山');
+    expect(layout.paragraphs[key+'p015295'].calendar_note).toContain('十二月癸亥');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

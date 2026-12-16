@@ -704,6 +704,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015316'].calendar_note).toContain('1685年1月17日');
   });
 
+  it('checks the first six succession rows of volume 171', () => {
+    expect(layout.paragraphs[key+'p015320'].calendar_note).toContain('德参济旺等率众归附');
+    expect(layout.paragraphs[key+'p015321'].calendar_note).toContain('侄子祖泽润');
+    expect(layout.paragraphs[key+'p015322'].calendar_note).toContain('色楞车臣、阿玉玺');
+    expect(layout.paragraphs[key+'p015323'].calendar_note).toContain('张廷岳即库伦办事大臣');
+    expect(layout.paragraphs[key+'p015324'].calendar_note).toContain('两份合为一等精奇尼哈番');
+    expect(layout.paragraphs[key+'p015325'].calendar_note).toContain('沙锦');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

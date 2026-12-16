@@ -695,6 +695,15 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015310'].calendar_note).toContain('永保改袭三等轻车都尉');
   });
 
+  it('checks the last six rows of volume 170', () => {
+    expect(layout.paragraphs[key+'p015311'].calendar_note).toContain('当时任浙江提督');
+    expect(layout.paragraphs[key+'p015312'].calendar_note).toContain('保瑞是保琳的弟弟');
+    expect(layout.paragraphs[key+'p015313'].calendar_note).toContain('八月二十五日已称慕恩伯');
+    expect(layout.paragraphs[key+'p015314'].calendar_note).toContain('周公仁袭伯');
+    expect(layout.paragraphs[key+'p015315'].calendar_note).toContain('五月十七日马承荫再次投降');
+    expect(layout.paragraphs[key+'p015316'].calendar_note).toContain('1685年1月17日');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

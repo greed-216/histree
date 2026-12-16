@@ -671,6 +671,14 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015295'].calendar_note).toContain('十二月癸亥');
   });
 
+  it('checks the Shi family and the Chengwu title in volume 170', () => {
+    expect(layout.paragraphs[key+'p015296'].calendar_note).toContain('赫达色');
+    expect(layout.paragraphs[key+'p015297'].calendar_note).toContain('七年正月晋三等伯');
+    expect(layout.paragraphs[key+'p015298'].calendar_note).toContain('父名观音保');
+    expect(layout.paragraphs[key+'p015299'].calendar_note).toContain('九年二月甲申');
+    expect(layout.paragraphs[key+'p015300'].calendar_note).toContain('七复一栏写作福海');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

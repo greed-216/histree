@@ -638,6 +638,16 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015271'].calendar_note).toContain('九月初十');
   });
 
+  it('identifies corrected and disputed ranks at the end of volume 169', () => {
+    expect(layout.paragraphs[key+'p015272'].calendar_note).toContain('嘉庆十年五月');
+    expect(layout.paragraphs[key+'p015273'].calendar_note).toContain('何时晋等待考');
+    expect(layout.paragraphs[key+'p015274'].calendar_note).toContain('同月晋一等');
+    expect(layout.paragraphs[key+'p015275'].calendar_note).toContain('漕运总督');
+    expect(layout.paragraphs[key+'p015276'].calendar_note).toContain('泉州降清');
+    expect(layout.paragraphs[key+'p015277'].calendar_note).toContain('谭弘');
+    expect(layout.paragraphs[key+'p015278'].calendar_note).toContain('无袭');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

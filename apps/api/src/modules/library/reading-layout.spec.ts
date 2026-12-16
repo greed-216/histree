@@ -687,6 +687,14 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015305'].calendar_note).toContain('哥哥复袭');
   });
 
+  it('checks succession and title changes from Ertai to Wenfu in volume 170', () => {
+    expect(layout.paragraphs[key+'p015306'].calendar_note).toContain('三十七年十二月丙子');
+    expect(layout.paragraphs[key+'p015307'].calendar_note).toContain('十五年才罢配享');
+    expect(layout.paragraphs[key+'p015308'].calendar_note).toContain('正月十一日病故');
+    expect(layout.paragraphs[key+'p015309'].calendar_note).toContain('托布齐图');
+    expect(layout.paragraphs[key+'p015310'].calendar_note).toContain('永保改袭三等轻车都尉');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

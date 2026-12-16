@@ -713,6 +713,12 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015325'].calendar_note).toContain('沙锦');
   });
 
+  it('distinguishes titles and repeated succession in volume 171', () => {
+    expect(layout.paragraphs[key+'p015326'].calendar_note).toContain('白奇的生父');
+    expect(layout.paragraphs[key+'p015327'].calendar_note).toContain('二等精奇尼哈番');
+    expect(layout.paragraphs[key+'p015328'].calendar_note).toContain('杨桑阿之侄');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

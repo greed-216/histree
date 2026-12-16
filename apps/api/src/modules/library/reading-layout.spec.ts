@@ -679,6 +679,14 @@ describe('Qing grand secretaries', () => {
     expect(layout.paragraphs[key+'p015300'].calendar_note).toContain('七复一栏写作福海');
   });
 
+  it('checks the Zhaoyi and Chengyi successions in volume 170', () => {
+    expect(layout.paragraphs[key+'p015301'].calendar_note).toContain('亲侄子');
+    expect(layout.paragraphs[key+'p015302'].calendar_note).toContain('线成仁');
+    expect(layout.paragraphs[key+'p015303'].calendar_note).toContain('二年十二月叙云南军功');
+    expect(layout.paragraphs[key+'p015304'].calendar_note).toContain('次年七月晋伯');
+    expect(layout.paragraphs[key+'p015305'].calendar_note).toContain('哥哥复袭');
+  });
+
   it('keeps all six first rows without headings and respects occupied columns', () => {
     const ids = ['164-1','165-1','165-2','165-3','165-4','165-5'].map(n => 'qing-shigao-v'+n);
     const first = [14761,14939,14970,15029,15036,15055];

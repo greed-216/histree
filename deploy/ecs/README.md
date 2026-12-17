@@ -30,7 +30,24 @@ bash <release>/release.sh /opt/histree/releases/<release-id> histree-api:<40位�
 
 当前 IP 网关完整代理应用。初始化脚本 `https-setup.sh` 仅用于没有现有 vhost 的新主机；`open-ip-frontend.sh` 仅适配旧 IP 网关，已开放的网关不需重复执行。域名证书安装脚本保留 pending／serve 两种模式，应用发布不能替用户改变备案状态。生产 TLS 状态以宿主机实际配置与公网验收为准。
 
-## Installing an issued Alibaba Cloud certificate
+### histree.wiki
+
+自 2026-12-17 起，根域名使用 Let's Encrypt 证书。保留 `/etc/nginx/conf.d/histree-domain.conf` 中 80 端口的 `/.well-known/acme-challenge/` 路径，验证文件由 Nginx 从 `/var/www/histree-acme` 提供。443 端口使用 `/etc/letsencrypt/live/histree.wiki/` 下的 `fullchain.pem` 和 `privkey.pem`。IP 网关保留独立的证书和默认 TLS 监听。
+
+`histree-certbot.timer` 每天检查两次，按各自的续期时间更新证书。以下命令在 ECS 上检查定时器并单独演练域名续期。第二条命令会执行部署钩子，用当前正式证书检查配置并平滑重载 Nginx。
+
+```sh
+systemctl list-timers histree-certbot.timer
+/opt/histree/certbot/bin/certbot renew --cert-name histree.wiki --dry-run --run-deploy-hooks
+```
+
+演练后从公网用域名访问 HTTPS，核对证书信任链、有效期及 SHA-256 指纹。指纹应与 ECS 上的当前域名证书一致。另行检查首页、深链接、HTTP 跳转和独立 IP 入口。
+
+切换前的域名配置备份为 `/opt/histree/nginx-backups/domain-before-certbot-20261217-115442.conf`。仅在原证书仍有效时可用该备份回滚，原证书到期时间为北京时间 2027-01-06 07:59:59。回滚前保存当前配置，恢复后先运行 `nginx -t`，通过后再平滑重载并验证两个入口。旧配置没有域名验证路径，恢复自动续期时需同时恢复该路径及 Certbot 证书路径。
+
+### 阿里云证书手动安装（历史流程）
+
+生产域名已由 Certbot 管理。切勿在现有网关上重新执行下方安装脚本或 `domain-setup.sh`，以免覆盖当前配置。
 
 Download the **Nginx (pem/key)** package. Run the installer on ECS with the PEM full chain and matching private key, keeping them outside Git and Docker images:
 
@@ -41,10 +58,6 @@ bash deploy/ecs/install-domain-certificate.sh histree.wiki /private/path/fullcha
 The script verifies hostname, expiry, trust chain and key match, installs a private versioned directory under `/opt/histree/tls/histree.wiki/`, and configures `/etc/nginx/conf.d/histree-domain.conf`. It validates nginx and waits for new workers before checking TLS without disabling certificate verification. Failure restores the previous domain vhost. The existing IP gateway and its certificate remain intact. The IP vhost must use `listen 443 ssl default_server;`: literal-IP TLS clients may omit SNI, and otherwise the earlier domain vhost can serve the wrong certificate. The installer checks this prerequisite before making changes. The IP homepage now serves the combined application; the separate pending domain homepage remains 503 until domain publication is enabled.
 
 Default `pending` mode returns HTTP 503 with the ICP filing pending message. After filing/access readiness and publication authorization, pass `serve` as the fourth argument using the installed full chain and key paths. Configure the ECS AI Origin before public acceptance testing. Temporary upload copies can be removed after installation; preserve the active version for rollback.
-
-As of 2026-10-08, the Alibaba Cloud certificate is installed and valid until **2027-01-06 07:59:59 Asia/Shanghai**. Server-side verification by normal domain resolution succeeded; public TLS handshakes from the current network failed, so public reachability is unverified. Root-domain nginx is in `pending` mode; the certificate also covers www, whose DNS/vhost setup is not part of this cutover.
-
-Renew/reissue this certificate through Alibaba Cloud and rerun the installer before expiry. The existing Certbot timer renews the IP certificate only. Do not run `domain-setup.sh` over the imported domain certificate.
 
 ## Existing IP frontend gateway
 

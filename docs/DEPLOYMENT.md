@@ -1,5 +1,11 @@
 # 当前部署架构
 
+## 2026-12-17 histree.wiki 启用 Certbot 自动续期
+
+根域名已从手动安装的阿里云证书切换到 Let's Encrypt，首张新证书有效至北京时间 2027-03-17 10:56:57。ECS 上的 `histree-certbot.timer` 每天检查两次，分别管理域名和 IP 证书。切换时 `www.histree.wiki` 无 DNS 解析，未加入新证书。域名注册续费仍由注册商管理。
+
+模拟续期成功，部署钩子通过 `nginx -t` 后平滑重载了 Nginx。已核对重载日志、工作进程和公网证书指纹。首页、史料库、状态接口和独立 IP 入口均返回 200，普通 HTTP 请求仍以 308 跳转至 HTTPS。续期检查与回滚方法见 [ECS 操作说明](../deploy/ecs/README.md#histreewiki)。
+
 ## 2026-10-19 史料库与站内反馈上线
 
 [正式史料库](https://histree.wiki/library) 已开放。应用提交 `9041ea2113bff8d1e42ef457547da29e9eb46840` 经[生产流水线](https://github.com/greed-216/histree/actions/runs/39219728536)发布，ECS release 指针、实际镜像和健康均已核实；保留上一版本用于应用回滚。
